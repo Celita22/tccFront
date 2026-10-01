@@ -1,0 +1,228 @@
+/* Register Page Specific Styles */
+.auth-card.register-card {
+  max-width: 560px;
+  padding: 34px 38px 28px 38px;
+}
+
+/* Stepper Progress Bar */
+.stepper-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 0 4px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.step-item.active {
+  color: #0b1a30;
+  font-weight: 700;
+}
+
+.step-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  transition: all var(--transition-fast);
+}
+
+.step-item.active .step-badge {
+  background-color: #002d72;
+  color: #ffffff;
+}
+
+.step-divider {
+  flex: 1;
+  height: 1px;
+  background-color: #e2e8f0;
+  margin: 0 12px;
+}
+
+/* 2-Column Grid Row */
+.form-grid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 2px;
+}
+
+/* Account Type Radio Cards */
+.account-type-group {
+  margin-bottom: 14px;
+}
+
+.account-types-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.account-type-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.account-type-card:hover {
+  border-color: var(--border-hover);
+  background-color: #fafcff;
+}
+
+.account-type-card.selected {
+  border-color: var(--accent-yellow);
+  box-shadow: 0 0 0 1px var(--accent-yellow);
+  background-color: #ffffff;
+}
+
+.account-type-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.account-icon {
+  font-size: 22px;
+  color: #002d72;
+}
+
+.account-type-card:not(.selected) .account-icon {
+  color: var(--text-muted);
+}
+
+.account-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.account-type-card:not(.selected) .account-title {
+  color: var(--text-body);
+}
+
+.radio-indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.radio-indicator.checked {
+  border-color: var(--accent-yellow);
+}
+
+.radio-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+  transition: background var(--transition-fast);
+}
+
+.radio-indicator.checked .radio-dot {
+  background-color: #002d72;
+}
+
+/* Terms Checkbox */
+.terms-group {
+  margin: 12px 0 18px 0;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.82rem;
+  color: var(--text-body);
+  line-height: 1.45;
+}
+
+.checkbox-container input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.custom-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  transition: all var(--transition-fast);
+  margin-top: 1px;
+}
+
+.checkbox-container:hover .custom-checkbox {
+  border-color: var(--primary-blue);
+}
+
+.checkbox-container input:checked + .custom-checkbox {
+  background-color: #002d72;
+  border-color: #002d72;
+}
+
+.check-icon {
+  font-size: 14px;
+  color: #ffffff;
+  display: none;
+}
+
+.checkbox-container input:checked + .custom-checkbox .check-icon {
+  display: block;
+}
+
+.link-inline {
+  color: var(--primary-blue);
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color var(--transition-fast);
+}
+
+.link-inline:hover {
+  color: var(--primary-blue-dark);
+}
+
+/* Responsive adjustments */
+@media (max-width: 860px) {
+  .auth-card.register-card {
+    padding: 28px 20px;
+  }
+  .form-grid-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

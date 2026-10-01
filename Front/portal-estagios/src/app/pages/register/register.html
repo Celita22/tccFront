@@ -1,0 +1,230 @@
+<div class="auth-page">
+  <!-- Left Hero Section with campus background, students, and branding -->
+  <div class="auth-hero">
+    <div class="hero-bg-layer"></div>
+
+    <!-- Decorative Corner & Curve Shapes on bottom-left -->
+    <div class="hero-corner-yellow"></div>
+    <div class="hero-curve-white"></div>
+
+    <div class="hero-inner">
+      <!-- Top Brand Logo -->
+      <header class="hero-header">
+        <a routerLink="/" class="brand-link">
+          <img src="/logo-white.png" alt="Nzoji Logo" class="brand-logo" />
+        </a>
+      </header>
+
+      <!-- Central Headline & Value Proposition -->
+      <div class="hero-body">
+        <h1 class="hero-title">
+          Começa a tua <span class="text-highlight">jornada.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Cria a tua conta e aproxima-te de novas oportunidades.
+        </p>
+        <div class="hero-accent-bar"></div>
+      </div>
+
+      <!-- Hero Illustration (Students) -->
+      <div class="hero-figure-wrapper">
+        <img
+          src="/students.png"
+          alt="Estudantes universitários a colaborar com tablet"
+          class="hero-students-img"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Form Container with Floating Card -->
+  <div class="auth-content">
+    <div class="bg-shape-bottom"></div>
+
+    <div class="auth-card-container">
+      <div class="auth-card register-card">
+        <!-- Decorative overlapping pastel squares in top-right corner -->
+        <div class="card-corner-badge" aria-hidden="true">
+          <span class="badge-square badge-square-gold"></span>
+          <span class="badge-square badge-square-blue"></span>
+        </div>
+
+        <!-- Card Header -->
+        <div class="card-header">
+          <h2 class="card-title">
+            Criar <span class="text-highlight">conta</span>
+          </h2>
+        </div>
+
+        <!-- Stepper Indicator -->
+        <nav class="stepper-nav" aria-label="Progresso do registo">
+          <div class="step-item active">
+            <span class="step-badge">1</span>
+            <span class="step-title">Dados</span>
+          </div>
+
+          <div class="step-divider" aria-hidden="true"></div>
+
+          <div class="step-item">
+            <span class="step-badge">2</span>
+            <span class="step-title">Perfil</span>
+          </div>
+
+          <div class="step-divider" aria-hidden="true"></div>
+
+          <div class="step-item">
+            <span class="step-badge">3</span>
+            <span class="step-title">Conclusão</span>
+          </div>
+        </nav>
+
+        <!-- Register Form -->
+        <form class="auth-form" (submit)="$event.preventDefault()">
+          <!-- Grid: Nome Completo & E-mail -->
+          <div class="form-grid-row">
+            <div class="form-group">
+              <label for="fullName" class="form-label">Nome completo</label>
+              <div class="input-wrapper">
+                <span class="material-symbols-rounded input-icon">person</span>
+                <input
+                  id="fullName"
+                  type="text"
+                  placeholder="O teu nome completo"
+                  autocomplete="name"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email" class="form-label">E-mail</label>
+              <div class="input-wrapper">
+                <span class="material-symbols-rounded input-icon">mail</span>
+                <input
+                  id="reg-email"
+                  type="email"
+                  placeholder="teu@email.com"
+                  autocomplete="email"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid: Palavra-passe & Confirmar palavra-passe -->
+          <div class="form-grid-row">
+            <div class="form-group">
+              <label for="reg-password" class="form-label">Palavra-passe</label>
+              <div class="input-wrapper">
+                <span class="material-symbols-rounded input-icon">lock</span>
+                <input
+                  id="reg-password"
+                  [type]="showPassword ? 'text' : 'password'"
+                  placeholder="Cria uma palavra-passe"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="btn-icon-action"
+                  (click)="togglePasswordVisibility()"
+                  aria-label="Alternar visibilidade da palavra-passe"
+                >
+                  <span class="material-symbols-rounded">
+                    {{ showPassword ? 'visibility_off' : 'visibility' }}
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="confirm-password" class="form-label">Confirmar palavra-passe</label>
+              <div class="input-wrapper">
+                <span class="material-symbols-rounded input-icon">lock</span>
+                <input
+                  id="confirm-password"
+                  [type]="showConfirmPassword ? 'text' : 'password'"
+                  placeholder="Confirma a palavra-passe"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="btn-icon-action"
+                  (click)="toggleConfirmPasswordVisibility()"
+                  aria-label="Alternar visibilidade da confirmação"
+                >
+                  <span class="material-symbols-rounded">
+                    {{ showConfirmPassword ? 'visibility_off' : 'visibility' }}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tipo de Conta Selection -->
+          <div class="form-group account-type-group">
+            <span class="form-label">Tipo de conta</span>
+            <div class="account-types-grid">
+              <button
+                type="button"
+                class="account-type-card"
+                [class.selected]="accountType === 'student'"
+                (click)="selectAccountType('student')"
+              >
+                <div class="account-type-info">
+                  <span class="material-symbols-rounded account-icon">school</span>
+                  <span class="account-title">Estudante</span>
+                </div>
+                <div class="radio-indicator" [class.checked]="accountType === 'student'">
+                  <div class="radio-dot"></div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="account-type-card"
+                [class.selected]="accountType === 'company'"
+                (click)="selectAccountType('company')"
+              >
+                <div class="account-type-info">
+                  <span class="material-symbols-rounded account-icon">domain</span>
+                  <span class="account-title">Empresa</span>
+                </div>
+                <div class="radio-indicator" [class.checked]="accountType === 'company'">
+                  <div class="radio-dot"></div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Terms & Privacy Agreement -->
+          <div class="terms-group">
+            <label class="checkbox-container">
+              <input type="checkbox" />
+              <span class="custom-checkbox" aria-hidden="true">
+                <span class="material-symbols-rounded check-icon">check</span>
+              </span>
+              <span class="terms-label">
+                Li e concordo com os
+                <a href="javascript:void(0)" class="link-inline">Termos de Uso</a>
+                e
+                <a href="javascript:void(0)" class="link-inline">Política de Privacidade</a>.
+              </span>
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="button" class="btn-primary btn-submit-reg">
+            <span>Criar conta</span>
+            <span class="material-symbols-rounded btn-arrow">arrow_forward</span>
+          </button>
+        </form>
+
+        <!-- Footer Link -->
+        <footer class="card-footer">
+          <p>
+            Já tens uma conta?
+            <a routerLink="/login" class="link-highlight">Entrar</a>
+          </p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</div>
