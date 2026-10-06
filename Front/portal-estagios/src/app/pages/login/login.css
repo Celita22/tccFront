@@ -1,4 +1,6 @@
-/* Login Specific Styles */
+/* Estilos específicos da página de login */
+
+/* Área auxiliar do formulário */
 .form-aux-row {
   display: flex;
   justify-content: flex-end;
@@ -6,6 +8,7 @@
   margin-bottom: 16px;
 }
 
+/* Ligação para recuperação da palavra-passe */
 .link-forgot {
   border: none;
   background: transparent;
@@ -18,12 +21,14 @@
   transition: color var(--transition-fast);
 }
 
+/* Efeito ao passar o rato sobre a ligação */
 .link-forgot:hover {
   color: var(--primary-blue-dark);
   text-decoration: underline;
 }
 
-/* Divider with 'ou' */
+
+/* Separador com a palavra "ou" */
 .auth-divider {
   display: flex;
   align-items: center;
@@ -33,6 +38,7 @@
   font-weight: 600;
 }
 
+/* Linhas horizontais do separador */
 .auth-divider::before,
 .auth-divider::after {
   content: '';
@@ -41,35 +47,48 @@
   background-color: var(--border-color);
 }
 
+/* Texto central do separador */
 .auth-divider span {
   padding: 0 10px;
   text-transform: lowercase;
 }
 
-/* Google Sign-In Button */
+
+/* Botão de autenticação com Google */
 .btn-google {
   width: 100%;
   height: 46px;
+
   background: #ffffff;
+
   border: 1.5px solid var(--border-color);
   border-radius: var(--border-radius-md);
+
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-main);
+
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
+
   cursor: pointer;
-  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
+/* Efeito ao passar o rato sobre o botão do Google */
 .btn-google:hover {
   background: #f8fafc;
   border-color: var(--border-hover);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
+/* Logótipo do Google */
 .google-icon {
   flex-shrink: 0;
 }

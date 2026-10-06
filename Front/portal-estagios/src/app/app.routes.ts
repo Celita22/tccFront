@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { Login } from './pages/login/login';
 import { Register } from './pages/register/register';
+import { ForgotPassword } from './pages/forgot-password/forgot-password';
+import { ResetPassword } from './pages/reset-password/reset-password';
 
 export const routes: Routes = [
   {
@@ -17,13 +19,13 @@ export const routes: Routes = [
     component: Register,
   },
   {
-    path: 'registo',
-    redirectTo: 'register',
-    pathMatch: 'full',
+    path: 'forgot-password',
+    component: ForgotPassword,
   },
   {
-    path: '**',
-    redirectTo: 'login',
+    path: 'reset-password',
+    component: ResetPassword,
   },
+  
 ];
 

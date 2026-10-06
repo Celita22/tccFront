@@ -1,90 +1,132 @@
 <div class="auth-page">
-  <!-- Left Hero Section with campus background, students, and branding -->
-  <div class="auth-hero">
-    <div class="hero-bg-layer"></div>
-    <div class="hero-curve-bottom-left" aria-hidden="true"></div>
+
+  <!-- Secção lateral com o fundo do campus, estudantes e identidade visual -->
+  <div class="auth-hero auth-hero-curved">
+
+    <!-- Elemento decorativo amarelo no canto inferior esquerdo -->
+    <div class="hero-yellow-arc" aria-hidden="true"></div>
 
     <div class="hero-inner">
-      <!-- Top Brand Logo -->
+
+      <!-- Logótipo do Nzoji -->
       <header class="hero-header">
         <a routerLink="/" class="brand-link">
-          <img src="/logo-white.png" alt="Nzoji Logo" class="brand-logo" />
+          <img
+            src="/logoBranco.png"
+            alt="Logótipo do Nzoji"
+            class="brand-logo"
+          />
         </a>
       </header>
 
-      <!-- Central Headline & Value Proposition -->
+      <!-- Título principal e proposta de valor da plataforma -->
       <div class="hero-body">
         <h1 class="hero-title">
-          Liga o teu talento às <span class="text-highlight">oportunidades certas.</span>
+          Liga o teu talento às
+          <span class="text-highlight">oportunidades certas.</span>
         </h1>
+
         <p class="hero-subtitle">
           Encontra estágios, envia candidaturas e acompanha cada etapa num só lugar.
         </p>
+
+        <!-- Barra decorativa abaixo do texto -->
         <div class="hero-accent-bar"></div>
       </div>
 
-      <!-- Hero Illustration (Students) -->
+      <!-- Imagem dos estudantes -->
       <div class="hero-figure-wrapper">
         <img
-          src="/students.png"
+          src="/estudantes.png"
           alt="Estudantes universitários a colaborar com tablet"
           class="hero-students-img"
         />
       </div>
+
     </div>
   </div>
 
-  <!-- Right Form Container with Floating Card -->
+  <!-- Área direita com o formulário de autenticação -->
   <div class="auth-content">
-    <!-- Decorative background waves in the bottom-right corner -->
+
+    <!-- Elementos decorativos no canto inferior direito -->
     <div class="bg-wave-bottom-right" aria-hidden="true"></div>
     <div class="bg-wave-accent" aria-hidden="true"></div>
 
+    <!-- Contentor do cartão de autenticação -->
     <div class="auth-card-container">
+
+      <!-- Cartão de autenticação -->
       <div class="auth-card">
-        <!-- Decorative overlapping pastel squares in top-right corner -->
+
+        <!-- Quadrados decorativos sobrepostos no canto superior direito -->
         <div class="card-corner-badge" aria-hidden="true">
           <span class="badge-square badge-square-gold"></span>
           <span class="badge-square badge-square-blue"></span>
         </div>
 
-        <!-- Card Header -->
+        <!-- Cabeçalho do cartão -->
         <div class="card-header">
           <h2 class="card-title">
-            Bem-vinda ao <span class="text-highlight">Nzoji!</span>
+            Bem-vinda ao
+            <span class="text-highlight">Nzoji!</span>
           </h2>
+
           <p class="card-subtitle">
             Introduz os teus dados para aceder à plataforma.
           </p>
         </div>
 
-        <!-- Form Elements -->
-        <form class="auth-form" (submit)="$event.preventDefault()">
-          <!-- E-mail Field -->
+        <!-- Formulário de autenticação -->
+        <form
+          class="auth-form"
+          (submit)="$event.preventDefault()"
+        >
+
+          <!-- Campo de e-mail -->
           <div class="form-group">
-            <label for="email" class="form-label">E-mail</label>
+            <label for="email" class="form-label">
+              E-mail
+            </label>
+
             <div class="input-wrapper">
-              <span class="material-symbols-rounded input-icon">mail</span>
+
+              <!-- Ícone de e-mail -->
+              <span class="material-symbols-rounded input-icon">
+                mail
+              </span>
+
               <input
                 id="email"
                 type="email"
                 placeholder="teu@email.com"
                 autocomplete="email"
               />
+
             </div>
           </div>
 
-          <!-- Password Field -->
+          <!-- Campo da palavra-passe -->
           <div class="form-group">
-            <label for="password" class="form-label">Palavra-passe</label>
+            <label for="password" class="form-label">
+              Palavra-passe
+            </label>
+
             <div class="input-wrapper">
-              <span class="material-symbols-rounded input-icon">lock</span>
+
+              <!-- Ícone de cadeado -->
+              <span class="material-symbols-rounded input-icon">
+                lock
+              </span>
+
               <input
                 id="password"
                 [type]="showPassword ? 'text' : 'password'"
                 placeholder="••••••••"
                 autocomplete="current-password"
               />
+
+              <!-- Botão para mostrar ou ocultar a palavra-passe -->
               <button
                 type="button"
                 class="btn-icon-action"
@@ -95,59 +137,100 @@
                   {{ showPassword ? 'visibility_off' : 'visibility' }}
                 </span>
               </button>
+
             </div>
           </div>
 
-          <!-- Forgot Password Link -->
+          <!-- Ligação para recuperação da palavra-passe -->
           <div class="form-aux-row">
-            <a href="javascript:void(0)" class="link-forgot">
+            <a routerLink="/forgot-password"
+              href="javascript:void(0)"
+              class="link-forgot"
+            >
               Esqueci-me da palavra-passe?
             </a>
           </div>
 
-          <!-- Submit Button -->
-          <button type="button" class="btn-primary">
+          <!-- Botão principal para entrar na plataforma -->
+          <button
+            type="button"
+            class="btn-primary"
+          >
             <span>Entrar</span>
-            <span class="material-symbols-rounded btn-arrow">arrow_forward</span>
+
+            <!-- Seta do botão -->
+            <span class="material-symbols-rounded btn-arrow">
+              arrow_forward
+            </span>
           </button>
 
-          <!-- Divider -->
+          <!-- Separador entre as opções de autenticação -->
           <div class="auth-divider">
             <span>ou</span>
           </div>
 
-          <!-- Google Authentication Button -->
-          <button type="button" class="btn-google">
-            <svg class="google-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <!-- Botão de autenticação com Google -->
+          <button
+            type="button"
+            class="btn-google"
+          >
+
+            <!-- Logótipo vetorial do Google -->
+            <svg
+              class="google-icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+
+              <!-- Parte azul do logótipo do Google -->
               <path
                 fill="#4285F4"
                 d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.15z"
               />
+
+              <!-- Parte verde do logótipo do Google -->
               <path
                 fill="#34A853"
                 d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.27v3.15C3.26 21.36 7.35 24 12 24z"
               />
+
+              <!-- Parte amarela do logótipo do Google -->
               <path
                 fill="#FBBC05"
                 d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.27C.46 8.2.01 10.05.01 12s.45 3.8 1.26 5.42l4.01-3.15z"
               />
+
+              <!-- Parte vermelha do logótipo do Google -->
               <path
                 fill="#EA4335"
                 d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.94 1.19 15.23 0 12 0 7.35 0 3.26 2.64 1.27 6.58l4.01 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
               />
+
             </svg>
+
             <span>Entrar com Google</span>
           </button>
+
         </form>
 
-        <!-- Footer Call to Action -->
+        <!-- Rodapé do cartão com ligação para criação de conta -->
         <footer class="card-footer">
           <p>
             Ainda não tens uma conta?
-            <a routerLink="/register" class="link-highlight">Criar conta</a>
+
+            <a
+              routerLink="/register"
+              class="link-highlight"
+            >
+              Criar conta
+            </a>
           </p>
         </footer>
+
       </div>
     </div>
   </div>
+
 </div>

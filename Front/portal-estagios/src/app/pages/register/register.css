@@ -1,8 +1,18 @@
 /* Register Page Specific Styles */
+.auth-content--register {
+  padding: 24px 24px 24px 6px;
+}
+
+.auth-card-container--register {
+  max-width: 560px;
+}
+
 .auth-card.register-card {
   max-width: 560px;
-  padding: 34px 38px 28px 38px;
+  width: 100%;
+  padding: 32px 36px 26px 36px;
 }
+
 
 /* Stepper Progress Bar */
 .stepper-nav {
