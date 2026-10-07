@@ -1,0 +1,39 @@
+/* ========================================
+   LAYOUT DA ÁREA DO ESTUDANTE
+   ======================================== */
+
+.student-layout {
+  display: flex;
+
+  width: 100%;
+  min-height: 100vh;
+
+  background: #f5f8fc;
+}
+
+
+/* ========================================
+   ÁREA PRINCIPAL
+   ======================================== */
+
+.student-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 100vh;
+}
+
+
+/* ========================================
+   CONTEÚDO DAS PÁGINAS
+   ======================================== */
+
+.student-content {
+  flex: 1;
+
+  width: 100%;
+
+  background: #f5f8fc;
+}

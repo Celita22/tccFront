@@ -1,0 +1,207 @@
+/* ========================================
+   CABEÇALHO DO ESTUDANTE
+   ======================================== */
+
+.student-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  height: 84px;
+
+  padding: 0 32px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+/* ========================================
+   TÍTULO
+   ======================================== */
+
+.header-title h1 {
+  margin: 0;
+
+  color: #0b1f4d;
+
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+
+/* ========================================
+   ÁREA DIREITA
+   ======================================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 28px;
+}
+
+
+/* ========================================
+   NOTIFICAÇÕES
+   ======================================== */
+
+.notification-button {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #0b1f4d;
+
+  cursor: pointer;
+}
+
+
+.notification-button .material-symbols-rounded {
+  font-size: 29px;
+}
+
+
+.notification-indicator {
+  position: absolute;
+
+  top: 4px;
+  right: 5px;
+
+  width: 9px;
+  height: 9px;
+
+  background: #ffc400;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+}
+
+
+/* ========================================
+   PERFIL
+   ======================================== */
+
+.student-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  font-family: inherit;
+
+  cursor: pointer;
+}
+
+
+/* Avatar */
+.student-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  background: #cfe3ff;
+
+  border-radius: 50%;
+
+  color: #0057d9;
+
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+
+/* Dados */
+.student-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 2px;
+}
+
+
+.student-name {
+  color: #0b1f4d;
+
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+
+.student-role {
+  color: #667085;
+
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+
+/* Seta */
+.profile-arrow {
+  margin-left: 8px;
+
+  color: #0b1f4d;
+
+  font-size: 24px;
+}
+
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+
+@media (max-width: 860px) {
+
+  .student-header {
+    height: 72px;
+
+    padding: 0 20px;
+  }
+
+
+  .header-title h1 {
+    font-size: 1.35rem;
+  }
+
+
+  .student-info {
+    display: none;
+  }
+
+
+  .header-actions {
+    gap: 14px;
+  }
+
+
+  .profile-arrow {
+    margin-left: 0;
+  }
+
+}
