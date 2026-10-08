@@ -13,12 +13,11 @@
 
   padding: 28px 15px 24px;
 
-  background:
-    linear-gradient(
-      180deg,
-      #062859 0%,
-      #003d73 100%
-    );
+  background: linear-gradient(
+    180deg,
+    var(--primary-blue),
+    var(--primary-blue-dark)
+  );
 
   color: #ffffff;
 }

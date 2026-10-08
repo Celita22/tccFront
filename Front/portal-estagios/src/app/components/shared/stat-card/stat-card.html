@@ -1,0 +1,22 @@
+<!-- Cartão de estatística -->
+<div class="stat-card">
+
+  <!-- Ícone -->
+  <div class="stat-icon" [class]="'stat-' + color">
+    <span class="material-symbols-rounded">
+      {{ icon }}
+    </span>
+  </div>
+
+  <!-- Informação -->
+  <div class="stat-info">
+    <span class="stat-title">
+      {{ title }}
+    </span>
+
+    <strong class="stat-value">
+      {{ value }}
+    </strong>
+  </div>
+
+</div>

@@ -1,0 +1,49 @@
+/* Banner de boas-vindas */
+.welcome-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 225px;
+  padding: 38px 40px;
+
+  overflow: hidden;
+  border-radius: 12px;
+
+  background-color: #062859;
+  background-image: url('/Mulher com tablet num fundo azul.png');
+  background-size: cover;
+  background-position: center 40%;
+  background-repeat: no-repeat;
+}
+
+/* Conteúdo */
+.welcome-content {
+  position: relative;
+  z-index: 2;
+}
+
+.welcome-title {
+  margin: 0 0 4px;
+  color: #ffffff;
+  font-size: 2.7rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.welcome-subtitle {
+  margin: 0;
+  color: #ffffff;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+/* Traço amarelo */
+.welcome-accent {
+  width: 50px;
+  height: 6px;
+  margin-top: 22px;
+  background: #ffc400;
+  border-radius: 20px;
+}

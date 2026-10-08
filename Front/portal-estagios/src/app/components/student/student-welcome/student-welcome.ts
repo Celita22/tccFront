@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-student-welcome',
@@ -8,4 +8,6 @@ import { Component } from '@angular/core';
 })
 export class StudentWelcome {
 
+  /* Nome temporário até ligarmos o backend */
+  @Input() studentName = 'Celita';
 }

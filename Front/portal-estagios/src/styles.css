@@ -2,45 +2,112 @@
 :root {
   --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Brand Palette */
-  --primary-blue: #004bb4;
-  --primary-blue-dark: #003387;
-  --primary-blue-navy: #0b1f4d;
-  --primary-blue-light: #0f64e2;
-  
-  --accent-yellow: #f5a623;
-  --accent-yellow-hover: #e29718;
-  --accent-yellow-active: #cc8412;
-  --accent-yellow-light: #fff8eb;
-  
-  /* Neutral Palette */
-  --bg-page: #eef4fb;
-  --bg-card: #ffffff;
-  --text-main: #0b224d; /* Brand Navy Blue for titles */
+  /* 1. TYPOGRAPHY */
+  --font-primary: 'Plus Jakarta Sans',
+    -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+
+
+  /* 2. BRAND COLORS */
+
+  /* Azul institucional */
+  --primary-blue: #062859;
+
+  /* Azul escuro para gradientes e hover */
+  --primary-blue-dark: #041D42;
+
+  /* Azul navy para títulos e elementos fortes */
+  --primary-blue-navy: #062859;
+
+  /* Azul vibrante para destaques */
+  --primary-blue-light: #0054D6;
+
+
+  /* 3. ACCENT COLORS */
+
+  /* Amarelo oficial Nzoji */
+  --accent-yellow: #FFC400;
+
+  /* Estados de interação */
+  --accent-yellow-hover: #E6B000;
+  --accent-yellow-active: #CCA000;
+
+  /* Fundos suaves */
+  --accent-yellow-light: #FFF9E6;
+
+
+  /* 4. BACKGROUND COLORS */
+
+  /* Fundo principal do dashboard */
+  --bg-page: #EEF4FB;
+
+  /* Cards e superfícies */
+  --bg-card: #FFFFFF;
+
+  /* Sidebar */
+  --bg-sidebar: #062859;
+
+  /* Header */
+  --bg-header: #FFFFFF;
+
+  /* Item ativo da sidebar */
+  --bg-sidebar-active: rgba(255, 255, 255, 0.10);
+
+
+  /* 5. TEXT COLORS */
+
+  /* Títulos */
+  --text-main: #0B224D;
+
+  /* Texto normal */
   --text-body: #334155;
-  --text-muted: #64748b;
-  --text-light: #94a3b8;
-  --text-inverse: #ffffff;
-  --text-inverse-muted: #dbeafe;
-  
-  /* Borders & Inputs */
-  --border-color: #e2e8f0;
-  --border-hover: #cbd5e1;
-  --border-focus: #f5a623;
+
+  /* Texto secundário */
+  --text-muted: #64748B;
+
+  /* Texto desativado */
+  --text-light: #94A3B8;
+
+  /* Texto sobre fundo escuro */
+  --text-inverse: #FFFFFF;
+
+  /* Texto secundário sobre fundo escuro */
+  --text-inverse-muted: #DBEAFE;
+
+
+  /* 6. BORDERS & INPUTS */
+
+  --border-color: #E2E8F0;
+  --border-hover: #CBD5E1;
+  --border-focus: var(--accent-yellow);
+
   --border-radius-sm: 8px;
   --border-radius-md: 12px;
   --border-radius-lg: 20px;
   --border-radius-card: 28px;
-  
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
-  --shadow-card: 0 20px 50px -10px rgba(0, 44, 115, 0.08), 0 0 1px rgba(0, 0, 0, 0.04);
-  --shadow-button: 0 6px 18px rgba(245, 166, 35, 0.38);
-  
-  /* Transitions */
+
+
+  /* 7. SHADOWS */
+
+  --shadow-sm:
+    0 1px 3px rgba(0, 0, 0, 0.05);
+
+  --shadow-md:
+    0 4px 12px rgba(0, 0, 0, 0.06);
+
+  --shadow-card:
+    0 20px 50px -10px rgba(0, 44, 115, 0.08),
+    0 0 1px rgba(0, 0, 0, 0.04);
+
+  --shadow-button:
+    0 6px 18px rgba(255, 196, 0, 0.30);
+
+
+  /* 8. TRANSITIONS */
+
   --transition-fast: 0.18s ease;
   --transition-normal: 0.25s ease;
+
 }
 
 *, *::before, *::after {

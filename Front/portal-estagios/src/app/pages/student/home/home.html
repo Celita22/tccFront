@@ -1,1 +1,22 @@
-<p>home works!</p>
+<div class="student-home">
+
+  <!-- Banner de boas-vindas -->
+  <app-student-welcome
+    studentName="Celita">
+  </app-student-welcome>
+
+  <!-- Estatísticas das candidaturas -->
+  <section class="stats-grid">
+
+    @for (stat of stats; track stat.title) {
+      <app-stat-card
+        [title]="stat.title"
+        [value]="stat.value"
+        [icon]="stat.icon"
+        [color]="stat.color">
+      </app-stat-card>
+    }
+
+  </section>
+
+</div>
