@@ -81,7 +81,7 @@
         </nav>
 
         <!-- Register Form -->
-        <form class="auth-form" (submit)="$event.preventDefault()">
+        <form class="auth-form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
           <!-- Grid: Nome Completo & E-mail -->
           <div class="form-grid-row">
             <div class="form-group">
@@ -93,6 +93,7 @@
                   type="text"
                   placeholder="O teu nome completo"
                   autocomplete="name"
+                  formControlName="name"
                 />
               </div>
             </div>
@@ -106,6 +107,7 @@
                   type="email"
                   placeholder="teu@email.com"
                   autocomplete="email"
+                  formControlName="email"
                 />
               </div>
             </div>
@@ -122,6 +124,7 @@
                   [type]="showPassword ? 'text' : 'password'"
                   placeholder="Cria uma palavra-passe"
                   autocomplete="new-password"
+                  formControlName="password"
                 />
                 <button
                   type="button"
@@ -145,6 +148,7 @@
                   [type]="showConfirmPassword ? 'text' : 'password'"
                   placeholder="Confirma a palavra-passe"
                   autocomplete="new-password"
+                  formControlName="confirmPassword"
                 />
                 <button
                   type="button"
@@ -199,7 +203,7 @@
           <!-- Terms & Privacy Agreement -->
           <div class="terms-group">
             <label class="checkbox-container">
-              <input type="checkbox" />
+              <input type="checkbox" formControlName="acceptedTerms"/>
               <span class="custom-checkbox" aria-hidden="true">
                 <span class="material-symbols-rounded check-icon">check</span>
               </span>
@@ -213,10 +217,19 @@
           </div>
 
           <!-- Submit Button -->
-          <button type="button" class="btn-primary btn-submit-reg">
-            <span>Criar conta</span>
-            <span class="material-symbols-rounded btn-arrow">arrow_forward</span>
-          </button>
+          <button
+          type="submit"
+          class="btn-primary btn-submit-reg"
+          [disabled]="isLoading"
+        >
+          <span>
+            {{ isLoading ? 'A criar conta...' : 'Criar conta' }}
+          </span>
+
+          <span class="material-symbols-rounded btn-arrow">
+            arrow_forward
+          </span>
+        </button>
         </form>
 
         <!-- Footer Link -->
