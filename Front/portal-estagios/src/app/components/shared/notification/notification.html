@@ -1,0 +1,62 @@
+
+@if (notification(); as item) {
+
+  <div class="notification-overlay">
+
+    <div
+      class="notification-modal"
+      [class.notification-success]="item.type === 'success'"
+      [class.notification-error]="item.type === 'error'"
+      [class.notification-warning]="item.type === 'warning'"
+      [class.notification-info]="item.type === 'info'"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="notification-title"
+      aria-describedby="notification-message"
+      tabindex="-1"
+    >
+
+      <button
+        type="button"
+        class="notification-close"
+        (click)="close()"
+        aria-label="Fechar notificação"
+      >
+        <span class="material-symbols-rounded">
+          close
+        </span>
+      </button>
+
+      <div class="notification-icon-wrapper">
+        <span class="material-symbols-rounded">
+          {{ getIcon(item.type) }}
+        </span>
+      </div>
+
+      <h2 id="notification-title" class="notification-title">
+        {{ item.title }}
+      </h2>
+
+      <p id="notification-message" class="notification-message">
+        {{ item.message }}
+      </p>
+
+      <button
+        type="button"
+        class="notification-action"
+        (click)="continue()"
+      >
+        {{ item.actionLabel || 'Ok' }}
+
+        @if (item.actionLabel) {
+          <span class="material-symbols-rounded">
+            arrow_forward
+          </span>
+        }
+      </button>
+
+    </div>
+
+  </div>
+
+}

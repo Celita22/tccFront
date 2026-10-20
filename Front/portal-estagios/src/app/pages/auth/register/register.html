@@ -57,7 +57,7 @@
             Criar <span class="text-highlight">conta</span>
           </h2>
         </div>
-
+        
         <!-- Stepper Indicator -->
         <nav class="stepper-nav" aria-label="Progresso do registo">
           <div class="step-item active">
@@ -91,11 +91,20 @@
                 <input
                   id="fullName"
                   type="text"
-                  placeholder="O teu nome completo"
+                  [placeholder]="accountType === 'student'
+                  ? 'teu.nome@isptec.co.ao'
+                  : 'empresa@email.com'"
                   autocomplete="name"
                   formControlName="name"
                 />
+               
               </div>
+              @if (getFieldError('name')) {
+                <small class="field-error">
+                  {{ getFieldError('name') }}
+                </small>
+              }
+
             </div>
 
             <div class="form-group">
@@ -110,6 +119,11 @@
                   formControlName="email"
                 />
               </div>
+              @if (getFieldError('email')) {
+                <small class="field-error">
+                  {{ getFieldError('email') }}
+                </small>
+              }
             </div>
           </div>
 
@@ -137,6 +151,11 @@
                   </span>
                 </button>
               </div>
+              @if (getFieldError('password')) {
+                <small class="field-error">
+                  {{ getFieldError('password') }}
+                </small>
+              }
             </div>
 
             <div class="form-group">
@@ -161,6 +180,12 @@
                   </span>
                 </button>
               </div>
+              <!-- Confirmar palavra-passe -->
+              @if (getFieldError('confirmPassword')) {
+                <small class="field-error">
+                  {{ getFieldError('confirmPassword') }}
+                </small>
+              }
             </div>
           </div>
 
@@ -214,10 +239,15 @@
                 <a href="javascript:void(0)" class="link-inline">Política de Privacidade</a>.
               </span>
             </label>
+            @if (getFieldError('acceptedTerms')) {
+              <small class="field-error">
+                {{ getFieldError('acceptedTerms') }}
+              </small>
+            }
           </div>
 
           <!-- Submit Button -->
-          <button
+          <button 
           type="submit"
           class="btn-primary btn-submit-reg"
           [disabled]="isLoading"
