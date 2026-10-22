@@ -1,0 +1,169 @@
+
+<aside class="admin-sidebar">
+
+  <!-- Logótipo -->
+  <div class="sidebar-logo">
+    <a routerLink="/admin/home">
+      <img
+        src="/logoBranco.png"
+        alt="Logótipo do Nzoji"
+        class="sidebar-logo-image"
+      />
+    </a>
+  </div>
+
+  <!-- Navegação principal -->
+  <nav class="sidebar-nav">
+
+    <!-- Início -->
+    <a
+      routerLink="/admin/home"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="sidebar-link"
+    >
+      <span class="material-symbols-rounded sidebar-icon">
+        home
+      </span>
+      <span>Início</span>
+    </a>
+
+    <!-- Utilizadores -->
+    <button
+      type="button"
+      class="sidebar-link sidebar-menu-toggle"
+      [class.active]="usersMenuOpen"
+      [attr.aria-expanded]="usersMenuOpen"
+      (click)="toggleUsersMenu()"
+    >
+      <span class="material-symbols-rounded sidebar-icon">
+        group
+      </span>
+      <span>Utilizadores</span>
+      <span class="material-symbols-rounded submenu-arrow">
+        {{ usersMenuOpen ? 'expand_less' : 'expand_more' }}
+      </span>
+    </button>
+
+    @if (usersMenuOpen) {
+      <div class="sidebar-submenu">
+        <a routerLink="/admin/users"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">
+          Todos
+        </a>
+
+        <a routerLink="/admin/users/students"
+           routerLinkActive="active">
+          Estudantes
+        </a>
+
+        <a routerLink="/admin/users/companies"
+           routerLinkActive="active">
+          Empresas
+        </a>
+
+        <a routerLink="/admin/users/extension"
+           routerLinkActive="active">
+          Extensão
+        </a>
+
+        <a routerLink="/admin/users/admins"
+           routerLinkActive="active">
+          Administradores
+        </a>
+      </div>
+    }
+
+    <!-- Vagas -->
+    <a
+      routerLink="/admin/jobs"
+      routerLinkActive="active"
+      class="sidebar-link"
+    >
+      <span class="material-symbols-rounded sidebar-icon">
+        business_center
+      </span>
+      <span>Vagas</span>
+    </a>
+
+    <!-- Candidaturas -->
+    <a
+      routerLink="/admin/applications"
+      routerLinkActive="active"
+      class="sidebar-link"
+    >
+      <span class="material-symbols-rounded sidebar-icon">
+        assignment
+      </span>
+      <span>Candidaturas</span>
+    </a>
+
+    <!-- Relatórios -->
+    <a
+      routerLink="/admin/reports"
+      routerLinkActive="active"
+      class="sidebar-link"
+    >
+      <span class="material-symbols-rounded sidebar-icon">
+        bar_chart
+      </span>
+      <span>Relatórios</span>
+    </a>
+
+    <!-- Notificações -->
+    <a
+      routerLink="/admin/notifications"
+      routerLinkActive="active"
+      class="sidebar-link"
+    >
+      <span class="material-symbols-rounded sidebar-icon">
+        notifications
+      </span>
+      <span>Notificações</span>
+    </a>
+
+    <!-- Configurações -->
+    <!-- Meu Perfil -->
+    <a
+    routerLink="/admin/profile"
+    routerLinkActive="active"
+    class="sidebar-link"
+    >
+    <span class="material-symbols-rounded sidebar-icon">
+        person
+    </span>
+
+    <span>Meu Perfil</span>
+    </a>
+
+  </nav>
+
+  <!-- Navegação inferior -->
+  <div class="sidebar-bottom">
+
+    <a
+      routerLink="/admin/support"
+      routerLinkActive="active"
+      class="sidebar-link"
+    >
+      <span class="material-symbols-rounded sidebar-icon">
+        help
+      </span>
+      <span>Ajuda</span>
+    </a>
+
+    <button
+      type="button"
+      class="sidebar-link sidebar-logout"
+      (click)="logout()"
+    >
+      <span class="material-symbols-rounded sidebar-icon">
+        logout
+      </span>
+      <span>Sair</span>
+    </button>
+
+  </div>
+
+</aside>

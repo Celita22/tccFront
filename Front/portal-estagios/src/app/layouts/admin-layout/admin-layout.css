@@ -1,0 +1,37 @@
+/* ========================================
+   LAYOUT DA ÁREA DO ADMINISTRADOR
+   ======================================== */
+
+.admin-layout {
+  display: flex;
+
+  width: 100%;
+  min-height: 100vh;
+
+  background: #f5f8fc;
+}
+
+/* ========================================
+   ÁREA PRINCIPAL
+   ======================================== */
+
+.admin-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 100vh;
+}
+
+/* ========================================
+   CONTEÚDO DAS PÁGINAS
+   ======================================== */
+
+.admin-content {
+  flex: 1;
+
+  width: 100%;
+
+  background: #f5f8fc;
+}

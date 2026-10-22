@@ -1,0 +1,181 @@
+
+/* ========================================
+   CABEÇALHO DO ADMINISTRADOR
+   ======================================== */
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  height: 84px;
+
+  padding: 0 32px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* ========================================
+   TÍTULO
+   ======================================== */
+
+.header-title h1 {
+  margin: 0;
+
+  color: #0b1f4d;
+
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* ========================================
+   ÁREA DIREITA
+   ======================================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 28px;
+}
+
+/* ========================================
+   NOTIFICAÇÕES
+   ======================================== */
+
+.notification-button {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: #0b1f4d;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: background-color 0.2s ease;
+}
+
+.notification-button:hover {
+  background: #f1f5f9;
+}
+
+.notification-button .material-symbols-rounded {
+  font-size: 29px;
+}
+
+/* ========================================
+   PERFIL DO ADMINISTRADOR
+   ======================================== */
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+/* Avatar */
+
+.admin-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  background: #cfe3ff;
+
+  border-radius: 50%;
+
+  color: #0057d9;
+
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Dados */
+
+.admin-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 2px;
+}
+
+.admin-name {
+  color: #0b1f4d;
+
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.admin-role {
+  color: #667085;
+
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+   ======================================== */
+
+@media (max-width: 860px) {
+
+  .admin-header {
+    height: 72px;
+
+    padding: 0 20px;
+  }
+
+  .header-title h1 {
+    font-size: 1.35rem;
+  }
+
+  .admin-info {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 14px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .admin-header {
+    padding: 0 16px;
+  }
+
+  .header-title h1 {
+    font-size: 1.1rem;
+  }
+
+  .admin-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+}

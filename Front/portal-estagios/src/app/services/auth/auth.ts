@@ -4,6 +4,8 @@ import { Observable } from 'rxjs';
 
 import { RegisterRequest } from '../../models/auth/register-request.model';
 import { RegisterResponse } from '../../models/auth/register-response.model';
+import { LoginRequest } from '../../models/auth/login-request.model';
+import { LoginResponse } from '../../models/auth/login-response.model';
 
 
 @Injectable({
@@ -31,4 +33,12 @@ export class Auth {
       data
     );
   }
+
+  login(data: LoginRequest): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(
+      `${this.apiUrl}/login`,
+      data
+    );
+  }
+
 }

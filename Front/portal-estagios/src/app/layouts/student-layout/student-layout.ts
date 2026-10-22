@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Sidebar} from '../../components/shared/sidebar/sidebar';
-import { Header } from '../../components/shared/header/header';
+import { Sidebar} from '../../components/student/sidebar/sidebar';
+import { Header } from '../../components/student/header/header';
 
 @Component({
   selector: 'app-student-layout',

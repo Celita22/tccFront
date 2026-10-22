@@ -1,1 +1,18 @@
- <router-outlet></router-outlet>
+<div class="admin-layout">
+
+  <!-- Menu lateral do administrador -->
+  <app-admin-sidebar></app-admin-sidebar>
+
+  <div class="admin-main">
+
+    <!-- Cabeçalho -->
+    <app-admin-header></app-admin-header>
+
+    <!-- Conteúdo das páginas administrativas -->
+    <main class="admin-content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+</div>

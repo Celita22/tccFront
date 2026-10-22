@@ -80,7 +80,7 @@
         <!-- Formulário de autenticação -->
         <form
           class="auth-form"
-          (submit)="$event.preventDefault()"
+          (ngSubmit)="onSubmit()"
         >
 
           <!-- Campo de e-mail -->
@@ -98,9 +98,12 @@
 
               <input
                 id="email"
+                name="email"
                 type="email"
+                [(ngModel)]="email"
                 placeholder="teu@email.com"
                 autocomplete="email"
+                required
               />
 
             </div>
@@ -120,14 +123,20 @@
               </span>
 
               <input
-                id="password"
-                [type]="showPassword ? 'text' : 'password'"
-                placeholder="••••••••"
-                autocomplete="current-password"
+              id="password"
+              name="password"
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+
               />
 
               <!-- Botão para mostrar ou ocultar a palavra-passe -->
               <button
+
+                
                 type="button"
                 class="btn-icon-action"
                 (click)="togglePasswordVisibility()"
@@ -153,8 +162,10 @@
 
           <!-- Botão principal para entrar na plataforma -->
           <button
-            type="button"
+            
+            type="submit"
             class="btn-primary"
+            [disabled]="isLoading"
           >
             <span>Entrar</span>
 
