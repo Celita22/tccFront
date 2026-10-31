@@ -11,7 +11,7 @@ export class AdminSidebar {
 
   private readonly router = inject(Router);
 
-  usersMenuOpen = true;
+  usersMenuOpen = false;
 
   toggleUsersMenu(): void {
     this.usersMenuOpen = !this.usersMenuOpen;

@@ -1,12 +1,7 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
 @Component({
-  selector: 'app-extension-layout',
-  imports: [RouterOutlet],
-  templateUrl: './extension-layout.html',
-  styleUrl: './extension-layout.css',
-})
-export class ExtensionLayout {
-
-}
+    selector:'app-extension-layout',
+    imports:[],
+    templateUrl:'./extension-layout.html',
+    styleUrl:'./extension-layout.css'})
+export class ExtensionLayout {}

@@ -266,3 +266,5 @@
     padding-left: 14px;
   }
 }
+
+@media(max-width:700px){ :host{display:block;width:100%} .admin-sidebar{height:auto;width:100%;padding:16px;min-height:0}.sidebar-logo{margin:0 0 14px;padding:0}.sidebar-logo-image{height:32px}.sidebar-nav{flex-direction:row;overflow-x:auto;gap:6px}.sidebar-link{width:auto;flex-shrink:0;min-height:42px;padding:10px;font-size:12px;gap:7px}.sidebar-icon{font-size:20px}.sidebar-bottom{padding-top:10px;margin-top:10px;flex-direction:row}.sidebar-submenu{display:flex;gap:10px} }

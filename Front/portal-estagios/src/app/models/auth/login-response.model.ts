@@ -1,4 +1,4 @@
-import { UserRole } from "./login-request.model";
+import { UserRole } from "../user/user.model";
 
 export interface LoginResponse {
 
@@ -9,4 +9,5 @@ export interface LoginResponse {
   name: string;
   email: string;
   role: UserRole;
+  mustChangePassword: boolean;
 }

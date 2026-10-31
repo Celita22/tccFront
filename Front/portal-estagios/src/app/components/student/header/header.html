@@ -1,3 +1,4 @@
+
 <header class="student-header">
 
   <!-- Título da área -->
@@ -5,44 +6,28 @@
     <h1>Painel do Estudante</h1>
   </div>
 
-
   <!-- Área direita do cabeçalho -->
   <div class="header-actions">
 
-    <!-- Notificações -->
-    <button
-      type="button"
-      class="notification-button"
-      aria-label="Notificações"
-    >
-      <span class="material-symbols-rounded">
-        notifications
-      </span>
-
-      <span class="notification-indicator"></span>
-    </button>
-
+   
 
     <!-- Perfil do estudante -->
     <button
       type="button"
-      class="student-profile"
+      class="student-profile" routerLink="/student/profile"
     >
-
-      <!-- Avatar -->
-      <div class="student-avatar">
-        CD
-      </div>
 
       <!-- Dados do estudante -->
       <div class="student-info">
+
         <span class="student-name">
-          Celita Domingos
+          {{ studentName }}
         </span>
 
         <span class="student-role">
           Estudante
         </span>
+
       </div>
 
       <!-- Seta -->

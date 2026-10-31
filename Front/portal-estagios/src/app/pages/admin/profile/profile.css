@@ -1,0 +1,507 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.profile-page {
+  padding: 28px 32px;
+  min-height: 100%;
+  background: #eef4fb;
+  color: #0b224d;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* =====================================
+   CABEÇALHO
+===================================== */
+
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #062859;
+}
+
+.page-header p {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* =====================================
+   CARTÕES
+===================================== */
+
+.profile-card,
+.form-card,
+.account-card {
+  background: #ffffff;
+  border: 1px solid #e3eaf4;
+  border-radius: 14px;
+  box-shadow: 0 3px 14px rgba(6, 40, 89, 0.035);
+}
+
+.profile-card {
+  padding: 28px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* =====================================
+   FOTOGRAFIA
+===================================== */
+
+.avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #062859;
+  border: 4px solid #eef4fb;
+}
+
+.avatar span {
+  color: #ffc400;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-indicator {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  width: 16px;
+  height: 16px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* =====================================
+   IDENTIDADE
+===================================== */
+
+.profile-summary-info {
+  min-width: 0;
+}
+
+.profile-summary-info h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+  font-weight: 800;
+  color: #062859;
+}
+
+.profile-summary-info p {
+  margin: 0 0 12px;
+  color: #64748b;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.profile-badges {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.role-badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.role-badge {
+  background: #eaf1ff;
+  color: #062859;
+}
+
+.status-badge {
+  background: #e9f9ef;
+  color: #16803d;
+}
+
+.status-badge.inactive {
+  background: #fff1e8;
+  color: #b45309;
+}
+
+/* =====================================
+   BOTÕES
+===================================== */
+
+.photo-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 43px;
+  padding: 11px 17px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: #062859;
+  border: 1px solid #cbd7e8;
+}
+
+.btn-outline:hover {
+  background: #eef4fb;
+}
+
+.btn-remove {
+  background: #ffffff;
+  color: #c0392b;
+  border: 1px solid #f2d1cc;
+}
+
+.btn-remove:hover:not(:disabled) {
+  background: #fff3f1;
+}
+
+.btn-primary {
+  background: #ffc400;
+  color: #062859;
+  border: 1px solid #ffc400;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #e6b000;
+}
+
+.btn-cancel {
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #dbe3ee;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background: #f8fafc;
+}
+
+.btn:disabled,
+.btn.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.photo-hint {
+  margin: 10px 0 24px;
+  padding-left: 4px;
+  font-size: 12px;
+  color: #8491a5;
+}
+
+/* =====================================
+   FORMULÁRIO
+===================================== */
+
+.form-card {
+  padding: 30px;
+  margin-bottom: 24px;
+}
+
+.section-heading {
+  padding-bottom: 22px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.section-heading h2 {
+  margin: 0 0 7px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #062859;
+}
+
+.section-heading p {
+  margin: 0;
+  color: #7a879a;
+  font-size: 13px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 26px;
+  row-gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.form-group label {
+  color: #263d60;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.required {
+  color: #dc2626;
+}
+
+.form-group input {
+  width: 100%;
+  height: 47px;
+  box-sizing: border-box;
+  padding: 0 15px;
+  border: 1px solid #dbe3ee;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0b224d;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+  color: #a0aabb;
+}
+
+.form-group input:focus {
+  border-color: #0054d6;
+  box-shadow: 0 0 0 3px rgba(0, 84, 214, 0.08);
+}
+
+.form-group input.invalid {
+  border-color: #dc2626;
+}
+
+.form-group input[readonly] {
+  background: #f5f8fc;
+  color: #718096;
+  cursor: default;
+}
+
+.field-error {
+  color: #dc2626;
+  font-size: 11px;
+}
+
+.field-hint {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #edf1f7;
+}
+
+/* =====================================
+   INFORMAÇÕES DA CONTA
+===================================== */
+
+.account-card {
+  padding: 30px;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.account-item {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.account-item span {
+  color: #7a879a;
+  font-size: 12px;
+}
+
+.account-item strong {
+  color: #062859;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =====================================
+   MENSAGENS
+===================================== */
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 17px;
+  margin-bottom: 20px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.alert span {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.alert-error {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+}
+
+.alert-success {
+  background: #effaf3;
+  border: 1px solid #bbebcc;
+  color: #15803d;
+}
+
+/* =====================================
+   CARREGAMENTO
+===================================== */
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  gap: 16px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #dce7f5;
+  border-top-color: #062859;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================
+   RESPONSIVIDADE
+===================================== */
+
+@media (max-width: 900px) {
+  .profile-page {
+    padding: 22px;
+  }
+
+  .profile-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .photo-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-page {
+    padding: 16px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .profile-card,
+  .form-card,
+  .account-card {
+    padding: 20px;
+  }
+
+  .profile-summary {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+  }
+
+  .avatar span {
+    font-size: 23px;
+  }
+
+  .profile-summary-info h2 {
+    font-size: 17px;
+  }
+
+  .form-grid,
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .form-footer .btn {
+    width: 100%;
+  }
+}

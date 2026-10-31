@@ -1,0 +1,602 @@
+
+<section class="users-page">
+
+  <!-- MENSAGEM DE ERRO GERAL -->
+  @if (errorMessage() && !modalMode()) {
+    <div class="alert error">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  <!-- PESQUISA -->
+  <div class="filters-card">
+    <div class="search-box">
+
+      <span class="material-symbols-rounded">
+        search
+      </span>
+
+      <input
+        type="search"
+        placeholder="Pesquisar por nome ou e-mail..."
+        aria-label="Pesquisar utilizadores"
+        [ngModel]="searchTerm()"
+        (ngModelChange)="onSearch($event)"
+      />
+
+    </div>
+  </div>
+
+  <!-- TABELA DE UTILIZADORES -->
+  <div class="table-card">
+
+    <div class="table-header">
+      <h2>Utilizadores registados</h2>
+      <span>{{ totalUsers() }} utilizador(es)</span>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+
+        <!-- CABEÇALHO DA TABELA -->
+        <thead>
+          <tr>
+            <th>Utilizador</th>
+            <th>Perfil</th>
+            <th>Estado</th>
+
+            <!-- ACÇÕES -->
+            <th>
+              <div class="actions-header">
+
+                <span>Acções</span>
+
+                <!-- CRIAR ADMINISTRADOR OU EXTENSÃO -->
+                @if (
+                  selectedRole() === 'ADMIN' ||
+                  selectedRole() === 'EXTENSION'
+                ) {
+                  <button
+                    type="button"
+                    class="action-btn create-action"
+                    [disabled]="saving()"
+                    [title]="selectedRole() === 'ADMIN'
+                      ? 'Adicionar administrador'
+                      : 'Adicionar utilizador da Extensão'"
+                    [attr.aria-label]="selectedRole() === 'ADMIN'
+                      ? 'Adicionar administrador'
+                      : 'Adicionar utilizador da Extensão'"
+                    (click)="openCreate()"
+                  >
+                    <span class="material-symbols-rounded">
+                      person_add
+                    </span>
+                  </button>
+                }
+
+              </div>
+            </th>
+
+          </tr>
+        </thead>
+
+        <!-- CORPO DA TABELA -->
+        <tbody>
+
+          <!-- CARREGAMENTO -->
+          @if (loading()) {
+
+            <tr>
+              <td colspan="4" class="empty-state">
+                A carregar utilizadores...
+              </td>
+            </tr>
+
+          } @else if (filteredUsers().length === 0) {
+
+            <!-- SEM UTILIZADORES -->
+            <tr>
+              <td colspan="4" class="empty-state">
+
+                @if (selectedRole() === 'EXTENSION') {
+
+                  Nenhum utilizador da Extensão registado.
+                  Utiliza o ícone de adicionar na coluna
+                  Acções para criar o primeiro utilizador.
+
+                } @else if (selectedRole() === 'ADMIN') {
+
+                  Nenhum administrador encontrado.
+                  Utiliza o ícone de adicionar para
+                  criar um administrador.
+
+                } @else {
+
+                  Nenhum utilizador encontrado.
+
+                }
+
+              </td>
+            </tr>
+
+          } @else {
+
+            <!-- LISTA DE UTILIZADORES -->
+            @for (user of filteredUsers(); track user.id) {
+
+              <tr>
+
+                <!-- UTILIZADOR -->
+                <td>
+                  <div class="user-cell">
+
+                    <div class="user-avatar">
+                      {{ user.name.charAt(0).toUpperCase() }}
+                    </div>
+
+                    <div>
+                      <strong>{{ user.name }}</strong>
+                      <small>{{ user.email }}</small>
+                    </div>
+
+                  </div>
+                </td>
+
+                <!-- PERFIL -->
+                <td>
+                  {{ getRoleLabel(user.role) }}
+                </td>
+
+                <!-- ESTADO -->
+                <td>
+                  <span
+                    class="status-badge"
+                    [class.active]="user.accountStatus === 'ACTIVE'"
+                    [class.suspended]="user.accountStatus === 'SUSPENDED'"
+                    [class.disabled]="user.accountStatus === 'DISABLED'"
+                  >
+                    {{ getStatusLabel(user.accountStatus) }}
+                  </span>
+                </td>
+
+                <!-- ACÇÕES DO UTILIZADOR -->
+                <td>
+                  <div class="actions">
+
+                    <!-- CONSULTAR -->
+                    <button
+                      type="button"
+                      class="action-btn view-action"
+                      title="Consultar utilizador"
+                      aria-label="Consultar utilizador"
+                      (click)="openView(user)"
+                    >
+                      <span class="material-symbols-rounded">
+                        visibility
+                      </span>
+                    </button>
+
+                    <!-- EDITAR -->
+                    <button
+                      type="button"
+                      class="action-btn edit-action"
+                      title="Editar utilizador"
+                      aria-label="Editar utilizador"
+                      (click)="openEdit(user)"
+                    >
+                      <span class="material-symbols-rounded">
+                        edit
+                      </span>
+                    </button>
+
+                    <!-- BLOQUEAR / DESBLOQUEAR -->
+                    <button
+                      type="button"
+                      class="action-btn status-action"
+                      [class.unlock-action]="user.accountStatus === 'SUSPENDED'"
+                      [disabled]="user.accountStatus === 'DISABLED' || saving()"
+                      [title]="user.accountStatus === 'ACTIVE'
+                        ? 'Bloquear utilizador'
+                        : user.accountStatus === 'SUSPENDED'
+                          ? 'Desbloquear utilizador'
+                          : 'Conta desactivada'"
+                      [attr.aria-label]="user.accountStatus === 'ACTIVE'
+                        ? 'Bloquear utilizador'
+                        : user.accountStatus === 'SUSPENDED'
+                          ? 'Desbloquear utilizador'
+                          : 'Conta desactivada'"
+                      (click)="openStatus(user)"
+                    >
+                      <span class="material-symbols-rounded">
+                        {{ user.accountStatus === 'ACTIVE'
+                          ? 'lock'
+                          : 'lock_open' }}
+                      </span>
+                    </button>
+
+                    <!-- ELIMINAR -->
+                    <button
+                      type="button"
+                      class="action-btn delete-action"
+                      title="Eliminar utilizador"
+                      aria-label="Eliminar utilizador"
+                      (click)="openDelete(user)"
+                    >
+                      <span class="material-symbols-rounded">
+                        delete
+                      </span>
+                    </button>
+
+                  </div>
+                </td>
+
+              </tr>
+
+            }
+
+          }
+
+        </tbody>
+
+      </table>
+    </div>
+
+  </div>
+
+  <!-- MODAIS: CONSULTAR, EDITAR E ELIMINAR -->
+  @if (selectedUser(); as user) {
+
+    @if (
+      modalMode() === 'view' ||
+      modalMode() === 'edit' ||
+      modalMode() === 'delete'
+    ) {
+
+      <div class="modal-backdrop">
+
+        <div
+          class="modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="user-modal-title"
+        >
+
+          <!-- CABEÇALHO -->
+          <div class="modal-header">
+
+            <h2 id="user-modal-title">
+
+              @switch (modalMode()) {
+
+                @case ('view') {
+                  Detalhes do utilizador
+                }
+
+                @case ('edit') {
+                  Editar utilizador
+                }
+
+                @case ('delete') {
+                  Eliminar utilizador
+                }
+
+              }
+
+            </h2>
+
+            <button
+              type="button"
+              class="close-btn"
+              (click)="closeModal()"
+              [disabled]="saving()"
+              aria-label="Fechar"
+            >
+              <span class="material-symbols-rounded">
+                close
+              </span>
+            </button>
+
+          </div>
+
+          <!-- ERROS DO MODAL -->
+          @if (errorMessage()) {
+            <div class="alert error">
+              {{ errorMessage() }}
+            </div>
+          }
+
+          <!-- CONSULTAR -->
+          @if (modalMode() === 'view') {
+
+            <div class="details">
+
+              <p>
+                <strong>Nome:</strong>
+                {{ user.name }}
+              </p>
+
+              <p>
+                <strong>E-mail:</strong>
+                {{ user.email }}
+              </p>
+
+              <p>
+                <strong>Perfil:</strong>
+                {{ getRoleLabel(user.role) }}
+              </p>
+
+              <p>
+                <strong>Estado:</strong>
+                {{ getStatusLabel(user.accountStatus) }}
+              </p>
+
+              <p>
+                <strong>E-mail verificado:</strong>
+                {{ user.emailVerified ? 'Sim' : 'Não' }}
+              </p>
+
+            </div>
+
+            <div class="modal-actions">
+
+              <button
+                type="button"
+                class="secondary-btn"
+                (click)="closeModal()"
+              >
+                Fechar
+              </button>
+
+            </div>
+
+          }
+
+          <!-- EDITAR -->
+          @if (modalMode() === 'edit') {
+
+            <form
+              #editForm="ngForm"
+              (ngSubmit)="saveUser()"
+            >
+
+              <label for="edit-name">
+                Nome
+              </label>
+
+              <input
+                id="edit-name"
+                name="name"
+                type="text"
+                [(ngModel)]="editName"
+                required
+              />
+
+              <label for="edit-email">
+                E-mail
+              </label>
+
+              <input
+                id="edit-email"
+                name="email"
+                type="email"
+                [(ngModel)]="editEmail"
+                required
+                email
+              />
+
+              <div class="modal-actions">
+
+                <button
+                  type="button"
+                  class="secondary-btn"
+                  (click)="closeModal()"
+                  [disabled]="saving()"
+                >
+                  Cancelar
+                </button>
+
+                <button
+                  type="submit"
+                  class="primary-btn"
+                  [disabled]="saving() || editForm.invalid"
+                >
+                  {{ saving()
+                    ? 'A guardar...'
+                    : 'Guardar alterações' }}
+                </button>
+
+              </div>
+
+            </form>
+
+          }
+
+          <!-- ELIMINAR -->
+          @if (modalMode() === 'delete') {
+
+            <p class="delete-message">
+              Tens a certeza de que pretendes eliminar
+              <strong>{{ user.name }}</strong>?
+            </p>
+
+            <p class="delete-warning">
+              Esta operação pode ser irreversível.
+            </p>
+
+            <div class="modal-actions">
+
+              <button
+                type="button"
+                class="secondary-btn"
+                (click)="closeModal()"
+                [disabled]="saving()"
+              >
+                Cancelar
+              </button>
+
+              <button
+                type="button"
+                class="danger-btn"
+                (click)="confirmDelete()"
+                [disabled]="saving()"
+              >
+                {{ saving()
+                  ? 'A eliminar...'
+                  : 'Eliminar' }}
+              </button>
+
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+    }
+
+  }
+
+  <!-- MODAL: CRIAR ADMINISTRADOR OU EXTENSÃO -->
+  @if (modalMode() === 'create') {
+
+    <div class="modal-backdrop">
+
+      <div
+        class="modal create-user-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-user-title"
+      >
+
+        <!-- CABEÇALHO -->
+        <div class="modal-header">
+
+          <div>
+
+            <h2 id="create-user-title">
+              {{ createRole === 'ADMIN'
+                ? 'Novo administrador'
+                : 'Novo utilizador da Extensão' }}
+            </h2>
+
+            <p class="modal-subtitle">
+              Criar uma conta interna no Nzoji.
+            </p>
+
+          </div>
+
+          <button
+            type="button"
+            class="close-btn"
+            (click)="closeModal()"
+            [disabled]="saving()"
+            aria-label="Fechar"
+          >
+            <span class="material-symbols-rounded">
+              close
+            </span>
+          </button>
+
+        </div>
+
+        <!-- ERROS -->
+        @if (errorMessage()) {
+          <div class="alert error">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <!-- FORMULÁRIO -->
+        <form
+          #createForm="ngForm"
+          (ngSubmit)="createInternalUser()"
+        >
+
+          <!-- NOME -->
+          <label for="create-name">
+            Nome completo
+          </label>
+
+          <input
+            id="create-name"
+            name="name"
+            type="text"
+            placeholder="Nome do utilizador"
+            [(ngModel)]="createName"
+            required
+          />
+
+          <!-- E-MAIL -->
+          <label for="create-email">
+            E-mail
+          </label>
+
+          <input
+            id="create-email"
+            name="email"
+            type="email"
+            placeholder="exemplo@isptec.co.ao"
+            [(ngModel)]="createEmail"
+            required
+            email
+          />
+
+          <!-- PERFIL DEFINIDO PELA SECÇÃO -->
+          <div class="role-help">
+
+            <strong>Perfil:</strong>
+
+            {{ createRole === 'ADMIN'
+              ? 'Administrador'
+              : 'Extensão' }}
+
+            <p>
+              @if (createRole === 'ADMIN') {
+
+                O administrador poderá gerir
+                utilizadores e contas internas.
+
+              } @else {
+
+                A Extensão será responsável pela
+                validação de empresas e vagas.
+
+              }
+            </p>
+
+          </div>
+
+          <!-- BOTÕES -->
+          <div class="modal-actions">
+
+            <button
+              type="button"
+              class="secondary-btn"
+              (click)="closeModal()"
+              [disabled]="saving()"
+            >
+              Cancelar
+            </button>
+
+            <button
+              type="submit"
+              class="primary-btn"
+              [disabled]="saving() || createForm.invalid"
+            >
+              {{ saving()
+                ? 'A criar...'
+                : 'Criar utilizador' }}
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  }
+
+</section>

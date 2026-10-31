@@ -75,6 +75,7 @@
       </div>
     }
 
+    <a routerLink="/admin/approvals" routerLinkActive="active" class="sidebar-link"><span class="material-symbols-rounded sidebar-icon">fact_check</span><span>Aprovação de perfis</span></a>
     <!-- Vagas -->
     <a
       routerLink="/admin/jobs"
@@ -101,14 +102,14 @@
 
     <!-- Relatórios -->
     <a
-      routerLink="/admin/reports"
+      routerLink="/admin/overview"
       routerLinkActive="active"
       class="sidebar-link"
     >
       <span class="material-symbols-rounded sidebar-icon">
         bar_chart
       </span>
-      <span>Relatórios</span>
+      <span>Resumo de estágios</span>
     </a>
 
     <!-- Notificações -->
@@ -125,16 +126,17 @@
 
     <!-- Configurações -->
     <!-- Meu Perfil -->
+    <!-- Meu Perfil -->
     <a
-    routerLink="/admin/profile"
-    routerLinkActive="active"
-    class="sidebar-link"
+      routerLink="/admin/profile"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="sidebar-link"
     >
-    <span class="material-symbols-rounded sidebar-icon">
+      <span class="material-symbols-rounded sidebar-icon">
         person
-    </span>
-
-    <span>Meu Perfil</span>
+      </span>
+      <span>Meu Perfil</span>
     </a>
 
   </nav>

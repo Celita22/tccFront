@@ -1,0 +1,204 @@
+/* NZOJI | Gestão de utilizadores */
+:host{display:block;width:100%;min-width:0;color:#0b224d;font-family:'Plus Jakarta Sans',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+.users-page{width:100%;padding:22px 28px 36px}
+/* Pesquisa */
+.filters-card{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:20px;background:#fff;border:1px solid #e8eef6;border-radius:16px;box-shadow:0 3px 16px rgba(6,40,89,.035)}
+.search-box{display:flex;align-items:center;gap:11px;flex:1;min-width:0;height:48px;padding:0 15px;background:#f5f8fd;border:1px solid #e2eaf5;border-radius:11px;transition:background .2s,border-color .2s,box-shadow .2s}
+.search-box:focus-within{background:#fff;border-color:#0054d6;box-shadow:0 0 0 4px rgba(0,84,214,.09)}
+.search-box>.material-symbols-rounded{font-size:21px;color:#557299}
+.search-box input{width:100%;min-width:0;outline:0;border:0;background:transparent;color:#0b224d;font:500 13px 'Plus Jakarta Sans',sans-serif}
+.search-box input::placeholder{color:#98a7ba}
+.search-box input::-webkit-search-cancel-button{-webkit-appearance:none}
+.clear-search{display:grid;place-items:center;flex-shrink:0;width:27px;height:27px;border:0;border-radius:7px;background:#e6edf7;color:#59708e;cursor:pointer}
+.clear-search .material-symbols-rounded{font-size:17px}
+.clear-search:hover{background:#d8e5f5;color:#062859}
+.refresh-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0;height:48px;padding:0 19px;border:1px solid #d8e5f5;border-radius:11px;background:#fff;color:#062859;font:700 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.refresh-btn .material-symbols-rounded{font-size:19px}
+.refresh-btn:hover:not(:disabled){background:#edf4ff;transform:translateY(-1px)}
+.refresh-btn:disabled{opacity:.55;cursor:not-allowed}
+.alert{padding:13px 16px;margin-bottom:18px;border-radius:10px;font-size:13px;line-height:1.6}
+.alert.error{background:#fff1f2;border:1px solid #fecdd3;color:#b42338}
+.alert.success{background:#ecfdf3;border:1px solid #b7efce;color:#157347}
+/* Tabela */
+.table-card{overflow:hidden;background:#fff;border:1px solid #e6edf5;border-radius:16px;box-shadow:0 5px 24px rgba(6,40,89,.045)}
+.table-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:21px 24px;border-bottom:1px solid #edf1f7}
+.table-header h2{margin:0;color:#062859;font-size:16px;font-weight:800}
+.table-header>span{padding:7px 12px;border-radius:999px;background:#eef4ff;color:#38639b;font-size:11px;font-weight:700;white-space:nowrap}
+.table-wrapper{width:100%;overflow-x:auto}
+.table-wrapper table{width:100%;min-width:680px;border-collapse:collapse;text-align:left}
+.table-wrapper thead{background:#f7f9fd}
+.table-wrapper th{padding:15px 21px;color:#74869e;font-size:10px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;white-space:nowrap}
+.table-wrapper td{padding:16px 21px;border-top:1px solid #edf1f7;color:#43546e;font-size:12px;vertical-align:middle}
+.table-wrapper tbody tr{transition:background .2s}
+.table-wrapper tbody tr:hover{background:#fafcff}
+.user-cell{display:flex;align-items:center;gap:12px;min-width:210px}
+.user-avatar{display:grid;place-items:center;flex-shrink:0;width:39px;height:39px;border-radius:12px;background:#e9f1ff;color:#1554a0;font-size:14px;font-weight:800}
+.user-cell strong{display:block;margin-bottom:4px;color:#152f58;font-size:12px;font-weight:750}
+.user-cell small{display:block;color:#8291a7;font-size:11px;overflow-wrap:anywhere}
+/* Etiquetas coloridas, iguais à referência */
+.role-badge,.status-badge{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:100%;min-height:28px;padding:6px 11px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.role-badge .material-symbols-rounded{font-size:16px;font-weight:600}
+.role-badge.company{background:#eaf3ff;color:#1266db}
+.role-badge.student{background:#e8faef;color:#16803d}
+.role-badge.extension{background:#f1eaff;color:#7440b7}
+.role-badge.admin{background:#fff2d7;color:#996300}
+.status-badge.active{background:#e9faef;color:#17813c}
+.status-badge.suspended{background:#fde9ed;color:#c6283e}
+.status-badge.disabled{background:#eef0f5;color:#64748b}
+.status-dot{display:inline-block;flex-shrink:0;width:8px;height:8px;border-radius:50%;background:currentColor}
+
+/* ACÇÕES */
+
+/* Cabeçalho da coluna Acções */
+.actions-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.actions-header > span {
+  color: #74869e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+/* Botões de acção */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+/* Estilo comum aos botões */
+.actions .action-btn,
+.actions-header .action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 34px;
+  height: 34px;
+  padding: 0;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Ícones */
+.actions .action-btn .material-symbols-rounded,
+.actions-header .action-btn .material-symbols-rounded {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Hover */
+.actions .action-btn:hover:not(:disabled),
+.actions-header .action-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: currentColor;
+}
+
+/* Consultar */
+.actions .view-action {
+  background: #eaf3ff;
+  color: #2367bd;
+}
+
+/* Editar */
+.actions .edit-action {
+  background: #edf0ff;
+  color: #535ac5;
+}
+
+/* Bloquear */
+.actions .status-action {
+  background: #fff4dc;
+  color: #a56b00;
+}
+
+/* Desbloquear */
+.actions .unlock-action {
+  background: #e7f9ee;
+  color: #16803d;
+}
+
+/* Eliminar */
+.actions .delete-action {
+  background: #fdecef;
+  color: #c83346;
+}
+
+/* Criar Administrador ou Extensão */
+.actions-header .create-action {
+  background: #e8f8ef;
+  color: #15803d;
+}
+
+.actions-header .create-action:hover:not(:disabled) {
+  background: #cef0db;
+  color: #11632f;
+}
+
+/* Botões desactivados */
+.actions .action-btn:disabled,
+.actions-header .action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+.create-action {
+  background: #e8f8ef;
+  color: #15803d;
+}
+
+.create-action:hover {
+  background: #cef0db;
+  color: #11632f;
+}
+.actions button:disabled{opacity:.4;cursor:not-allowed}
+.empty-state{padding:60px 20px;text-align:center;color:#8796aa;font-size:13px}
+/* Modais de consultar, editar e eliminar */
+.modal-backdrop{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,25,56,.55);backdrop-filter:blur(4px)}
+.modal{width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:27px 28px;border:1px solid #e6edf5;border-radius:18px;background:#fff;box-shadow:0 24px 75px rgba(4,20,48,.2)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.modal-header h2{margin:0;color:#062859;font-size:19px;font-weight:800}
+.close-btn{display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;border:0;border-radius:9px;background:#f0f4fa;color:#71829a;cursor:pointer}
+.close-btn:hover{background:#e4edf9;color:#062859}
+.close-btn:disabled{opacity:.5;cursor:not-allowed}
+.details{display:flex;flex-direction:column;gap:10px}
+.details p{margin:0;padding:13px 15px;border:1px solid #edf2f8;border-radius:10px;background:#f8fafd;color:#4f6078;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.details strong{color:#062859;font-weight:800}
+.modal form{display:flex;flex-direction:column}
+.modal form label{margin-bottom:8px;color:#18335c;font-size:12px;font-weight:700}
+.modal form input{width:100%;height:46px;padding:0 14px;margin-bottom:20px;border:1px solid #dbe5f1;border-radius:10px;background:#fff;color:#0b224d;font:500 13px 'Plus Jakarta Sans',sans-serif;outline:0;transition:border-color .2s,box-shadow .2s}
+.modal form input:focus{border-color:#0054d6;box-shadow:0 0 0 4px rgba(0,84,214,.08)}
+.delete-message{margin:0 0 14px;color:#40536e;font-size:13px;line-height:1.8}
+.delete-message strong{color:#062859}
+.delete-warning{margin:0;padding:14px 15px;border:1px solid #fee2e2;border-radius:10px;background:#fff2f2;color:#b42332;font-size:12px;line-height:1.6}
+.modal-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:26px}
+.modal-actions button{min-height:43px;padding:0 18px;border:1px solid #dce5f0;border-radius:10px;background:#fff;color:#40536e;font:700 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.modal-actions button:hover:not(:disabled){background:#f2f6fb;transform:translateY(-1px)}
+.modal-actions .primary-btn{border-color:#ffc400;background:#ffc400;color:#062859}
+.modal-actions .primary-btn:hover:not(:disabled){background:#e6b000}
+.modal-actions .danger-btn{border-color:#d92d44;background:#d92d44;color:#fff}
+.modal-actions .danger-btn:hover:not(:disabled){background:#b51f34}
+.modal-actions button:disabled{opacity:.5;cursor:not-allowed}
+:host button:focus-visible{outline:3px solid rgba(0,84,214,.35);outline-offset:2px}
+@media(max-width:900px){.users-page{padding:20px 18px 30px}.table-wrapper th,.table-wrapper td{padding:14px 16px}}
+@media(max-width:600px){.users-page{padding:14px 10px 24px}.filters-card{padding:12px;gap:9px}.search-box{height:44px;padding:0 10px}.search-box input{font-size:12px}.refresh-btn{height:44px;width:44px;padding:0}.refresh-btn span:last-child{display:none}.table-header{padding:17px 15px}.table-header h2{font-size:14px}.table-header>span{font-size:10px}.modal{padding:22px 18px}.modal-actions{flex-wrap:wrap}.modal-actions button{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}

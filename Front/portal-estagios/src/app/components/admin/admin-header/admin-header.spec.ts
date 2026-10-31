@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AdminHeader } from './admin-header';
@@ -8,6 +9,7 @@ describe('AdminHeader', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [provideRouter([])],
       imports: [AdminHeader]
     })
     .compileComponents();

@@ -1,42 +1,46 @@
 
 <header class="admin-header">
 
-  <!-- Título da área -->
+  <!-- Título -->
   <div class="header-title">
     <h1>Painel do Administrador</h1>
   </div>
 
-  <!-- Área direita do cabeçalho -->
+  <!-- Área direita -->
   <div class="header-actions">
 
-    <!-- Notificações -->
-    <a
-      routerLink="/admin/notifications"
-      class="notification-button"
-      aria-label="Notificações"
-    >
-      <span class="material-symbols-rounded">
-        notifications
-      </span>
-    </a>
+   
 
     <!-- Perfil do administrador -->
     <div class="admin-profile">
 
       <!-- Avatar -->
       <div class="admin-avatar">
-        {{ adminInitials }}
+
+        <img
+          *ngIf="adminPhoto(); else initialsAvatar"
+          [src]="adminPhoto()"
+          alt="Fotografia do administrador"
+          class="admin-avatar-image"
+        />
+
+        <ng-template #initialsAvatar>
+          <span>{{ adminInitials() }}</span>
+        </ng-template>
+
       </div>
 
-      <!-- Dados do administrador -->
+      <!-- Informações -->
       <div class="admin-info">
+
         <span class="admin-name">
-          {{ adminName }}
+          {{ adminName() }}
         </span>
 
         <span class="admin-role">
           Administrador
         </span>
+
       </div>
 
     </div>

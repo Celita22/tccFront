@@ -35,3 +35,4 @@
 
   background: #f5f8fc;
 }
+@media(max-width:700px){.admin-layout{flex-direction:column}}

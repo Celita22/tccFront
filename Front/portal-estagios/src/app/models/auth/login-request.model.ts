@@ -3,9 +3,3 @@ export interface LoginRequest {
   password: string;
 }
 
-export type UserRole =
-  | 'STUDENT'
-  | 'COMPANY'
-  | 'EXTENSION'
-  | 'ADMIN';
-

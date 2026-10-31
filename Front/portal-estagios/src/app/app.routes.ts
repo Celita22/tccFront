@@ -12,11 +12,9 @@ import { CompanyLayout } from './layouts/company-layout/company-layout';
 
 
 import { Home } from './pages/student/home/home';
-import { Jobs } from './pages/student/jobs/jobs';
 import { Applications } from './pages/student/applications/applications';
-import { Profile } from './pages/student/profile/profile';
-import { Notifications } from './pages/student/notifications/notifications';
-import { Support } from './pages/student/support/support';
+
+
 
 
 
@@ -27,6 +25,9 @@ import { Home as ExtensionHome } from './pages/extension/home/home';
 
 
 import { Home as AdminHome } from './pages/admin/home/home';
+import { Profile as AdminProfile } from './pages/admin/profile/profile';
+import { ChangePassword } from './pages/auth/change-password/change-password';
+import { Users } from './pages/admin/users/users';
 
 
 
@@ -52,6 +53,11 @@ export const routes: Routes = [
     path: 'reset-password',
     component: ResetPassword,
   },
+
+  {
+    path: 'change-password',
+    component: ChangePassword
+  },
    /* Área do estudante */
   {
     path: 'student',
@@ -71,29 +77,11 @@ export const routes: Routes = [
       },
 
       {
-        path: 'jobs',
-        component: Jobs,
-      },
-
-      {
         path: 'applications',
         component: Applications,
       },
 
-      {
-        path: 'profile',
-        component: Profile,
-      },
-
-      {
-        path: 'notifications',
-        component: Notifications,
-      },
-
-      {
-        path: 'support',
-        component: Support,
-      },
+      
       
     ],
     
@@ -112,6 +100,7 @@ export const routes: Routes = [
             path: 'home',
             component: CompanyHome,
           },
+          
         ],
       },
 
@@ -146,8 +135,19 @@ export const routes: Routes = [
             path: 'home',
             component: AdminHome,
           },
+          {
+            path: 'profile',
+            component: AdminProfile,
+          },
+          {
+            path: 'users',
+            component: Users
+          },
+          {
+            path: 'users/:type',
+            component: Users
+          },
         ],
       }, 
   
 ];
-

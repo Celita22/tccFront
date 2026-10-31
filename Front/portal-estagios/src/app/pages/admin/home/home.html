@@ -1,1 +1,248 @@
-<p>home works!</p>
+
+<div class="admin-dashboard">
+
+  
+
+  <!-- Banner -->
+  <section class="admin-welcome">
+    <div class="welcome-content">
+      <span class="welcome-label">PAINEL ADMINISTRATIVO</span>
+
+      <h2>Bem-vindo ao Nzoji!</h2>
+
+      <p>
+        Gere os utilizadores e acompanha a actividade
+        da plataforma num único lugar.
+      </p>
+
+      <div class="welcome-accent"></div>
+    </div>
+  </section>
+
+  <!-- Erros -->
+  @if (errorMessage()) {
+    <div class="dashboard-error" role="alert">
+
+      <span>{{ errorMessage() }}</span>
+
+      <button
+        type="button"
+        (click)="loadDashboard()"
+      >
+        Tentar novamente
+      </button>
+
+    </div>
+  }
+
+  <!-- Indicadores -->
+  <section class="stats-grid">
+
+    <!-- Total de utilizadores -->
+    <article class="stat-card">
+
+      <div class="stat-icon">
+        <span class="material-symbols-rounded">
+          groups
+        </span>
+      </div>
+
+      <div class="stat-content">
+        <p>Total de utilizadores</p>
+
+        <h3>
+          {{ loading() || errorMessage() ? '—' : totalUsers() }}
+        </h3>
+      </div>
+
+    </article>
+
+    <!-- Estudantes -->
+    <article class="stat-card">
+
+      <div class="stat-icon">
+        <span class="material-symbols-rounded">
+          school
+        </span>
+      </div>
+
+      <div class="stat-content">
+        <p>Estudantes</p>
+
+        <h3>
+          {{ loading() || errorMessage() ? '—' : totalStudents() }}
+        </h3>
+      </div>
+
+    </article>
+
+    <!-- Empresas -->
+    <article class="stat-card">
+
+      <div class="stat-icon">
+        <span class="material-symbols-rounded">
+          business
+        </span>
+      </div>
+
+      <div class="stat-content">
+        <p>Empresas</p>
+
+        <h3>
+          {{ loading() || errorMessage() ? '—' : totalCompanies() }}
+        </h3>
+      </div>
+
+    </article>
+
+    <!-- Contas bloqueadas -->
+    <article class="stat-card">
+
+      <div class="stat-icon">
+        <span class="material-symbols-rounded">
+          block
+        </span>
+      </div>
+
+      <div class="stat-content">
+        <p>Contas bloqueadas</p>
+
+        <h3>
+          {{ loading() || errorMessage() ? '—' : totalBlocked() }}
+        </h3>
+      </div>
+
+    </article>
+
+  </section>
+
+  <!-- Gestão de utilizadores -->
+  <section class="dashboard-panel">
+
+    <div class="panel-heading">
+
+      <div>
+        <h2>Gestão de utilizadores</h2>
+
+        <p>
+          Consulta os utilizadores registados na plataforma.
+        </p>
+      </div>
+
+      <a
+        routerLink="/admin/users"
+        class="view-all"
+      >
+        Ver todos
+
+        <span class="material-symbols-rounded">
+          arrow_forward
+        </span>
+      </a>
+
+    </div>
+
+    <div class="table-wrapper">
+
+      <table class="users-table">
+
+        <thead>
+          <tr>
+            <th>Utilizador</th>
+            <th>Perfil</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @if (loading()) {
+
+            <tr>
+              <td colspan="3" class="table-empty">
+                A carregar utilizadores...
+              </td>
+            </tr>
+
+          } @else if (errorMessage()) {
+
+            <tr>
+              <td colspan="3" class="table-empty">
+                Não foi possível apresentar os utilizadores.
+              </td>
+            </tr>
+
+          } @else {
+
+            @for (user of users().slice(0, 5); track user.id) {
+
+              <tr>
+
+                <td>
+                  <div class="user-info">
+
+                    <strong>{{ user.name }}</strong>
+
+                    <small>{{ user.email }}</small>
+
+                  </div>
+                </td>
+
+                <td>
+                  @switch (user.role) {
+
+                    @case ('STUDENT') {
+                      Estudante
+                    }
+
+                    @case ('COMPANY') {
+                      Empresa
+                    }
+
+                    @case ('EXTENSION') {
+                      Extensão
+                    }
+
+                    @case ('ADMIN') {
+                      Administrador
+                    }
+
+                  }
+                </td>
+
+                <td>
+                  <span
+                    class="status-badge"
+                    [class.blocked]="user.accountStatus === 'SUSPENDED'"
+                  >
+                    {{
+                      user.accountStatus === 'ACTIVE'
+                        ? 'Activo'
+                        : 'Bloqueado'
+                    }}
+                  </span>
+                </td>
+
+              </tr>
+
+            } @empty {
+
+              <tr>
+                <td colspan="3" class="table-empty">
+                  Ainda não existem utilizadores registados.
+                </td>
+              </tr>
+
+            }
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</div>

@@ -55,8 +55,13 @@ export class Notification {
     this.show('error', title, message);
   }
 
-  warning(title: string, message: string): void {
-    this.show('warning', title, message);
+  warning(
+    title: string,
+    message: string,
+    actionLabel?: string,
+    action?: () => void
+  ): void {
+    this.show('warning', title, message, actionLabel, action);
   }
 
   info(title: string, message: string): void {

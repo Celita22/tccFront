@@ -1,0 +1,414 @@
+
+<section class="profile-page">
+
+  <!-- CABEÇALHO -->
+  <div class="page-header">
+    <div>
+      <h1>Meu Perfil</h1>
+
+      <p>
+        Gere as tuas informações pessoais e os dados
+        da tua conta.
+      </p>
+    </div>
+  </div>
+
+  <!-- CARREGAMENTO -->
+  <div
+    *ngIf="loading()"
+    class="loading-state"
+  >
+    <div class="spinner"></div>
+
+    <p>A carregar informações do perfil...</p>
+  </div>
+
+  <!-- CONTEÚDO DO PERFIL -->
+  <ng-container *ngIf="!loading() && profile() as admin">
+
+    <!-- CARTÃO DO PERFIL -->
+    <div class="profile-card">
+
+      <div class="profile-summary">
+
+        <!-- FOTOGRAFIA -->
+        <div class="avatar-wrapper">
+
+          <div class="avatar">
+
+            <ng-container
+              *ngIf="photoPreview() as photo; else initialsAvatar"
+            >
+              <img
+                [src]="photo"
+                alt="Fotografia do administrador"
+              />
+            </ng-container>
+
+            <ng-template #initialsAvatar>
+              <span>{{ initials() }}</span>
+            </ng-template>
+
+          </div>
+
+          <span
+            class="avatar-indicator"
+            [class.inactive]="
+              admin.accountStatus !== 'ACTIVE'
+            "
+          ></span>
+
+        </div>
+
+        <!-- IDENTIDADE -->
+        <div class="profile-summary-info">
+
+          <h2>{{ admin.name }}</h2>
+
+          <p>{{ admin.email }}</p>
+
+          <div class="profile-badges">
+
+            <span class="role-badge">
+              Administrador
+            </span>
+
+            <span
+              class="status-badge"
+              [class.inactive]="
+                admin.accountStatus !== 'ACTIVE'
+              "
+            >
+              {{ accountStatusLabel() }}
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ACÇÕES DA FOTOGRAFIA -->
+      <div class="photo-actions">
+
+        <label
+          class="btn btn-outline"
+          [class.disabled]="uploading()"
+        >
+          <span>
+            {{
+              uploading()
+                ? 'A carregar...'
+                : 'Alterar fotografia'
+            }}
+          </span>
+
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            (change)="uploadPhoto($event)"
+            [disabled]="uploading()"
+            hidden
+          />
+        </label>
+
+        <button
+          type="button"
+          class="btn btn-remove"
+          (click)="deletePhoto()"
+          [disabled]="uploading() || !hasPhoto()"
+        >
+          Remover
+        </button>
+
+      </div>
+
+    </div>
+
+    <p class="photo-hint">
+      Formatos permitidos: JPG, PNG e WEBP.
+      Tamanho máximo: 2 MB.
+    </p>
+
+    <!-- FORMULÁRIO -->
+    <form
+      class="form-card"
+      [formGroup]="form"
+      (ngSubmit)="saveProfile()"
+    >
+
+      <div class="section-heading">
+        <div>
+          <h2>Informações pessoais</h2>
+
+          <p>
+            Actualiza os dados associados ao teu perfil.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+
+        <!-- NOME -->
+        <div class="form-group">
+
+          <label for="name">
+            Nome completo
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            placeholder="Introduz o teu nome completo"
+            maxlength="150"
+            [class.invalid]="
+              form.controls.name.invalid &&
+              form.controls.name.touched
+            "
+          />
+
+          <small
+            class="field-error"
+            *ngIf="
+              form.controls.name.invalid &&
+              form.controls.name.touched
+            "
+          >
+            Introduz um nome válido.
+          </small>
+
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group">
+
+          <label for="email">
+            E-mail
+          </label>
+
+          <input
+            id="email"
+            type="email"
+            [value]="admin.email"
+            readonly
+          />
+
+          <small class="field-hint">
+            A alteração do e-mail requer confirmação.
+          </small>
+
+        </div>
+
+        <!-- TELEFONE -->
+        <div class="form-group">
+
+          <label for="phone">
+            Telefone
+          </label>
+
+          <input
+            id="phone"
+            type="tel"
+            formControlName="phone"
+            placeholder="Ex.: 923 000 000"
+            maxlength="20"
+          />
+
+          <small
+            class="field-error"
+            *ngIf="
+              form.controls.phone.invalid &&
+              form.controls.phone.touched
+            "
+          >
+            O telefone não pode ultrapassar
+            20 caracteres.
+          </small>
+
+        </div>
+
+        <!-- CARGO -->
+        <div class="form-group">
+
+          <label for="jobTitle">
+            Cargo
+          </label>
+
+          <input
+            id="jobTitle"
+            type="text"
+            formControlName="jobTitle"
+            placeholder="Ex.: Administrador do Sistema"
+            maxlength="100"
+          />
+
+          <small
+            class="field-error"
+            *ngIf="
+              form.controls.jobTitle.invalid &&
+              form.controls.jobTitle.touched
+            "
+          >
+            O cargo não pode ultrapassar
+            100 caracteres.
+          </small>
+
+        </div>
+
+        <!-- DEPARTAMENTO -->
+        <div class="form-group">
+
+          <label for="department">
+            Departamento
+          </label>
+
+          <input
+            id="department"
+            type="text"
+            formControlName="department"
+            placeholder="Ex.: Tecnologias de Informação"
+            maxlength="100"
+          />
+
+          <small
+            class="field-error"
+            *ngIf="
+              form.controls.department.invalid &&
+              form.controls.department.touched
+            "
+          >
+            O departamento não pode ultrapassar
+            100 caracteres.
+          </small>
+
+        </div>
+
+        <!-- PERFIL DE ACESSO -->
+        <div class="form-group">
+
+          <label for="role">
+            Perfil de acesso
+          </label>
+
+          <input
+            id="role"
+            type="text"
+            value="Administrador"
+            readonly
+          />
+
+        </div>
+
+      </div>
+
+      <!-- BOTÕES -->
+      <div class="form-footer">
+
+        <button
+          type="button"
+          class="btn btn-cancel"
+          (click)="cancelChanges()"
+          [disabled]="saving() || uploading()"
+        >
+          Cancelar alterações
+        </button>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="
+            saving() ||
+            uploading() ||
+            form.invalid ||
+            !form.dirty
+          "
+        >
+          <span *ngIf="!saving()">
+            Guardar alterações
+          </span>
+
+          <span *ngIf="saving()">
+            A guardar...
+          </span>
+        </button>
+
+      </div>
+
+    </form>
+
+    <!-- INFORMAÇÕES DA CONTA -->
+    <div class="account-card">
+
+      <div class="section-heading">
+        <div>
+          <h2>Informações da conta</h2>
+
+          <p>
+            Dados de identificação e segurança.
+          </p>
+        </div>
+      </div>
+
+      <div class="account-grid">
+
+        <!-- IDENTIFICADOR -->
+        <div class="account-item">
+
+          <span>Identificador</span>
+
+          <strong>
+            #{{ admin.userId }}
+          </strong>
+
+        </div>
+
+        <!-- ESTADO -->
+        <div class="account-item">
+
+          <span>Estado da conta</span>
+
+          <strong>
+            {{ accountStatusLabel() }}
+          </strong>
+
+        </div>
+
+        <!-- DATA DE CRIAÇÃO -->
+        <div class="account-item">
+
+          <span>Data de criação do perfil</span>
+
+          <strong>
+            {{
+              admin.createdAt
+                ? (admin.createdAt | date:'dd/MM/yyyy')
+                : '—'
+            }}
+          </strong>
+
+        </div>
+
+        <!-- ÚLTIMA ACTUALIZAÇÃO -->
+        <div class="account-item">
+
+          <span>Última actualização</span>
+
+          <strong>
+            {{
+              admin.updatedAt
+                ? (admin.updatedAt | date:'dd/MM/yyyy HH:mm')
+                : '—'
+            }}
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</section>

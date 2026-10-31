@@ -1,4 +1,3 @@
-
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -46,6 +45,7 @@ export class Login {
     }
 
     this.isLoading = true;
+    this.notificationService.close();
 
     this.authService.login({
       email: this.email.trim(),
@@ -56,40 +56,56 @@ export class Login {
 
         this.isLoading = false;
 
-        // Guardar temporariamente a sessão
+        // Guardar o token JWT
         sessionStorage.setItem(
           'nzoji_access_token',
           response.accessToken
         );
 
+        // Guardar os dados do utilizador
         sessionStorage.setItem(
           'nzoji_user',
           JSON.stringify({
             id: response.userId,
             name: response.name,
             email: response.email,
-            role: response.role
+            role: response.role,
+            mustChangePassword: response.mustChangePassword
           })
         );
+
+        // Verificar se a alteração da palavra-passe é obrigatória
+        if (response.mustChangePassword) {
+
+          void this.router.navigate(['/change-password']);
+
+          return;
+        }
 
         // Redireccionar conforme o perfil
         switch (response.role) {
 
           case 'STUDENT':
-            this.router.navigate(['/student/home']);
+            void this.router.navigate(['/student/home']);
             break;
 
           case 'COMPANY':
-            this.router.navigate(['/company/home']);
+            void this.router.navigate(['/company/home']);
             break;
 
           case 'EXTENSION':
-            this.router.navigate(['/extension/home']);
+            void this.router.navigate(['/extension/home']);
             break;
 
           case 'ADMIN':
-            this.router.navigate(['/admin/home']);
-            break; 
+            void this.router.navigate(['/admin/home']);
+            break;
+
+          default:
+            this.notificationService.error(
+              'Perfil desconhecido',
+              'Não foi possível identificar o teu perfil.'
+            );
         }
       },
 
