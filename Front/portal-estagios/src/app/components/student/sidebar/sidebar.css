@@ -1,17 +1,24 @@
 /* ========================================
    SIDEBAR DO ESTUDANTE
    ======================================== */
+:host {
+  display: block;
+}
 
 .student-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+
   display: flex;
   flex-direction: column;
 
-  flex-shrink: 0;
-
   width: 235px;
   height: 100vh;
+  height: 100dvh;
 
   padding: 28px 15px 24px;
+  box-sizing: border-box;
 
   background: linear-gradient(
     180deg,
@@ -20,8 +27,15 @@
   );
 
   color: #ffffff;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1000;
 }
 
+.sidebar-bottom {
+  margin-top: auto;
+}
 
 /* ========================================
    LOGÓTIPO
@@ -50,6 +64,8 @@
 
   object-fit: contain;
 }
+
+
 
 
 /* ========================================

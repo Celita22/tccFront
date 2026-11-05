@@ -1,0 +1,29 @@
+.extension-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f8fc;
+}
+
+.extension-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.extension-content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+  background: #f5f8fc;
+}
+
+@media (max-width: 800px) {
+  .extension-layout {
+    flex-direction: column;
+  }
+
+  .extension-content {
+    padding: 18px;
+  }
+}

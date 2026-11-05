@@ -1,0 +1,712 @@
+<section class="company-jobs-page">
+
+  <!-- CABEÇALHO -->
+
+  <div class="jobs-page-header">
+    <div>
+     
+      <h2>Minhas Vagas</h2>
+      <p>
+        Cria e gere as oportunidades de estágio,
+        acompanha as validações e os lugares disponíveis.
+      </p>
+    </div>
+
+    <div class="header-buttons">
+      <button
+        type="button"
+        class="btn-outline"
+        (click)="loadData()"
+        [disabled]="loading()"
+      >
+        <span class="material-symbols-rounded">refresh</span>
+        Actualizar
+      </button>
+
+      @if (!showForm()) {
+        <button
+          type="button"
+          class="btn-primary"
+          (click)="createJob()"
+          [disabled]="!approved()"
+          [title]="!approved()
+            ? 'A empresa deve ser aprovada pela Extensão'
+            : 'Criar uma nova vaga'"
+        >
+          <span class="material-symbols-rounded">add</span>
+          Nova vaga
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- MENSAGENS -->
+
+  @if (successMessage()) {
+    <div class="alert alert-success" role="status">
+      <span class="material-symbols-rounded">check_circle</span>
+      <span>{{ successMessage() }}</span>
+    </div>
+  }
+
+  @if (errorMessage()) {
+    <div class="alert alert-error" role="alert">
+      <span class="material-symbols-rounded">error_outline</span>
+      <span>{{ errorMessage() }}</span>
+    </div>
+  }
+
+  @if (!approved()) {
+    <div class="alert alert-info">
+      <span class="material-symbols-rounded">info</span>
+      <span>
+        A criação, edição e submissão de vagas
+        dependem da aprovação da empresa pela Extensão.
+      </span>
+    </div>
+  }
+
+  <!-- INDICADORES -->
+
+  <div class="jobs-stats">
+    <div class="jobs-stat">
+      <span class="jobs-stat-icon blue">
+        <span class="material-symbols-rounded">work</span>
+      </span>
+      <strong>{{ jobsError() || loading() ? '—' : totalJobs() }}</strong>
+      <span>Total de vagas</span>
+    </div>
+
+    <div class="jobs-stat">
+      <span class="jobs-stat-icon green">
+        <span class="material-symbols-rounded">public</span>
+      </span>
+      <strong>{{ jobsError() || loading() ? '—' : publishedJobs() }}</strong>
+      <span>Publicadas</span>
+    </div>
+
+    <div class="jobs-stat">
+      <span class="jobs-stat-icon yellow">
+        <span class="material-symbols-rounded">pending_actions</span>
+      </span>
+      <strong>{{ jobsError() || loading() ? '—' : pendingJobs() }}</strong>
+      <span>Em análise</span>
+    </div>
+
+    <div class="jobs-stat">
+      <span class="jobs-stat-icon purple">
+        <span class="material-symbols-rounded">edit_document</span>
+      </span>
+      <strong>{{ jobsError() || loading() ? '—' : draftJobs() }}</strong>
+      <span>Rascunhos</span>
+    </div>
+
+    <div class="jobs-stat">
+      <span class="jobs-stat-icon orange">
+        <span class="material-symbols-rounded">edit_note</span>
+      </span>
+      <strong>{{ jobsError() || loading() ? '—' : correctionsJobs() }}</strong>
+      <span>Correcções</span>
+    </div>
+  </div>
+
+  <!-- FORMULÁRIO DE CRIAÇÃO / EDIÇÃO -->
+
+  @if (showForm()) {
+
+    <div class="job-form-card">
+
+      <div class="card-top">
+        <div>
+          <h2>
+            {{ editingId() === null ? 'Criar nova vaga' : 'Editar vaga' }}
+          </h2>
+          <p>
+            Preenche os dados da oportunidade.
+            A vaga será guardada como rascunho.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="icon-button"
+          (click)="closeForm()"
+          aria-label="Fechar formulário"
+        >
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="saveJob()">
+
+        <!-- INFORMAÇÕES GERAIS -->
+
+        <h3 class="form-section-title">Informações gerais</h3>
+
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="job-title">Título da vaga *</label>
+            <input
+              id="job-title"
+              type="text"
+              formControlName="title"
+              maxlength="200"
+              placeholder="Ex.: Estágio em Engenharia Informática"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="job-area">Área profissional *</label>
+            <input
+              id="job-area"
+              type="text"
+              formControlName="area"
+              placeholder="Ex.: Tecnologias de Informação"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="job-positions">Número de lugares *</label>
+            <input
+              id="job-positions"
+              type="number"
+              formControlName="positions"
+              min="1"
+            />
+          </div>
+
+          <div class="form-field full">
+            <label for="job-description">Descrição da vaga *</label>
+            <textarea
+              id="job-description"
+              formControlName="description"
+              rows="4"
+              placeholder="Descreve a oportunidade de estágio"
+            ></textarea>
+          </div>
+
+          <div class="form-field full">
+            <label for="job-responsibilities">Responsabilidades *</label>
+            <textarea
+              id="job-responsibilities"
+              formControlName="responsibilities"
+              rows="3"
+              placeholder="Actividades que o estagiário irá desempenhar"
+            ></textarea>
+          </div>
+
+          <div class="form-field full">
+            <label for="job-benefits">Benefícios</label>
+            <textarea
+              id="job-benefits"
+              formControlName="benefits"
+              rows="2"
+              placeholder="Benefícios oferecidos ao estagiário"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- REQUISITOS -->
+
+        <h3 class="form-section-title">Requisitos académicos</h3>
+
+        <div class="form-grid">
+
+          <div class="form-field full">
+            <label for="job-courses">Cursos elegíveis *</label>
+            <input
+              id="job-courses"
+              formControlName="eligibleCourses"
+              placeholder="Engenharia Informática, Engenharia Electrotécnica"
+            />
+            <small>Separa os cursos por vírgulas.</small>
+          </div>
+
+          <div class="form-field">
+            <label for="job-year">Ano académico mínimo *</label>
+            <select
+              id="job-year"
+              formControlName="minimumAcademicYear"
+            >
+              @for (year of [1,2,3,4,5]; track year) {
+                <option [ngValue]="year">
+                  {{ year }}.º ano
+                </option>
+              }
+            </select>
+          </div>
+
+          <div class="form-field full">
+            <label for="job-mandatory">Requisitos obrigatórios *</label>
+            <textarea
+              id="job-mandatory"
+              formControlName="mandatoryRequirements"
+              rows="3"
+              placeholder="Conhecimentos e competências obrigatórias"
+            ></textarea>
+          </div>
+
+          <div class="form-field full">
+            <label for="job-preferred">Requisitos preferenciais</label>
+            <textarea
+              id="job-preferred"
+              formControlName="preferredRequirements"
+              rows="2"
+              placeholder="Conhecimentos que constituem uma vantagem"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- LOCALIZAÇÃO -->
+
+        <h3 class="form-section-title">Localização e modalidade</h3>
+
+        <div class="form-grid">
+
+          <div class="form-field">
+            <label for="job-province">Província *</label>
+            <input
+              id="job-province"
+              formControlName="province"
+              placeholder="Ex.: Luanda"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="job-municipality">Município *</label>
+            <input
+              id="job-municipality"
+              formControlName="municipality"
+              placeholder="Ex.: Talatona"
+            />
+          </div>
+
+          <div class="form-field full">
+            <label for="job-location">Local de estágio</label>
+            <input
+              id="job-location"
+              formControlName="location"
+              placeholder="Ex.: Sede da empresa"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="job-mode">Modalidade *</label>
+            <select
+              id="job-mode"
+              formControlName="workMode"
+            >
+              <option value="PRESENTIAL">Presencial</option>
+              <option value="HYBRID">Híbrido</option>
+              <option value="REMOTE">Remoto</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="job-schedule">Horário *</label>
+            <select
+              id="job-schedule"
+              formControlName="scheduleType"
+            >
+              <option value="FULL_TIME">Tempo integral</option>
+              <option value="PART_TIME">Meio período</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CONDIÇÕES -->
+
+        <h3 class="form-section-title">Condições do estágio</h3>
+
+        <div class="form-grid">
+
+          <div class="form-field">
+            <label for="job-duration">Duração em meses *</label>
+            <input
+              id="job-duration"
+              type="number"
+              min="1"
+              formControlName="durationMonths"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="job-paid">Estágio remunerado? *</label>
+            <select
+              id="job-paid"
+              formControlName="paid"
+            >
+              <option value="false">Não</option>
+              <option value="true">Sim</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="job-deadline">Prazo de candidatura *</label>
+            <input
+              id="job-deadline"
+              type="date"
+              formControlName="applicationDeadline"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="job-start">Data prevista de início</label>
+            <input
+              id="job-start"
+              type="date"
+              formControlName="expectedStartDate"
+            />
+          </div>
+        </div>
+
+        <div class="form-note">
+          <span class="material-symbols-rounded">info</span>
+          <span>
+            Guardar a vaga não a publica automaticamente.
+            Depois de guardar, deves submetê-la à Extensão.
+          </span>
+        </div>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="btn-outline"
+            (click)="closeForm()"
+            [disabled]="saving()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="btn-primary"
+            [disabled]="saving()"
+          >
+            <span class="material-symbols-rounded">save</span>
+            {{ saving() ? 'A guardar...' : 'Guardar vaga' }}
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+
+  } @else {
+
+    <!-- PESQUISA E FILTROS -->
+
+    <div class="jobs-toolbar">
+
+      <div class="search-box">
+        <span class="material-symbols-rounded">search</span>
+        <input
+          type="search"
+          placeholder="Pesquisar vagas por título, área ou local..."
+          [value]="searchTerm()"
+          (input)="updateSearch($any($event.target).value)"
+        />
+      </div>
+
+      <div class="filter-tabs">
+
+        <button
+          type="button"
+          [class.active]="activeFilter() === 'ALL'"
+          (click)="setFilter('ALL')"
+        >
+          Todas
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeFilter() === 'PUBLISHED'"
+          (click)="setFilter('PUBLISHED')"
+        >
+          Publicadas
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeFilter() === 'PENDING_REVIEW'"
+          (click)="setFilter('PENDING_REVIEW')"
+        >
+          Em análise
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeFilter() === 'DRAFT'"
+          (click)="setFilter('DRAFT')"
+        >
+          Rascunhos
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeFilter() === 'CORRECTION_REQUIRED'"
+          (click)="setFilter('CORRECTION_REQUIRED')"
+        >
+          Correcções
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeFilter() === 'REJECTED'"
+          (click)="setFilter('REJECTED')"
+        >
+          Rejeitadas
+        </button>
+
+      </div>
+    </div>
+
+    <!-- LISTAGEM -->
+
+    @if (loading()) {
+
+      <div class="jobs-empty" role="status">
+        <span class="material-symbols-rounded">hourglass_top</span>
+        <h3>A carregar vagas...</h3>
+      </div>
+
+    } @else if (jobsError()) {
+
+      <div class="jobs-empty">
+        <span class="material-symbols-rounded">error_outline</span>
+        <h3>Não foi possível carregar as vagas</h3>
+        <button class="btn-outline" (click)="loadJobs()">
+          Tentar novamente
+        </button>
+      </div>
+
+    } @else if (filteredJobs().length === 0) {
+
+      <div class="jobs-empty">
+        <span class="material-symbols-rounded">work_off</span>
+
+        <h3>
+          {{ totalJobs() === 0
+            ? 'Ainda não existem vagas'
+            : 'Nenhuma vaga encontrada'
+          }}
+        </h3>
+
+        <p>
+          {{ totalJobs() === 0
+            ? 'As oportunidades criadas pela empresa aparecerão aqui.'
+            : 'Experimenta alterar a pesquisa ou os filtros.'
+          }}
+        </p>
+
+        @if (totalJobs() === 0 && approved()) {
+          <button class="btn-primary" (click)="createJob()">
+            <span class="material-symbols-rounded">add</span>
+            Criar primeira vaga
+          </button>
+        }
+      </div>
+
+    } @else {
+
+      <div class="jobs-list">
+
+        @for (job of filteredJobs(); track job.id) {
+
+          <article class="job-card">
+
+            <div class="job-card-header">
+
+              <div class="job-card-title">
+                <span class="job-card-icon">
+                  <span class="material-symbols-rounded">
+                    work_outline
+                  </span>
+                </span>
+
+                <div>
+                  <h3>{{ job.title }}</h3>
+                  <p>{{ job.area || 'Área não informada' }}</p>
+                </div>
+              </div>
+
+              <span
+                class="job-status"
+                [class.status-published]="job.status === 'PUBLISHED'"
+                [class.status-pending]="job.status === 'PENDING_REVIEW'"
+                [class.status-draft]="job.status === 'DRAFT'"
+                [class.status-correction]="job.status === 'CORRECTION_REQUIRED'"
+                [class.status-rejected]="job.status === 'REJECTED'"
+              >
+                {{ statusLabel(job.status) }}
+              </span>
+
+            </div>
+
+            <div class="job-meta">
+
+              <span>
+                <span class="material-symbols-rounded">location_on</span>
+                {{ job.municipality || job.province || 'Local não definido' }}
+              </span>
+
+              <span>
+                <span class="material-symbols-rounded">schedule</span>
+                {{ job.durationMonths || '—' }} meses
+              </span>
+
+              <span>
+                <span class="material-symbols-rounded">groups</span>
+                {{ job.positions ?? '—' }} lugares
+              </span>
+
+              <span>
+                <span class="material-symbols-rounded">event</span>
+                Prazo:
+                {{ job.applicationDeadline
+                  ? (job.applicationDeadline | date:'dd/MM/yyyy')
+                  : 'Não definido'
+                }}
+              </span>
+
+            </div>
+
+            <!-- OCUPAÇÃO -->
+
+            <div class="job-occupancy">
+
+              <div class="occupancy-header">
+                <strong>Ocupação da vaga</strong>
+
+                @if (loadingApplications() || applicationsError()) {
+                  <span>Dados indisponíveis</span>
+                } @else {
+                  <span>
+                    {{ acceptedCount(job.id) }} de
+                    {{ job.positions ?? 0 }} lugares
+                  </span>
+                }
+              </div>
+
+              @if (!loadingApplications() && !applicationsError()) {
+
+                <div
+                  class="occupancy-track"
+                  role="progressbar"
+                  aria-label="Ocupação da vaga"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  [attr.aria-valuenow]="occupancyPercent(job)"
+                >
+                  <div
+                    class="occupancy-fill"
+                    [style.width.%]="occupancyPercent(job)"
+                  ></div>
+                </div>
+
+                <div class="occupancy-details">
+                  <span>
+                    {{ acceptedCount(job.id) }} ocupados
+                  </span>
+
+                  <strong>
+                    {{ availablePositions(job) }} disponíveis
+                  </strong>
+                </div>
+
+              } @else {
+
+                <p class="occupancy-unavailable">
+                  Não foi possível calcular os lugares disponíveis.
+                </p>
+
+              }
+
+            </div>
+
+            <!-- MOTIVO DA DECISÃO -->
+
+            @if (
+              job.rejectionReason &&
+              (job.status === 'REJECTED' ||
+               job.status === 'CORRECTION_REQUIRED')
+            ) {
+
+              <div class="job-reason">
+                <span class="material-symbols-rounded">
+                  info
+                </span>
+
+                <div>
+                  <strong>Observação da Extensão</strong>
+                  <p>{{ job.rejectionReason }}</p>
+                </div>
+              </div>
+
+            }
+
+            <!-- ACÇÕES -->
+
+            <div class="job-card-actions">
+
+              @if (
+                approved() &&
+                (job.status === 'DRAFT' ||
+                 job.status === 'CORRECTION_REQUIRED')
+              ) {
+
+                <button
+                  type="button"
+                  class="btn-outline"
+                  (click)="editJob(job)"
+                >
+                  <span class="material-symbols-rounded">edit</span>
+                  Editar
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-primary"
+                  [disabled]="submittingId() !== null"
+                  (click)="submitJob(job)"
+                >
+                  <span class="material-symbols-rounded">send</span>
+                  {{ submittingId() === job.id
+                    ? 'A submeter...'
+                    : 'Submeter à Extensão'
+                  }}
+                </button>
+
+              }
+
+              @if (job.status === 'PENDING_REVIEW') {
+                <span class="job-help-text">
+                  A aguardar decisão da Extensão.
+                </span>
+              }
+
+              @if (job.status === 'PUBLISHED') {
+                <span class="job-help-text">
+                  Vaga aprovada e publicada.
+                </span>
+              }
+
+              @if (job.status === 'REJECTED') {
+                <span class="job-help-text">
+                  Consulta o motivo da rejeição.
+                </span>
+              }
+
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  }
+
+</section>

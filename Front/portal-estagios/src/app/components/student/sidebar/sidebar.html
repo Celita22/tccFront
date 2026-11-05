@@ -1,8 +1,14 @@
+
 <aside class="student-sidebar">
 
-  <!-- Logótipo -->
+  <!-- =====================================
+       LOGÓTIPO
+  ====================================== -->
   <div class="sidebar-logo">
-    <a routerLink="/student/home">
+    <a
+      routerLink="/student/home"
+      aria-label="Ir para o início"
+    >
       <img
         src="/logoBranco.png"
         alt="Logótipo do Nzoji"
@@ -11,10 +17,12 @@
     </a>
   </div>
 
+  <!-- =====================================
+       NAVEGAÇÃO PRINCIPAL
+  ====================================== -->
+  <nav class="sidebar-nav" aria-label="Menu do estudante">
 
-  <!-- Navegação principal -->
-  <nav class="sidebar-nav">
-
+    <!-- INÍCIO -->
     <a
       routerLink="/student/home"
       routerLinkActive="active"
@@ -23,11 +31,10 @@
       <span class="material-symbols-rounded sidebar-icon">
         home
       </span>
-
       <span>Início</span>
     </a>
 
-
+    <!-- VAGAS -->
     <a
       routerLink="/student/jobs"
       routerLinkActive="active"
@@ -36,11 +43,10 @@
       <span class="material-symbols-rounded sidebar-icon">
         business_center
       </span>
-
       <span>Vagas</span>
     </a>
 
-
+    <!-- CANDIDATURAS -->
     <a
       routerLink="/student/applications"
       routerLinkActive="active"
@@ -49,11 +55,22 @@
       <span class="material-symbols-rounded sidebar-icon">
         assignment
       </span>
-
       <span>Minhas candidaturas</span>
     </a>
 
+    <!-- ESTÁGIOS -->
+    <a
+      routerLink="/student/internships"
+      routerLinkActive="active"
+      class="sidebar-link"
+    >
+      <span class="material-symbols-rounded sidebar-icon">
+        school
+      </span>
+      <span>O meu estágio</span>
+    </a>
 
+    <!-- PERFIL -->
     <a
       routerLink="/student/profile"
       routerLinkActive="active"
@@ -62,11 +79,10 @@
       <span class="material-symbols-rounded sidebar-icon">
         person
       </span>
-
       <span>Perfil</span>
     </a>
 
-
+    <!-- NOTIFICAÇÕES -->
     <a
       routerLink="/student/notifications"
       routerLinkActive="active"
@@ -75,16 +91,17 @@
       <span class="material-symbols-rounded sidebar-icon">
         notifications
       </span>
-
       <span>Notificações</span>
     </a>
 
   </nav>
 
-
-  <!-- Navegação inferior -->
+  <!-- =====================================
+       MENU INFERIOR
+  ====================================== -->
   <div class="sidebar-bottom">
 
+    <!-- AJUDA -->
     <a
       routerLink="/student/support"
       routerLinkActive="active"
@@ -93,19 +110,18 @@
       <span class="material-symbols-rounded sidebar-icon">
         help
       </span>
-
       <span>Ajuda</span>
     </a>
 
-
+    <!-- TERMINAR SESSÃO -->
     <button
       type="button"
-      class="sidebar-link sidebar-logout" 
+      class="sidebar-link sidebar-logout"
+      (click)="logout()"
     >
       <span class="material-symbols-rounded sidebar-icon">
         logout
       </span>
-
       <span>Sair</span>
     </button>
 

@@ -1,0 +1,1162 @@
+
+<section class="company-profile-page">
+
+  <!-- =====================================
+       CABEÇALHO DA PÁGINA
+  ===================================== -->
+
+  <div class="page-heading">
+    <h2>Perfil da Empresa</h2>
+
+    <p>
+      Complete os dados institucionais da sua empresa,
+      envie os documentos necessários e acompanhe
+      a validação pela Extensão.
+    </p>
+  </div>
+
+  <!-- =====================================
+       CARREGAMENTO INICIAL
+  ===================================== -->
+
+  @if (loading() && !profile()) {
+
+    <div class="profile-card loading-card">
+      <span class="material-symbols-rounded">
+        hourglass_top
+      </span>
+
+      <span>A carregar perfil da empresa...</span>
+    </div>
+
+  } @else if (profile(); as company) {
+
+    <!-- =====================================
+         MENSAGENS DE SUCESSO E ERRO
+    ===================================== -->
+
+    @if (successMessage()) {
+
+      <div
+        class="feedback feedback-success"
+        role="status"
+      >
+        <span class="material-symbols-rounded">
+          check_circle
+        </span>
+
+        <span>{{ successMessage() }}</span>
+      </div>
+
+    }
+
+    @if (errorMessage()) {
+
+      <div
+        class="feedback feedback-error"
+        role="alert"
+      >
+        <span class="material-symbols-rounded">
+          error
+        </span>
+
+        <span>{{ errorMessage() }}</span>
+      </div>
+
+    }
+
+    <!-- =====================================
+         BANNER DE IDENTIFICAÇÃO
+    ===================================== -->
+
+    <div class="profile-card profile-summary">
+
+      <div class="company-identity">
+
+        <!-- LOGÓTIPO OU INICIAIS -->
+
+        <div class="profile-avatar">
+
+          @if (logoUrl(); as logo) {
+
+            <img
+              [src]="logo"
+              [alt]="'Logótipo de ' + companyName()"
+            />
+
+          } @else {
+
+            <span>{{ companyInitials() }}</span>
+
+          }
+
+        </div>
+
+        <!-- DADOS DA CONTA -->
+
+        <div class="identity-info">
+
+          <h3>{{ companyName() }}</h3>
+
+          <p>{{ company.email }}</p>
+
+          <!-- ESTADO DA EMPRESA -->
+
+          <span
+            class="profile-status"
+            [class.status-pending]="status() === 'PENDING_REVIEW'"
+            [class.status-correction]="status() === 'CORRECTION_REQUIRED'"
+            [class.status-approved]="status() === 'APPROVED'"
+            [class.status-rejected]="status() === 'REJECTED'"
+          >
+            <span class="status-dot"></span>
+            {{ statusLabel() }}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- =====================================
+         PROGRESSO DO PERFIL
+    ===================================== -->
+
+    <div class="profile-card profile-progress">
+
+      <div class="progress-heading">
+
+        <div>
+          <h3>Progresso do perfil</h3>
+
+          <p>
+            Complete as informações e os documentos
+            para solicitar a validação.
+          </p>
+        </div>
+
+        <strong>{{ profileProgress() }}%</strong>
+
+      </div>
+
+      <!-- BARRA DE PROGRESSO -->
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="Preenchimento do perfil"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="profileProgress()"
+      >
+        <div
+          class="progress-fill"
+          [style.width.%]="profileProgress()"
+        ></div>
+      </div>
+
+      <!-- INFORMAÇÃO -->
+
+      <div class="progress-information">
+
+        @if (profileProgress() === 100) {
+
+          <span class="material-symbols-rounded">
+            check_circle
+          </span>
+
+          <p>
+            Todos os requisitos considerados no
+            cálculo do progresso estão preenchidos.
+          </p>
+
+        } @else {
+
+          <span class="material-symbols-rounded">
+            info
+          </span>
+
+          <p>
+            O progresso é indicativo. A submissão
+            depende da validação dos dados obrigatórios
+            pelo sistema.
+          </p>
+
+        }
+
+      </div>
+
+    </div>
+
+    <!-- =====================================
+         PERFIL EM ANÁLISE
+    ===================================== -->
+
+    @if (status() === 'PENDING_REVIEW') {
+
+      <div class="status-notice">
+
+        <span class="material-symbols-rounded">
+          schedule
+        </span>
+
+        <div>
+          <strong>Perfil em análise</strong>
+
+          <p>
+            O perfil da empresa foi submetido
+            e encontra-se em análise pela Extensão.
+            Aguarde a decisão.
+          </p>
+        </div>
+
+      </div>
+
+    }
+
+    <!-- =====================================
+         PERFIL APROVADO
+    ===================================== -->
+
+    @if (status() === 'APPROVED') {
+
+      <div class="status-notice notice-approved">
+
+        <span class="material-symbols-rounded">
+          verified
+        </span>
+
+        <div>
+          <strong>Perfil aprovado</strong>
+
+          <p>
+            A empresa foi validada pela Extensão.
+            Já pode utilizar as funcionalidades
+            autorizadas para o seu perfil.
+          </p>
+        </div>
+
+      </div>
+
+    }
+
+    <!-- =====================================
+         CORRECÇÕES SOLICITADAS
+    ===================================== -->
+
+    @if (status() === 'CORRECTION_REQUIRED') {
+
+      <div class="status-notice notice-warning">
+
+        <span class="material-symbols-rounded">
+          info
+        </span>
+
+        <div>
+          <strong>Correções solicitadas</strong>
+
+          <p>
+            {{
+              company.rejectionReason ||
+              'A Extensão solicitou alterações ao perfil.'
+            }}
+          </p>
+
+          <p>
+            Corrija os dados indicados, guarde
+            as alterações e submeta novamente.
+          </p>
+        </div>
+
+      </div>
+
+    }
+
+    <!-- =====================================
+         PERFIL REJEITADO
+    ===================================== -->
+
+    @if (status() === 'REJECTED') {
+
+      <div class="status-notice notice-warning">
+
+        <span class="material-symbols-rounded">
+          cancel
+        </span>
+
+        <div>
+          <strong>Perfil rejeitado</strong>
+
+          <p>
+            {{
+              company.rejectionReason ||
+              'O perfil não foi aprovado pela Extensão.'
+            }}
+          </p>
+        </div>
+
+      </div>
+
+    }
+
+    <!-- =====================================
+         FORMULÁRIO DA EMPRESA
+    ===================================== -->
+
+    <form
+      class="profile-form"
+      [formGroup]="form"
+      (ngSubmit)="saveProfile()"
+    >
+
+      <!-- =====================================
+           1. IDENTIFICAÇÃO
+      ===================================== -->
+
+      <div class="profile-card">
+
+        <div class="section-heading">
+
+          <span class="material-symbols-rounded">
+            apartment
+          </span>
+
+          <div>
+            <h3>Identificação da Empresa</h3>
+
+            <p>
+              Informações institucionais e dados
+              de identificação da empresa.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="form-grid">
+
+          <!-- RAZÃO SOCIAL -->
+
+          <div class="form-field">
+            <label for="legalName">
+              Razão social
+            </label>
+
+            <input
+              id="legalName"
+              type="text"
+              formControlName="legalName"
+              placeholder="Introduza a razão social"
+            />
+          </div>
+
+          <!-- NOME COMERCIAL -->
+
+          <div class="form-field">
+            <label for="tradeName">
+              Nome comercial
+            </label>
+
+            <input
+              id="tradeName"
+              type="text"
+              formControlName="tradeName"
+              placeholder="Introduza o nome comercial"
+            />
+          </div>
+
+          <!-- NIF -->
+
+          <div class="form-field">
+            <label for="nif">NIF</label>
+
+            <input
+              id="nif"
+              type="text"
+              formControlName="nif"
+              placeholder="Número de Identificação Fiscal"
+            />
+          </div>
+
+          <!-- SECTOR -->
+
+          <div class="form-field">
+            <label for="businessSector">
+              Sector de actividade
+            </label>
+
+            <input
+              id="businessSector"
+              type="text"
+              formControlName="businessSector"
+              placeholder="Ex.: Tecnologias de Informação"
+            />
+          </div>
+
+          <!-- DIMENSÃO -->
+
+          <div class="form-field">
+            <label for="companySize">
+              Dimensão da empresa
+            </label>
+
+            <input
+              id="companySize"
+              type="text"
+              formControlName="companySize"
+              placeholder="Ex.: 11 a 50 colaboradores"
+            />
+          </div>
+
+          <!-- DESCRIÇÃO -->
+
+          <div class="form-field full-width">
+            <label for="description">
+              Descrição da empresa
+            </label>
+
+            <textarea
+              id="description"
+              rows="4"
+              formControlName="description"
+              placeholder="Descreva as principais actividades e os objectivos da empresa..."
+            ></textarea>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =====================================
+           2. LOCALIZAÇÃO
+      ===================================== -->
+
+      <div class="profile-card">
+
+        <div class="section-heading">
+
+          <span class="material-symbols-rounded">
+            location_on
+          </span>
+
+          <div>
+            <h3>Localização</h3>
+
+            <p>
+              Informações sobre a localização
+              da empresa.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="form-grid">
+
+          <!-- PROVÍNCIA -->
+
+          <div class="form-field">
+            <label for="province">
+              Província
+            </label>
+
+            <input
+              id="province"
+              type="text"
+              formControlName="province"
+              placeholder="Ex.: Luanda"
+            />
+          </div>
+
+          <!-- MUNICÍPIO -->
+
+          <div class="form-field">
+            <label for="municipality">
+              Município
+            </label>
+
+            <input
+              id="municipality"
+              type="text"
+              formControlName="municipality"
+              placeholder="Ex.: Talatona"
+            />
+          </div>
+
+          <!-- ENDEREÇO -->
+
+          <div class="form-field full-width">
+            <label for="address">
+              Endereço
+            </label>
+
+            <input
+              id="address"
+              type="text"
+              formControlName="address"
+              placeholder="Introduza o endereço completo"
+            />
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =====================================
+           3. CONTACTOS
+      ===================================== -->
+
+      <div class="profile-card">
+
+        <div class="section-heading">
+
+          <span class="material-symbols-rounded">
+            contact_phone
+          </span>
+
+          <div>
+            <h3>Contactos</h3>
+
+            <p>
+              Informações de contacto da empresa.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="form-grid">
+
+          <!-- TELEFONE -->
+
+          <div class="form-field">
+            <label for="phone">
+              Telefone
+            </label>
+
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="Ex.: +244 9XX XXX XXX"
+            />
+          </div>
+
+          <!-- E-MAIL DE CONTACTO -->
+
+          <div class="form-field">
+            <label for="contactEmail">
+              E-mail de contacto
+            </label>
+
+            <input
+              id="contactEmail"
+              type="email"
+              formControlName="contactEmail"
+              placeholder="contacto@empresa.ao"
+            />
+          </div>
+
+          <!-- WEBSITE -->
+
+          <div class="form-field full-width">
+            <label for="website">
+              Website
+            </label>
+
+            <input
+              id="website"
+              type="url"
+              formControlName="website"
+              placeholder="https://www.empresa.ao"
+            />
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =====================================
+           4. REPRESENTANTE
+      ===================================== -->
+
+      <div class="profile-card">
+
+        <div class="section-heading">
+
+          <span class="material-symbols-rounded">
+            badge
+          </span>
+
+          <div>
+            <h3>Representante da Empresa</h3>
+
+            <p>
+              Pessoa responsável pela comunicação
+              com a plataforma Nzoji.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="form-grid">
+
+          <!-- NOME DO REPRESENTANTE -->
+
+          <div class="form-field">
+            <label for="representativeName">
+              Nome completo
+            </label>
+
+            <input
+              id="representativeName"
+              type="text"
+              formControlName="representativeName"
+              placeholder="Nome do representante"
+            />
+          </div>
+
+          <!-- CARGO -->
+
+          <div class="form-field">
+            <label for="representativePosition">
+              Cargo
+            </label>
+
+            <input
+              id="representativePosition"
+              type="text"
+              formControlName="representativePosition"
+              placeholder="Ex.: Gestor de Recursos Humanos"
+            />
+          </div>
+
+          <!-- TELEFONE DO REPRESENTANTE -->
+
+          <div class="form-field full-width">
+            <label for="representativePhone">
+              Telefone do representante
+            </label>
+
+            <input
+              id="representativePhone"
+              type="tel"
+              formControlName="representativePhone"
+              placeholder="Contacto do representante"
+            />
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =====================================
+           GUARDAR ALTERAÇÕES
+      ===================================== -->
+
+      @if (canEdit()) {
+
+        <div class="save-actions">
+
+          @if (form.dirty) {
+
+            <span class="unsaved-label">
+              <span class="material-symbols-rounded">
+                info
+              </span>
+
+              Existem alterações por guardar.
+            </span>
+
+          } @else {
+
+            <span>
+              Os dados apresentados estão guardados.
+            </span>
+
+          }
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="
+              saving() ||
+              submitting() ||
+              uploading() !== null ||
+              loading() ||
+              !form.dirty
+            "
+          >
+            <span class="material-symbols-rounded">
+              save
+            </span>
+
+            {{
+              saving()
+                ? 'A guardar...'
+                : 'Guardar alterações'
+            }}
+          </button>
+
+        </div>
+
+      }
+
+    </form>
+
+    <!-- =====================================
+         5. DOCUMENTAÇÃO DA EMPRESA
+    ===================================== -->
+
+    <div class="profile-card">
+
+      <div class="section-heading">
+
+        <span class="material-symbols-rounded">
+          folder_open
+        </span>
+
+        <div>
+          <h3>Documentação da Empresa</h3>
+
+          <p>
+            Carregue e visualize os documentos
+            necessários para a validação pela Extensão.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="documents-list">
+
+        <!-- =====================================
+             LOGÓTIPO DA EMPRESA
+        ===================================== -->
+
+        <div class="document-row">
+
+          <div class="document-details">
+
+            <!-- MOSTRAR A IMAGEM OU O ÍCONE -->
+
+            @if (logoUrl(); as logo) {
+
+              <div class="company-logo-preview">
+                <img
+                  [src]="logo"
+                  [alt]="'Logótipo de ' + companyName()"
+                />
+              </div>
+
+            } @else {
+
+              <span class="material-symbols-rounded">
+                image
+              </span>
+
+            }
+
+            <div>
+
+              <strong>
+                Logótipo da empresa
+              </strong>
+
+              <small>
+                JPG, PNG ou WebP — máximo 2 MB
+              </small>
+
+              <span
+                [class.file-present]="!!company.logoPath"
+              >
+                {{
+                  company.logoPath
+                    ? 'Enviado'
+                    : 'Não enviado'
+                }}
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- VISUALIZAR LOGÓTIPO -->
+
+          @if (logoUrl(); as logo) {
+
+            <a
+              class="document-view-button"
+              [href]="logo"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="'Visualizar logótipo de ' + companyName()"
+            >
+              <span class="material-symbols-rounded">
+                visibility
+              </span>
+
+              Visualizar imagem
+            </a>
+
+          }
+
+          <!-- ENVIAR OU ALTERAR LOGÓTIPO -->
+
+          @if (canEdit()) {
+
+            <label class="upload-button">
+
+              <span class="material-symbols-rounded">
+                upload
+              </span>
+
+              {{
+                uploading() === 'logo'
+                  ? 'A enviar...'
+                  : company.logoPath
+                    ? 'Alterar imagem'
+                    : 'Carregar imagem'
+              }}
+
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                [disabled]="
+                  uploading() !== null ||
+                  saving() ||
+                  submitting() ||
+                  loading() ||
+                  form.dirty
+                "
+                (change)="onFileSelected($event, 'logo')"
+              />
+
+            </label>
+
+          }
+
+        </div>
+
+        <!-- =====================================
+             CERTIDÃO DE REGISTO COMERCIAL
+        ===================================== -->
+
+        <div class="document-row">
+
+          <div class="document-details">
+
+            <span class="material-symbols-rounded">
+              description
+            </span>
+
+            <div>
+
+              <strong>
+                Certidão de registo comercial
+              </strong>
+
+              <small>
+                Documento em formato PDF
+              </small>
+
+              <span
+                [class.file-present]="company.hasRegistrationDocument"
+              >
+                {{
+                  company.hasRegistrationDocument
+                    ? 'Enviado'
+                    : 'Não enviado'
+                }}
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- VISUALIZAR CERTIDÃO -->
+
+          @if (company.hasRegistrationDocument) {
+
+            <button
+              type="button"
+              class="document-view-button"
+              [disabled]="
+                loading() ||
+                uploading() !== null
+              "
+              (click)="viewDocument('registration')"
+            >
+              <span class="material-symbols-rounded">
+                visibility
+              </span>
+
+              Visualizar documento
+            </button>
+
+          }
+
+          <!-- ENVIAR OU SUBSTITUIR CERTIDÃO -->
+
+          @if (canEdit()) {
+
+            <label class="upload-button">
+
+              <span class="material-symbols-rounded">
+                upload_file
+              </span>
+
+              {{
+                uploading() === 'registration'
+                  ? 'A enviar...'
+                  : company.hasRegistrationDocument
+                    ? 'Substituir PDF'
+                    : 'Carregar PDF'
+              }}
+
+              <input
+                type="file"
+                accept="application/pdf"
+                [disabled]="
+                  uploading() !== null ||
+                  saving() ||
+                  submitting() ||
+                  loading() ||
+                  form.dirty
+                "
+                (change)="onFileSelected($event, 'registration')"
+              />
+
+            </label>
+
+          }
+
+        </div>
+
+        <!-- =====================================
+             DOCUMENTO DE NIF
+        ===================================== -->
+
+        <div class="document-row">
+
+          <div class="document-details">
+
+            <span class="material-symbols-rounded">
+              receipt_long
+            </span>
+
+            <div>
+
+              <strong>
+                Documento de NIF
+              </strong>
+
+              <small>
+                Documento em formato PDF
+              </small>
+
+              <span
+                [class.file-present]="company.hasNifDocument"
+              >
+                {{
+                  company.hasNifDocument
+                    ? 'Enviado'
+                    : 'Não enviado'
+                }}
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- VISUALIZAR DOCUMENTO FISCAL -->
+
+          @if (company.hasNifDocument) {
+
+            <button
+              type="button"
+              class="document-view-button"
+              [disabled]="
+                loading() ||
+                uploading() !== null
+              "
+              (click)="viewDocument('nif')"
+            >
+              <span class="material-symbols-rounded">
+                visibility
+              </span>
+
+              Visualizar documento
+            </button>
+
+          }
+
+          <!-- ENVIAR OU SUBSTITUIR DOCUMENTO FISCAL -->
+
+          @if (canEdit()) {
+
+            <label class="upload-button">
+
+              <span class="material-symbols-rounded">
+                upload_file
+              </span>
+
+              {{
+                uploading() === 'nif'
+                  ? 'A enviar...'
+                  : company.hasNifDocument
+                    ? 'Substituir PDF'
+                    : 'Carregar PDF'
+              }}
+
+              <input
+                type="file"
+                accept="application/pdf"
+                [disabled]="
+                  uploading() !== null ||
+                  saving() ||
+                  submitting() ||
+                  loading() ||
+                  form.dirty
+                "
+                (change)="onFileSelected($event, 'nif')"
+              />
+
+            </label>
+
+          }
+
+        </div>
+
+      </div>
+
+      <!-- AVISO DE ALTERAÇÕES NÃO GUARDADAS -->
+
+      @if (form.dirty && canEdit()) {
+
+        <div class="upload-hint">
+
+          <span class="material-symbols-rounded">
+            info
+          </span>
+
+          Guarde primeiro as alterações do formulário
+          para poder enviar documentos.
+
+        </div>
+
+      }
+
+    </div>
+
+    <!-- =====================================
+         6. SUBMISSÃO À EXTENSÃO
+    ===================================== -->
+
+    @if (canEdit()) {
+
+      <div class="profile-card submission-card">
+
+        <!-- CONTEÚDO -->
+
+        <div class="submit-content">
+
+          <div class="submit-icon">
+            <span class="material-symbols-rounded">
+              verified_user
+            </span>
+          </div>
+
+          <div class="submit-text">
+
+            <h3>
+              Submeter perfil para validação
+            </h3>
+
+            <p>
+              Após preencher os dados institucionais
+              e carregar os documentos necessários,
+              submeta o perfil para análise pela Extensão.
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- BOTÃO DE SUBMISSÃO -->
+
+        <button
+          type="button"
+          class="btn btn-primary submit-button"
+          [disabled]="
+            submitting() ||
+            saving() ||
+            uploading() !== null ||
+            loading() ||
+            form.dirty
+          "
+          (click)="submitForReview()"
+        >
+
+          <span class="material-symbols-rounded">
+            send
+          </span>
+
+          {{
+            submitting()
+              ? 'A submeter...'
+              : 'Submeter à Extensão'
+          }}
+
+        </button>
+
+      </div>
+
+    }
+
+  } @else {
+
+    <!-- =====================================
+         ERRO AO CARREGAR PERFIL
+    ===================================== -->
+
+    <div class="profile-card">
+
+      <div class="section-heading">
+
+        <span class="material-symbols-rounded">
+          error_outline
+        </span>
+
+        <div>
+          <h3>Não foi possível carregar o perfil</h3>
+
+          <p>
+            Verifique a ligação e tente novamente.
+          </p>
+        </div>
+
+      </div>
+
+      @if (errorMessage()) {
+
+        <p class="error-text">
+          {{ errorMessage() }}
+        </p>
+
+      }
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="loadProfile()"
+      >
+        <span class="material-symbols-rounded">
+          refresh
+        </span>
+
+        Tentar novamente
+      </button>
+
+    </div>
+
+  }
+
+</section>

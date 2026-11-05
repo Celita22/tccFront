@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 
 import { AdminService } from '../../../services/admin/admin';
+import { NotificationApi } from '../../../services/notification/notification-api';
 
 @Component({
   selector: 'app-admin-header',
@@ -21,6 +22,9 @@ import { AdminService } from '../../../services/admin/admin';
 export class AdminHeader implements OnInit, OnDestroy {
 
   private readonly adminService = inject(AdminService);
+  private readonly notificationApi = inject(NotificationApi);
+
+readonly unreadCount = this.notificationApi.unreadCount;
 
   readonly adminName = signal('Administrador');
   readonly adminInitials = signal('AD');
@@ -38,7 +42,7 @@ export class AdminHeader implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    // O effect já faz o carregamento inicial.
+    this.loadAdminProfile();
   }
 
   private loadAdminProfile(): void {

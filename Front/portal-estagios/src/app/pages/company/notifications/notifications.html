@@ -1,0 +1,438 @@
+
+<section class="company-notifications">
+
+  <!-- =====================================
+       CABEÇALHO
+  ===================================== -->
+
+  <div class="page-heading">
+
+    <div class="heading-content">
+
+
+      <h2>Notificações</h2>
+
+      <p>
+        Acompanha as novidades das vagas,
+        candidaturas e decisões da Extensão.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn-outline"
+      (click)="loadNotifications()"
+      [disabled]="loading()"
+    >
+      <span class="material-symbols-rounded">
+        refresh
+      </span>
+      Actualizar
+    </button>
+
+  </div>
+
+  <!-- =====================================
+       INDICADORES
+  ===================================== -->
+
+  <div class="notification-stats">
+
+    <!-- TOTAL -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon blue">
+        <span class="material-symbols-rounded">
+          notifications
+        </span>
+      </div>
+
+      <div class="stat-info">
+
+        <strong>
+          {{ loading() || loadError() ? '—' : total() }}
+        </strong>
+
+        <small>Total de notificações</small>
+
+      </div>
+
+    </div>
+
+    <!-- NÃO LIDAS -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon yellow">
+        <span class="material-symbols-rounded">
+          mark_email_unread
+        </span>
+      </div>
+
+      <div class="stat-info">
+
+        <strong>
+          {{ loading() || loadError() ? '—' : unread() }}
+        </strong>
+
+        <small>Não lidas</small>
+
+      </div>
+
+    </div>
+
+    <!-- LIDAS -->
+
+    <div class="stat-card">
+
+      <div class="stat-icon green">
+        <span class="material-symbols-rounded">
+          done_all
+        </span>
+      </div>
+
+      <div class="stat-info">
+
+        <strong>
+          {{ loading() || loadError() ? '—' : read() }}
+        </strong>
+
+        <small>Lidas</small>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =====================================
+       MENSAGENS
+  ===================================== -->
+
+  @if (errorMessage()) {
+
+    <div class="alert alert-error" role="alert">
+
+      <span class="material-symbols-rounded">
+        error_outline
+      </span>
+
+      <p>{{ errorMessage() }}</p>
+
+    </div>
+
+  }
+
+  @if (successMessage()) {
+
+    <div class="alert alert-success" role="status">
+
+      <span class="material-symbols-rounded">
+        check_circle
+      </span>
+
+      <p>{{ successMessage() }}</p>
+
+    </div>
+
+  }
+
+  <!-- =====================================
+       FILTROS E ACÇÕES
+  ===================================== -->
+
+  <div class="notification-toolbar">
+
+    <div class="filter-tabs">
+
+  <button
+    type="button"
+    [class.active]="filter() === 'ALL'"
+    (click)="setFilter('ALL')"
+  >
+    Todas
+  </button>
+
+  <button
+    type="button"
+    [class.active]="filter() === 'UNREAD'"
+    (click)="setFilter('UNREAD')"
+  >
+    Não lidas
+  </button>
+
+  <button
+    type="button"
+    [class.active]="filter() === 'READ'"
+    (click)="setFilter('READ')"
+  >
+    Lidas
+  </button>
+
+</div>
+
+    <button
+      type="button"
+      class="mark-all-button"
+      (click)="markAllAsRead()"
+      [disabled]="
+        loading() ||
+        loadError() ||
+        unread() === 0 ||
+        markingAll() ||
+        markingId() !== null
+      "
+    >
+
+      <span class="material-symbols-rounded">
+        done_all
+      </span>
+
+      {{
+        markingAll()
+          ? 'A marcar...'
+          : 'Marcar todas como lidas'
+      }}
+
+    </button>
+
+  </div>
+
+  <!-- =====================================
+       CONTEÚDO DAS NOTIFICAÇÕES
+  ===================================== -->
+
+  @if (loading()) {
+
+    <!-- CARREGAMENTO -->
+
+    <div class="empty-state" role="status">
+
+      <div class="empty-icon">
+        <span class="material-symbols-rounded">
+          hourglass_top
+        </span>
+      </div>
+
+      <h3>A carregar notificações...</h3>
+
+      <p>
+        Estamos a consultar as notificações da tua conta.
+      </p>
+
+    </div>
+
+  } @else if (loadError()) {
+
+    <!-- ERRO DE CARREGAMENTO -->
+
+    <div class="empty-state">
+
+      <div class="empty-icon error-icon">
+        <span class="material-symbols-rounded">
+          error_outline
+        </span>
+      </div>
+
+      <h3>Não foi possível carregar as notificações</h3>
+
+      <p>
+        Verifica a ligação ao servidor e tenta novamente.
+      </p>
+
+      <button
+        type="button"
+        class="btn-primary"
+        (click)="loadNotifications()"
+      >
+
+        <span class="material-symbols-rounded">
+          refresh
+        </span>
+
+        Tentar novamente
+
+      </button>
+
+    </div>
+
+  } @else if (filteredNotifications().length === 0) {
+
+    <!-- SEM NOTIFICAÇÕES -->
+
+    <div class="empty-state">
+
+      <div class="empty-icon">
+        <span class="material-symbols-rounded">
+          notifications_none
+        </span>
+      </div>
+
+      <h3>
+        @if (filter() === 'UNREAD') {
+          Não tens notificações por ler
+        } @else if (filter() === 'READ') {
+          Não existem notificações lidas
+        } @else {
+          Ainda não tens notificações
+        }
+      </h3>
+
+      <p>
+        @if (filter() === 'ALL') {
+          As actualizações das vagas, candidaturas
+          e decisões da Extensão aparecerão aqui.
+        } @else {
+          Experimenta seleccionar outro filtro
+          para consultar as notificações.
+        }
+      </p>
+
+    </div>
+
+  } @else {
+
+    <!-- LISTAGEM -->
+
+    <div class="notification-list">
+
+      @for (
+        notification of filteredNotifications();
+        track notification.id
+      ) {
+
+        <article
+          class="notification-card"
+          [class.is-unread]="!notification.read"
+        >
+
+          <!-- ÍCONE -->
+
+          <div class="notification-icon">
+
+            <span class="material-symbols-rounded">
+              {{ typeIcon(notification.type) }}
+            </span>
+
+          </div>
+
+          <!-- INFORMAÇÃO -->
+
+          <div class="notification-content">
+
+            <div class="notification-title-row">
+
+              <h3>
+                {{ notification.title }}
+              </h3>
+
+              @if (!notification.read) {
+
+                <span
+                  class="unread-dot"
+                  title="Notificação não lida"
+                ></span>
+
+              }
+
+            </div>
+
+            <p class="notification-message">
+              {{ notification.message }}
+            </p>
+
+            <div class="notification-meta">
+
+              <span>
+                <span class="material-symbols-rounded">
+                  schedule
+                </span>
+
+                {{
+                  notification.createdAt
+                    | date:'dd/MM/yyyy HH:mm'
+                }}
+              </span>
+
+              <span
+                class="read-label"
+                [class.unread-label]="!notification.read"
+              >
+
+                {{
+                  notification.read
+                    ? 'Lida'
+                    : 'Não lida'
+                }}
+
+              </span>
+
+            </div>
+
+            <!-- ACÇÕES -->
+
+            <div class="notification-actions">
+
+              @if (!notification.read) {
+
+                <button
+                  type="button"
+                  class="text-button"
+                  [disabled]="
+                    markingId() !== null ||
+                    markingAll()
+                  "
+                  (click)="markAsRead(notification)"
+                >
+
+                  <span class="material-symbols-rounded">
+                    check
+                  </span>
+
+                  {{
+                    markingId() === notification.id
+                      ? 'A marcar...'
+                      : 'Marcar como lida'
+                  }}
+
+                </button>
+
+              }
+
+              @if (notification.targetUrl) {
+
+                <button
+                  type="button"
+                  class="text-button details-button"
+                  [disabled]="
+                    markingId() !== null ||
+                    markingAll()
+                  "
+                  (click)="openNotification(notification)"
+                >
+
+                  <span class="material-symbols-rounded">
+                    open_in_new
+                  </span>
+
+                  Ver detalhes
+
+                </button>
+
+              }
+
+            </div>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  }
+
+</section>

@@ -1,0 +1,329 @@
+
+<section class="companies-page">
+
+  <header class="page-heading">
+    <div>
+      
+      <h2>Validação de empresas</h2>
+      <p>Consulta e avalia os perfis submetidos pelas empresas.</p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline"
+      (click)="loadCompanies()"
+      [disabled]="loading()"
+    >
+      <span class="material-symbols-rounded">refresh</span>
+      Actualizar
+    </button>
+  </header>
+
+  <!-- INDICADORES -->
+  <div class="company-stats">
+
+    <div class="stat-card">
+      <span class="material-symbols-rounded">corporate_fare</span>
+      <p>Total de empresas</p>
+      <strong>{{ totalCount() }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="material-symbols-rounded">schedule</span>
+      <p>Pendentes</p>
+      <strong>{{ pendingCount() }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="material-symbols-rounded">verified</span>
+      <p>Aprovadas</p>
+      <strong>{{ approvedCount() }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <span class="material-symbols-rounded">edit_document</span>
+      <p>Correcções</p>
+      <strong>{{ correctionsCount() }}</strong>
+    </div>
+
+  </div>
+
+  <!-- TABELA -->
+  <div class="companies-card">
+
+    <div class="card-heading">
+      <div>
+        <h2>Perfis das empresas</h2>
+        <p>Selecciona uma empresa para consultar e avaliar.</p>
+      </div>
+
+      <label class="search-box">
+        <span class="material-symbols-rounded">search</span>
+        <input
+          type="search"
+          placeholder="Pesquisar empresa..."
+          [value]="searchTerm()"
+          (input)="onSearch($event)"
+        />
+      </label>
+    </div>
+
+    <div class="filters">
+      <button [class.active]="activeFilter() === 'PENDING_REVIEW'"
+        (click)="setFilter('PENDING_REVIEW')">Pendentes</button>
+      <button [class.active]="activeFilter() === 'ALL'"
+        (click)="setFilter('ALL')">Todas</button>
+      <button [class.active]="activeFilter() === 'APPROVED'"
+        (click)="setFilter('APPROVED')">Aprovadas</button>
+      <button [class.active]="activeFilter() === 'CORRECTION_REQUIRED'"
+        (click)="setFilter('CORRECTION_REQUIRED')">Correcções</button>
+      <button [class.active]="activeFilter() === 'REJECTED'"
+        (click)="setFilter('REJECTED')">Rejeitadas</button>
+      <button [class.active]="activeFilter() === 'INCOMPLETE'"
+        (click)="setFilter('INCOMPLETE')">Incompletas</button>
+    </div>
+
+    @if (loading()) {
+      <div class="empty-state">A carregar empresas...</div>
+    } @else if (errorMessage()) {
+      <div class="empty-state">
+        <p>{{ errorMessage() }}</p>
+        <button class="btn btn-outline" (click)="loadCompanies()">
+          Tentar novamente
+        </button>
+      </div>
+    } @else if (filteredCompanies().length === 0) {
+      <div class="empty-state">
+        <span class="material-symbols-rounded">business</span>
+        <p>Nenhuma empresa encontrada.</p>
+      </div>
+    } @else {
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Empresa</th>
+              <th>NIF</th>
+              <th>Sector</th>
+              <th>Submissão</th>
+              <th>Estado</th>
+              <th>Acção</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (company of filteredCompanies(); track company.companyId) {
+              <tr>
+                <td>
+                  <strong>{{ company.tradeName || company.legalName || company.name }}</strong>
+                  <small>{{ company.email }}</small>
+                </td>
+                <td>{{ company.nif || '—' }}</td>
+                <td>{{ company.businessSector || '—' }}</td>
+                <td>{{ company.submittedAt
+                  ? (company.submittedAt | date:'dd/MM/yyyy HH:mm')
+                  : '—' }}</td>
+                <td>
+                  <span class="status"
+                    [attr.data-status]="company.status">
+                    {{ getStatusLabel(company.status) }}
+                  </span>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    class="view-button"
+                    (click)="openCompany(company)"
+                  >
+                    <span class="material-symbols-rounded">visibility</span>
+                    Ver perfil
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <!-- DETALHES DA EMPRESA -->
+  @if (selectedCompany(); as company) {
+    <div class="drawer-backdrop" (click)="closeCompany()"></div>
+
+    <aside class="company-drawer" role="dialog"
+      aria-modal="true" aria-label="Detalhes da empresa">
+
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow">PERFIL DA EMPRESA</span>
+          <h2>{{ company.tradeName || company.legalName || company.name }}</h2>
+          <span class="status" [attr.data-status]="company.status">
+            {{ getStatusLabel(company.status) }}
+          </span>
+        </div>
+
+        <button type="button" class="icon-button"
+          (click)="closeCompany()" aria-label="Fechar">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        @if (loadingDetails()) {
+          <p>A carregar detalhes...</p>
+        }
+
+        <h3>Identificação</h3>
+        <dl class="details-grid">
+          <div><dt>Nome da conta</dt><dd>{{ company.name }}</dd></div>
+          <div><dt>Razão social</dt><dd>{{ company.legalName || '—' }}</dd></div>
+          <div><dt>Nome comercial</dt><dd>{{ company.tradeName || '—' }}</dd></div>
+          <div><dt>NIF</dt><dd>{{ company.nif || '—' }}</dd></div>
+          <div><dt>Sector</dt><dd>{{ company.businessSector || '—' }}</dd></div>
+          <div><dt>Dimensão</dt><dd>{{ company.companySize || '—' }}</dd></div>
+        </dl>
+
+        <h3>Descrição</h3>
+        <p class="description">{{ company.description || 'Não informada.' }}</p>
+
+        <h3>Localização e contactos</h3>
+        <dl class="details-grid">
+          <div><dt>Província</dt><dd>{{ company.province || '—' }}</dd></div>
+          <div><dt>Município</dt><dd>{{ company.municipality || '—' }}</dd></div>
+          <div><dt>Morada</dt><dd>{{ company.address || '—' }}</dd></div>
+          <div><dt>Telefone</dt><dd>{{ company.phone || '—' }}</dd></div>
+          <div><dt>Email</dt><dd>{{ company.contactEmail || company.email }}</dd></div>
+          <div><dt>Website</dt><dd>{{ company.website || '—' }}</dd></div>
+        </dl>
+
+        <h3>Representante</h3>
+        <dl class="details-grid">
+          <div><dt>Nome</dt><dd>{{ company.representativeName || '—' }}</dd></div>
+          <div><dt>Cargo</dt><dd>{{ company.representativePosition || '—' }}</dd></div>
+          <div><dt>Telefone</dt><dd>{{ company.representativePhone || '—' }}</dd></div>
+        </dl>
+
+        <h3>Documentos submetidos</h3>
+        <div class="document-list">
+
+          <div class="document-row">
+            <span class="material-symbols-rounded">image</span>
+            <div>
+              <strong>Logótipo</strong>
+              <small>{{ company.hasLogo ? 'Carregado' : 'Não carregado' }}</small>
+            </div>
+            @if (company.hasLogo) {
+              <button (click)="viewDocument('logo')">Visualizar</button>
+            }
+          </div>
+
+          <div class="document-row">
+            <span class="material-symbols-rounded">description</span>
+            <div>
+              <strong>Documento de registo</strong>
+              <small>{{ company.hasRegistrationDocument ? 'Carregado' : 'Não carregado' }}</small>
+            </div>
+            @if (company.hasRegistrationDocument) {
+              <button (click)="viewDocument('registration-document')">Visualizar</button>
+            }
+          </div>
+
+          <div class="document-row">
+            <span class="material-symbols-rounded">receipt_long</span>
+            <div>
+              <strong>Documento do NIF</strong>
+              <small>{{ company.hasNifDocument ? 'Carregado' : 'Não carregado' }}</small>
+            </div>
+            @if (company.hasNifDocument) {
+              <button (click)="viewDocument('nif-document')">Visualizar</button>
+            }
+          </div>
+
+        </div>
+
+        @if (company.rejectionReason) {
+          <div class="reason-box">
+            <strong>Motivo da última decisão</strong>
+            <p>{{ company.rejectionReason }}</p>
+          </div>
+        }
+
+        <h3>Histórico de validação</h3>
+        @if (loadingHistory()) {
+          <p>A carregar histórico...</p>
+        } @else if (history().length === 0) {
+          <p class="description">Nenhum histórico disponível.</p>
+        } @else {
+          <div class="history-list">
+            @for (entry of history(); track entry.id) {
+              <div class="history-entry">
+                <strong>{{ getStatusLabel(entry.newStatus) }}</strong>
+                <small>{{ entry.createdAt | date:'dd/MM/yyyy HH:mm' }}</small>
+                <p>{{ entry.reason || 'Sem observações.' }}</p>
+                <small>Responsável: {{ entry.reviewedByName || 'Sistema' }}</small>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      @if (company.status === 'PENDING_REVIEW' && !loadingDetails()) {
+        <div class="drawer-footer">
+          <button class="btn btn-approve" (click)="openDecision('approve')">
+            Aprovar
+          </button>
+          <button class="btn btn-corrections" (click)="openDecision('corrections')">
+            Solicitar correcções
+          </button>
+          <button class="btn btn-reject" (click)="openDecision('reject')">
+            Rejeitar
+          </button>
+        </div>
+      }
+    </aside>
+  }
+
+  <!-- CONFIRMAÇÃO DA DECISÃO -->
+  @if (decisionType()) {
+    <div class="decision-backdrop">
+      <div class="decision-dialog" role="dialog"
+        aria-modal="true" [attr.aria-label]="getDecisionTitle()">
+
+        <h2>{{ getDecisionTitle() }}</h2>
+
+        @if (decisionType() === 'approve') {
+          <p>Confirmas a aprovação desta empresa?</p>
+          <p>A empresa poderá submeter vagas para aprovação pela Extensão.</p>
+        } @else {
+          <p>
+            Informa o motivo da decisão. A empresa será notificada
+            para compreender o resultado da avaliação.
+          </p>
+
+          <textarea
+            rows="5"
+            maxlength="1000"
+            placeholder="Escreve o motivo..."
+            [value]="decisionReason()"
+            (input)="onReasonChange($event)"
+          ></textarea>
+          <small>{{ decisionReason().length }}/1000 caracteres</small>
+        }
+
+        <div class="decision-actions">
+          <button class="btn btn-outline"
+            [disabled]="savingDecision()"
+            (click)="closeDecision()">Cancelar</button>
+
+          <button class="btn btn-primary"
+            [disabled]="savingDecision() ||
+              (decisionType() !== 'approve' && !decisionReason().trim())"
+            (click)="confirmDecision()">
+            {{ savingDecision() ? 'A guardar...' : 'Confirmar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+
+</section>

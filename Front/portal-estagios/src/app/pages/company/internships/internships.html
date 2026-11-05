@@ -1,0 +1,814 @@
+<section class="company-internships">
+
+  <!-- CABEÇALHO -->
+
+  <header class="page-header">
+    <div>
+      <h1>Gestão de Estágios</h1>
+      <p>
+        Regista e acompanha os estágios dos estudantes
+        seleccionados pela tua empresa.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="btn btn-primary"
+        (click)="openCreate()"
+      >
+        <span class="material-symbols-rounded">add_circle</span>
+        Registar estágio
+      </button>
+
+      <button
+        type="button"
+        class="btn btn-outline"
+        (click)="loadInternships()"
+        [disabled]="loading()"
+      >
+        <span class="material-symbols-rounded">refresh</span>
+        Actualizar
+      </button>
+    </div>
+  </header>
+
+  <!-- INDICADORES -->
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <span class="stat-icon blue">
+        <span class="material-symbols-rounded">school</span>
+      </span>
+      <div>
+        <strong>{{ loading() || loadError() ? '—' : total() }}</strong>
+        <small>Total de estágios</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-icon yellow">
+        <span class="material-symbols-rounded">pending_actions</span>
+      </span>
+      <div>
+        <strong>{{ loading() || loadError() ? '—' : pending() }}</strong>
+        <small>Por formalizar</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-icon purple">
+        <span class="material-symbols-rounded">verified</span>
+      </span>
+      <div>
+        <strong>{{ loading() || loadError() ? '—' : ready() }}</strong>
+        <small>Prontos para iniciar</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-icon green">
+        <span class="material-symbols-rounded">play_circle</span>
+      </span>
+      <div>
+        <strong>{{ loading() || loadError() ? '—' : active() }}</strong>
+        <small>Em curso</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-icon teal">
+        <span class="material-symbols-rounded">task_alt</span>
+      </span>
+      <div>
+        <strong>{{ loading() || loadError() ? '—' : completed() }}</strong>
+        <small>Concluídos</small>
+      </div>
+    </div>
+
+  </div>
+
+  @if (errorMessage()) {
+    <div class="alert error" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (successMessage()) {
+    <div class="alert success" role="status">
+      {{ successMessage() }}
+    </div>
+  }
+
+  <!-- FORMULÁRIO DE REGISTO -->
+
+  @if (showCreate()) {
+
+    <section class="form-card">
+
+      <div class="section-heading">
+        <div>
+          <h2>Registar novo estágio</h2>
+          <p>Selecciona uma candidatura aceite e define as condições.</p>
+        </div>
+
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Fechar formulário"
+          (click)="closeCreate()"
+        >
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      @if (formError()) {
+        <div class="alert error" role="alert">
+          {{ formError() }}
+        </div>
+      }
+
+      <form
+        class="internship-form"
+        [formGroup]="createForm"
+        (ngSubmit)="registerInternship()"
+      >
+
+        <div class="field full-width">
+          <label for="applicationId">Candidatura aceite *</label>
+
+          <select
+            id="applicationId"
+            formControlName="applicationId"
+          >
+            <option [ngValue]="null">
+              Selecciona a candidatura
+            </option>
+
+            @for (application of availableApplications(); track application.id) {
+              <option [ngValue]="application.id">
+                {{ application.studentName }} — {{ application.jobTitle }}
+              </option>
+            }
+          </select>
+
+          @if (loadingApplications()) {
+            <small>A carregar candidaturas...</small>
+          } @else if (availableApplications().length === 0) {
+            <small>
+              Não há candidaturas aceites disponíveis para registo.
+            </small>
+          }
+        </div>
+
+        <div class="field">
+          <label for="expectedStart">Início previsto *</label>
+          <input
+            id="expectedStart"
+            type="date"
+            formControlName="expectedStartDate"
+          />
+        </div>
+
+        <div class="field">
+          <label for="expectedEnd">Conclusão prevista *</label>
+          <input
+            id="expectedEnd"
+            type="date"
+            formControlName="expectedEndDate"
+          />
+        </div>
+
+        <div class="field">
+          <label for="supervisor">Supervisor *</label>
+          <input
+            id="supervisor"
+            type="text"
+            formControlName="internshipSupervisor"
+            placeholder="Nome do supervisor"
+          />
+        </div>
+
+        <div class="field">
+          <label for="contact">Contacto do supervisor</label>
+          <input
+            id="contact"
+            type="text"
+            formControlName="supervisorContact"
+            placeholder="Telefone ou e-mail"
+          />
+        </div>
+
+        <div class="field full-width">
+          <label for="location">Local do estágio *</label>
+          <input
+            id="location"
+            type="text"
+            formControlName="internshipLocation"
+            placeholder="Ex.: Luanda, Talatona"
+          />
+        </div>
+
+        <div class="field full-width">
+          <label for="activities">Actividades previstas *</label>
+          <textarea
+            id="activities"
+            rows="4"
+            formControlName="activitiesDescription"
+            placeholder="Descreve as actividades que serão desenvolvidas..."
+          ></textarea>
+        </div>
+
+        <div class="info-note full-width">
+          <span class="material-symbols-rounded">info</span>
+          <p>
+            O estágio será criado como <strong>Por formalizar</strong>.
+            A Extensão deverá confirmar a formalização antes do início.
+          </p>
+        </div>
+
+        <div class="form-actions full-width">
+          <button
+            type="button"
+            class="btn btn-outline"
+            (click)="closeCreate()"
+            [disabled]="saving()"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="saving() || loadingApplications() || availableApplications().length === 0"
+          >
+            <span class="material-symbols-rounded">save</span>
+            {{ saving() ? 'A registar...' : 'Registar estágio' }}
+          </button>
+        </div>
+
+      </form>
+    </section>
+  }
+
+  <!-- LISTAGEM -->
+
+  <section class="list-card">
+
+    <div class="section-heading">
+      <div>
+        <h2>Estágios da Empresa</h2>
+        <p>Consulta e acompanha os processos registados.</p>
+      </div>
+
+      <span class="record-count">
+        {{ loading() || loadError() ? '—' : total() }} registos
+      </span>
+    </div>
+
+    <div class="toolbar">
+
+      <div class="filters">
+
+        <button
+          type="button"
+          [class.selected]="filter() === 'ALL'"
+          (click)="setFilter('ALL')"
+        >Todos</button>
+
+        <button
+          type="button"
+          [class.selected]="filter() === 'PENDING_FORMALIZATION'"
+          (click)="setFilter('PENDING_FORMALIZATION')"
+        >Por formalizar</button>
+
+        <button
+          type="button"
+          [class.selected]="filter() === 'READY_TO_START'"
+          (click)="setFilter('READY_TO_START')"
+        >Prontos</button>
+
+        <button
+          type="button"
+          [class.selected]="filter() === 'ACTIVE'"
+          (click)="setFilter('ACTIVE')"
+        >Em curso</button>
+
+        <button
+          type="button"
+          [class.selected]="filter() === 'COMPLETED'"
+          (click)="setFilter('COMPLETED')"
+        >Concluídos</button>
+
+        <button
+          type="button"
+          [class.selected]="filter() === 'CANCELLED'"
+          (click)="setFilter('CANCELLED')"
+        >Cancelados</button>
+
+      </div>
+
+      <div class="search-field">
+        <span class="material-symbols-rounded">search</span>
+        <input
+          type="search"
+          placeholder="Pesquisar estudante ou vaga..."
+          aria-label="Pesquisar estágios"
+          [value]="searchTerm()"
+          (input)="onSearch($event)"
+        />
+      </div>
+
+    </div>
+
+    @if (loading()) {
+
+      <div class="empty-state">
+        <span class="material-symbols-rounded">hourglass_top</span>
+        <h3>A carregar estágios...</h3>
+      </div>
+
+    } @else if (loadError()) {
+
+      <div class="empty-state">
+        <span class="material-symbols-rounded">error_outline</span>
+        <h3>Erro ao carregar estágios</h3>
+        <button
+          type="button"
+          class="btn btn-outline"
+          (click)="loadInternships()"
+        >
+          Tentar novamente
+        </button>
+      </div>
+
+    } @else if (filteredInternships().length === 0) {
+
+      <div class="empty-state">
+        <span class="material-symbols-rounded">folder_open</span>
+        <h3>Nenhum estágio encontrado</h3>
+        <p>Os estágios registados aparecerão nesta página.</p>
+      </div>
+
+    } @else {
+
+      <div class="internship-list">
+
+        @for (item of filteredInternships(); track item.id) {
+
+          <article class="internship-item">
+
+            <div class="item-header">
+              <div class="student-avatar">
+                <span class="material-symbols-rounded">person</span>
+              </div>
+
+              <div class="item-main">
+                <h3>{{ item.studentName }}</h3>
+                <p>
+                  <span class="material-symbols-rounded">work</span>
+                  {{ item.jobTitle }}
+                </p>
+                <p>
+                  <span class="material-symbols-rounded">location_on</span>
+                  {{ item.internshipLocation || 'Local por definir' }}
+                </p>
+              </div>
+
+              <span
+                class="status"
+                [class.pending]="item.status === 'PENDING_FORMALIZATION'"
+                [class.ready]="item.status === 'READY_TO_START'"
+                [class.active]="item.status === 'ACTIVE'"
+                [class.completed]="item.status === 'COMPLETED'"
+                [class.cancelled]="item.status === 'CANCELLED'"
+              >
+                {{ statusLabel(item.status) }}
+              </span>
+            </div>
+
+            <div class="item-footer">
+
+              <small>
+                Início previsto:
+                {{
+                  item.expectedStartDate
+                    ? (item.expectedStartDate | date:'dd/MM/yyyy')
+                    : 'Por definir'
+                }}
+              </small>
+
+              <button
+                type="button"
+                class="btn btn-outline"
+                (click)="openInternship(item)"
+              >
+                <span class="material-symbols-rounded">visibility</span>
+                Ver detalhes
+              </button>
+
+            </div>
+
+          </article>
+        }
+      </div>
+    }
+
+  </section>
+
+  <!-- PAINEL DE DETALHES -->
+
+  @if (selected(); as item) {
+
+    <div
+      class="drawer-overlay"
+      (click)="closeDetails()"
+    ></div>
+
+    <aside
+      class="details-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="company-internship-title"
+    >
+
+      <header class="drawer-header">
+
+        <div>
+          <small>DETALHES DO ESTÁGIO</small>
+          <h2 id="company-internship-title">
+            {{ item.studentName }}
+          </h2>
+          <p>{{ item.jobTitle }}</p>
+        </div>
+
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Fechar detalhes"
+          [disabled]="saving()"
+          (click)="closeDetails()"
+        >
+          <span class="material-symbols-rounded">close</span>
+        </button>
+
+      </header>
+
+      <div class="drawer-content">
+
+        @if (formError()) {
+          <div class="alert error" role="alert">
+            {{ formError() }}
+          </div>
+        }
+
+        <span
+          class="status"
+          [class.pending]="item.status === 'PENDING_FORMALIZATION'"
+          [class.ready]="item.status === 'READY_TO_START'"
+          [class.active]="item.status === 'ACTIVE'"
+          [class.completed]="item.status === 'COMPLETED'"
+          [class.cancelled]="item.status === 'CANCELLED'"
+        >
+          {{ statusLabel(item.status) }}
+        </span>
+
+        <div class="detail-section">
+          <h3>Informações gerais</h3>
+
+          <div class="detail-row">
+            <span>Estudante</span>
+            <strong>{{ item.studentName }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Vaga</span>
+            <strong>{{ item.jobTitle }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Início previsto</span>
+            <strong>
+              {{
+                item.expectedStartDate
+                  ? (item.expectedStartDate | date:'dd/MM/yyyy')
+                  : 'Por definir'
+              }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Fim previsto</span>
+            <strong>
+              {{
+                item.expectedEndDate
+                  ? (item.expectedEndDate | date:'dd/MM/yyyy')
+                  : 'Por definir'
+              }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Início efectivo</span>
+            <strong>
+              {{
+                item.startDate
+                  ? (item.startDate | date:'dd/MM/yyyy')
+                  : 'Não iniciado'
+              }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Conclusão efectiva</span>
+            <strong>
+              {{
+                item.endDate
+                  ? (item.endDate | date:'dd/MM/yyyy')
+                  : 'Não concluído'
+              }}
+            </strong>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>Supervisão</h3>
+
+          <div class="detail-row">
+            <span>Supervisor</span>
+            <strong>
+              {{ item.internshipSupervisor || 'Por definir' }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Contacto</span>
+            <strong>
+              {{ item.supervisorContact || 'Não informado' }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Local</span>
+            <strong>
+              {{ item.internshipLocation || 'Por definir' }}
+            </strong>
+          </div>
+
+          <div class="activities">
+            <strong>Actividades previstas</strong>
+            <p>
+              {{
+                item.activitiesDescription ||
+                'Sem actividades registadas.'
+              }}
+            </p>
+          </div>
+        </div>
+
+        @if (item.formalizedAt) {
+
+          <div class="detail-section">
+            <h3>Formalização</h3>
+
+            <div class="detail-row">
+              <span>Confirmada em</span>
+              <strong>
+                {{ item.formalizedAt | date:'dd/MM/yyyy HH:mm' }}
+              </strong>
+            </div>
+
+            <div class="detail-row">
+              <span>Confirmada por</span>
+              <strong>
+                {{ item.formalizedByName || 'Extensão' }}
+              </strong>
+            </div>
+          </div>
+        }
+
+        @if (item.status === 'CANCELLED') {
+
+          <div class="cancel-info">
+            <strong>Estágio cancelado</strong>
+            <p>
+              {{ item.cancellationReason || 'Motivo não informado.' }}
+            </p>
+          </div>
+        }
+
+        <!-- EDITAR CONDIÇÕES -->
+
+        @if (item.status === 'PENDING_FORMALIZATION') {
+
+          <div class="detail-section">
+
+            <p class="helper-text">
+              A formalização está pendente.
+              Podes actualizar as condições enquanto
+              a Extensão não confirmar o processo.
+            </p>
+
+            @if (!editMode()) {
+
+              <button
+                type="button"
+                class="btn btn-outline"
+                [disabled]="saving()"
+                (click)="editDetails()"
+              >
+                <span class="material-symbols-rounded">edit</span>
+                Editar condições
+              </button>
+
+            } @else {
+
+              <form
+                class="internship-form drawer-form"
+                [formGroup]="detailsForm"
+                (ngSubmit)="saveDetails()"
+              >
+
+                <div class="field">
+                  <label>Início previsto *</label>
+                  <input
+                    type="date"
+                    formControlName="expectedStartDate"
+                  />
+                </div>
+
+                <div class="field">
+                  <label>Conclusão prevista *</label>
+                  <input
+                    type="date"
+                    formControlName="expectedEndDate"
+                  />
+                </div>
+
+                <div class="field full-width">
+                  <label>Supervisor *</label>
+                  <input
+                    type="text"
+                    formControlName="internshipSupervisor"
+                  />
+                </div>
+
+                <div class="field full-width">
+                  <label>Contacto</label>
+                  <input
+                    type="text"
+                    formControlName="supervisorContact"
+                  />
+                </div>
+
+                <div class="field full-width">
+                  <label>Local do estágio *</label>
+                  <input
+                    type="text"
+                    formControlName="internshipLocation"
+                  />
+                </div>
+
+                <div class="field full-width">
+                  <label>Actividades previstas *</label>
+                  <textarea
+                    rows="4"
+                    formControlName="activitiesDescription"
+                  ></textarea>
+                </div>
+
+                <div class="form-actions full-width">
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    [disabled]="saving()"
+                    (click)="cancelEdit()"
+                  >
+                    Voltar
+                  </button>
+
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    [disabled]="saving()"
+                  >
+                    {{ saving() ? 'A guardar...' : 'Guardar alterações' }}
+                  </button>
+                </div>
+
+              </form>
+            }
+
+          </div>
+        }
+
+        <!-- INICIAR OU CONCLUIR -->
+
+        @if (item.status === 'READY_TO_START' || item.status === 'ACTIVE') {
+
+          <div class="detail-section">
+
+            <h3>Acções do estágio</h3>
+
+            @if (actionMode() === null) {
+
+              @if (item.status === 'READY_TO_START') {
+                <p class="helper-text">
+                  A Extensão confirmou a formalização.
+                  Regista a data efectiva de início.
+                </p>
+
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  (click)="prepareAction('start')"
+                >
+                  <span class="material-symbols-rounded">play_arrow</span>
+                  Confirmar início
+                </button>
+              }
+
+              @if (item.status === 'ACTIVE') {
+                <p class="helper-text">
+                  O estágio está em curso.
+                  Regista a data efectiva de conclusão.
+                </p>
+
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  (click)="prepareAction('complete')"
+                >
+                  <span class="material-symbols-rounded">task_alt</span>
+                  Registar conclusão
+                </button>
+              }
+
+            } @else {
+
+              <form
+                class="decision-form"
+                [formGroup]="decisionForm"
+                (ngSubmit)="confirmAction()"
+              >
+
+                <h3>
+                  {{
+                    actionMode() === 'start'
+                      ? 'Confirmar início do estágio'
+                      : 'Registar conclusão do estágio'
+                  }}
+                </h3>
+
+                <div class="field">
+                  <label for="decisionDate">
+                    Data efectiva *
+                  </label>
+                  <input
+                    id="decisionDate"
+                    type="date"
+                    formControlName="date"
+                  />
+                </div>
+
+                <div class="form-actions">
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    [disabled]="saving()"
+                    (click)="cancelAction()"
+                  >
+                    Voltar
+                  </button>
+
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    [disabled]="saving()"
+                  >
+                    {{ saving() ? 'A confirmar...' : 'Confirmar' }}
+                  </button>
+                </div>
+
+              </form>
+
+            }
+
+          </div>
+        }
+
+        @if (item.status === 'COMPLETED') {
+          <div class="info-note">
+            <span class="material-symbols-rounded">check_circle</span>
+            <p>Este estágio foi concluído.</p>
+          </div>
+        }
+
+      </div>
+
+    </aside>
+
+  }
+
+</section>

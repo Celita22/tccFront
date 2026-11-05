@@ -1,0 +1,630 @@
+
+<section class="students-page">
+
+  <!-- CABEÇALHO -->
+  <header class="page-heading">
+    <div>
+
+      <h2>Validação de estudantes</h2>
+
+      <p>
+        Consulta e avalia os perfis submetidos
+        pelos estudantes.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline"
+      (click)="loadStudents()"
+      [disabled]="loading()"
+    >
+      <span class="material-symbols-rounded">refresh</span>
+      Actualizar
+    </button>
+  </header>
+
+  <!-- INDICADORES -->
+  <div class="student-stats">
+
+    <div class="student-stat">
+      <span class="stat-icon">
+        <span class="material-symbols-rounded">groups</span>
+      </span>
+      <span>Total de estudantes</span>
+      <strong>{{ totalStudents() }}</strong>
+    </div>
+
+    <div class="student-stat">
+      <span class="stat-icon">
+        <span class="material-symbols-rounded">schedule</span>
+      </span>
+      <span>Pendentes</span>
+      <strong>{{ pendingCount() }}</strong>
+    </div>
+
+    <div class="student-stat">
+      <span class="stat-icon">
+        <span class="material-symbols-rounded">verified</span>
+      </span>
+      <span>Aprovados</span>
+      <strong>{{ approvedCount() }}</strong>
+    </div>
+
+    <div class="student-stat">
+      <span class="stat-icon">
+        <span class="material-symbols-rounded">edit_document</span>
+      </span>
+      <span>Correcções</span>
+      <strong>{{ correctionsCount() }}</strong>
+    </div>
+
+  </div>
+
+  <!-- LISTAGEM -->
+  <div class="students-card">
+
+    <div class="list-heading">
+      <div>
+        <h2>Perfis dos estudantes</h2>
+        <p>Selecciona um estudante para consultar e avaliar.</p>
+      </div>
+
+      <div class="search-box">
+        <span class="material-symbols-rounded">search</span>
+        <input
+          type="search"
+          placeholder="Pesquisar estudante..."
+          aria-label="Pesquisar estudantes"
+          [value]="searchTerm()"
+          (input)="onSearch($event)"
+        />
+      </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="filters" aria-label="Filtrar estudantes">
+      <button
+        type="button"
+        [class.active]="activeFilter() === 'PENDING_REVIEW'"
+        (click)="setFilter('PENDING_REVIEW')"
+      >
+        Pendentes
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activeFilter() === 'ALL'"
+        (click)="setFilter('ALL')"
+      >
+        Todos
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activeFilter() === 'APPROVED'"
+        (click)="setFilter('APPROVED')"
+      >
+        Aprovados
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activeFilter() === 'CORRECTION_REQUIRED'"
+        (click)="setFilter('CORRECTION_REQUIRED')"
+      >
+        Correcções
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activeFilter() === 'REJECTED'"
+        (click)="setFilter('REJECTED')"
+      >
+        Rejeitados
+      </button>
+    </div>
+
+    @if (loading()) {
+      <div class="empty-state" role="status">
+        <span class="material-symbols-rounded">hourglass_top</span>
+        <p>A carregar estudantes...</p>
+      </div>
+    } @else if (errorMessage()) {
+      <div class="empty-state">
+        <span class="material-symbols-rounded">error_outline</span>
+        <p>{{ errorMessage() }}</p>
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="loadStudents()"
+        >
+          Tentar novamente
+        </button>
+      </div>
+    } @else if (filteredStudents().length === 0) {
+      <div class="empty-state">
+        <span class="material-symbols-rounded">inbox</span>
+        <h3>Nenhum estudante encontrado</h3>
+        <p>
+          Não existem perfis que correspondam aos filtros
+          seleccionados.
+        </p>
+      </div>
+    } @else {
+
+      <div class="table-scroll">
+        <table class="students-table">
+          <thead>
+            <tr>
+              <th>Estudante</th>
+              <th>Curso</th>
+              <th>Submissão</th>
+              <th>Estado</th>
+              <th>Acção</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (student of filteredStudents(); track student.studentId) {
+              <tr>
+                <td>
+                  <div class="student-cell">
+                    <span class="student-avatar">
+                      <span class="material-symbols-rounded">
+                        person
+                      </span>
+                    </span>
+
+                    <div>
+                      <strong>{{ student.name }}</strong>
+                      <small>{{ student.email }}</small>
+                      <small>
+                        {{ student.studentNumber || 'Sem matrícula' }}
+                      </small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>
+                  {{ student.course || 'Não informado' }}
+                </td>
+
+                <td>
+                  {{
+                    student.submittedAt
+                      ? (student.submittedAt | date:'dd/MM/yyyy HH:mm')
+                      : '—'
+                  }}
+                </td>
+
+                <td>
+                  <span
+                    class="status-chip"
+                    [class.pending]="student.status === 'PENDING_REVIEW'"
+                    [class.approved]="student.status === 'APPROVED'"
+                    [class.correction]="student.status === 'CORRECTION_REQUIRED'"
+                    [class.rejected]="student.status === 'REJECTED'"
+                  >
+                    {{ getStatusLabel(student.status) }}
+                  </span>
+                </td>
+
+                <td>
+                  <button
+                    type="button"
+                    class="view-button"
+                    (click)="openStudent(student.studentId)"
+                  >
+                    <span class="material-symbols-rounded">
+                      visibility
+                    </span>
+                    Ver perfil
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+    }
+  </div>
+
+  <!-- DETALHES DO ESTUDANTE -->
+  @if (loadingDetails()) {
+    <div class="details-overlay" role="status">
+      <div class="details-loading">A carregar perfil...</div>
+    </div>
+  }
+
+  @if (selectedStudent(); as student) {
+
+    <div class="details-overlay">
+      <div class="details-panel" role="dialog"
+           aria-modal="true"
+           aria-label="Detalhes do estudante">
+
+        <div class="details-header">
+          <div>
+            <span class="eyebrow">AVALIAÇÃO DO PERFIL</span>
+            <h2>{{ student.name }}</h2>
+            <p>{{ student.email }}</p>
+          </div>
+
+          <button
+            type="button"
+            class="icon-button"
+            (click)="closeStudent()"
+            [disabled]="savingDecision()"
+            aria-label="Fechar detalhes"
+          >
+            <span class="material-symbols-rounded">close</span>
+          </button>
+        </div>
+
+        <div class="details-body">
+
+          <div class="student-summary">
+            <span
+              class="status-chip"
+              [class.pending]="student.status === 'PENDING_REVIEW'"
+              [class.approved]="student.status === 'APPROVED'"
+              [class.correction]="student.status === 'CORRECTION_REQUIRED'"
+              [class.rejected]="student.status === 'REJECTED'"
+            >
+              {{ getStatusLabel(student.status) }}
+            </span>
+
+            <span class="submitted-date">
+              Submetido:
+              {{
+                student.submittedAt
+                  ? (student.submittedAt | date:'dd/MM/yyyy HH:mm')
+                  : 'Não submetido'
+              }}
+            </span>
+          </div>
+
+          <!-- DADOS PESSOAIS -->
+          <section class="detail-section">
+            <h3>
+              <span class="material-symbols-rounded">person</span>
+              Dados pessoais
+            </h3>
+
+            <div class="detail-grid">
+              <div>
+                <label>Nome completo</label>
+                <strong>{{ student.name }}</strong>
+              </div>
+
+              <div>
+                <label>E-mail</label>
+                <strong>{{ student.email }}</strong>
+              </div>
+
+              <div>
+                <label>Telefone</label>
+                <strong>{{ student.phone || 'Não informado' }}</strong>
+              </div>
+
+              <div>
+                <label>Número de estudante</label>
+                <strong>
+                  {{ student.studentNumber || 'Não informado' }}
+                </strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- DADOS ACADÉMICOS -->
+          <section class="detail-section">
+            <h3>
+              <span class="material-symbols-rounded">school</span>
+              Dados académicos
+            </h3>
+
+            <div class="detail-grid">
+              <div>
+                <label>Curso</label>
+                <strong>{{ student.course || 'Não informado' }}</strong>
+              </div>
+
+              <div>
+                <label>Departamento</label>
+                <strong>
+                  {{ student.department || 'Não informado' }}
+                </strong>
+              </div>
+
+              <div>
+                <label>Ano académico</label>
+                <strong>
+                  {{
+                    student.academicYear != null
+                      ? student.academicYear + '.º ano'
+                      : 'Não informado'
+                  }}
+                </strong>
+              </div>
+
+              <div>
+                <label>Ano lectivo</label>
+                <strong>
+                  {{ student.academicPeriod || 'Não informado' }}
+                </strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- INFORMAÇÕES PROFISSIONAIS -->
+          <section class="detail-section">
+            <h3>
+              <span class="material-symbols-rounded">work</span>
+              Informações profissionais
+            </h3>
+
+            <div class="detail-grid">
+              <div>
+                <label>Competências</label>
+                <p>{{ student.skills || 'Não informado' }}</p>
+              </div>
+
+              <div>
+                <label>Áreas de interesse</label>
+                <p>
+                  {{ student.areasOfInterest || 'Não informado' }}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- DOCUMENTOS -->
+          <section class="detail-section">
+            <h3>
+              <span class="material-symbols-rounded">folder_open</span>
+              Documentos submetidos
+            </h3>
+
+           
+            <div class="document-list">
+
+            <!-- FOTOGRAFIA -->
+            <div class="document-row">
+                <span>Fotografia</span>
+
+                @if (student.hasProfileImage) {
+                <button
+                    type="button"
+                    class="view-button"
+                    (click)="viewStudentImage()"
+                >
+                    <span class="material-symbols-rounded">
+                    visibility
+                    </span>
+                    Visualizar
+                </button>
+                } @else {
+                <strong>Em falta</strong>
+                }
+            </div>
+
+            <!-- CV -->
+            <div class="document-row">
+                <span>Curriculum Vitae</span>
+
+                @if (student.hasCv) {
+                <button
+                    type="button"
+                    class="view-button"
+                    (click)="viewDocument('cv')"
+                >
+                    <span class="material-symbols-rounded">
+                    visibility
+                    </span>
+                    Visualizar CV
+                </button>
+                } @else {
+                <strong>Em falta</strong>
+                }
+            </div>
+
+            <!-- COMPROVATIVO -->
+            <div class="document-row">
+                <span>Comprovativo académico</span>
+
+                @if (student.hasEnrollmentProof) {
+                <button
+                    type="button"
+                    class="view-button"
+                    (click)="viewDocument('enrollment-proof')"
+                >
+                    <span class="material-symbols-rounded">
+                    visibility
+                    </span>
+                    Visualizar comprovativo
+                </button>
+                } @else {
+                <strong>Em falta</strong>
+                }
+            </div>
+
+            </div>
+
+
+            <p class="documents-note">
+              A consulta do conteúdo dos ficheiros ficará
+              disponível após ligarmos os endpoints de leitura
+              autorizada da Extensão.
+            </p>
+          </section>
+
+          <!-- OBSERVAÇÃO ANTERIOR -->
+          @if (student.rejectionReason) {
+            <section class="detail-section">
+              <h3>Observação da avaliação</h3>
+              <p>{{ student.rejectionReason }}</p>
+            </section>
+          }
+
+          <!-- HISTÓRICO -->
+          <section class="detail-section">
+            <h3>
+              <span class="material-symbols-rounded">history</span>
+              Histórico de validação
+            </h3>
+
+            @if (loadingHistory()) {
+              <p class="muted">A carregar histórico...</p>
+            } @else if (history().length === 0) {
+              <p class="muted">
+                Nenhum registo de avaliação disponível.
+              </p>
+            } @else {
+              <div class="history-list">
+                @for (item of history(); track item.id) {
+                  <div class="history-item">
+                    <div>
+                      <strong>
+                        {{ getStatusLabel(item.newStatus) }}
+                      </strong>
+                      <p>
+                        {{ getStatusLabel(item.previousStatus) }}
+                        →
+                        {{ getStatusLabel(item.newStatus) }}
+                      </p>
+
+                      @if (item.reason) {
+                        <p>{{ item.reason }}</p>
+                      }
+
+                      <small>
+                        Responsável:
+                        {{ item.reviewedByName || 'Sistema' }}
+                      </small>
+                    </div>
+
+                    <time>
+                      {{ item.createdAt | date:'dd/MM/yyyy HH:mm' }}
+                    </time>
+                  </div>
+                }
+              </div>
+            }
+          </section>
+
+        </div>
+
+        <!-- DECISÃO -->
+        @if (student.status === 'PENDING_REVIEW') {
+
+          <div class="details-footer">
+
+            @if (decisionType(); as decision) {
+
+              <div class="decision-form">
+                <h3>
+                  @switch (decision) {
+                    @case ('approve') {
+                      Confirmar aprovação
+                    }
+                    @case ('corrections') {
+                      Solicitar correcções
+                    }
+                    @case ('reject') {
+                      Confirmar rejeição
+                    }
+                  }
+                </h3>
+
+                @if (decision === 'approve') {
+                  <p>
+                    Confirmas que analisaste o perfil e
+                    pretendes aprovar este estudante?
+                  </p>
+                } @else {
+                  <label for="decision-reason">
+                    Motivo da decisão *
+                  </label>
+
+                  <textarea
+                    id="decision-reason"
+                    rows="4"
+                    maxlength="1000"
+                    placeholder="Descreve claramente o motivo..."
+                    [value]="decisionReason()"
+                    (input)="onReasonChange($event)"
+                  ></textarea>
+
+                  <small>
+                    {{ decisionReason().length }}/1000 caracteres
+                  </small>
+                }
+
+                <div class="decision-buttons">
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    (click)="closeDecision()"
+                    [disabled]="savingDecision()"
+                  >
+                    Voltar
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    (click)="confirmDecision()"
+                    [disabled]="
+                      savingDecision() ||
+                      (decision !== 'approve' &&
+                        !decisionReason().trim())
+                    "
+                  >
+                    {{
+                      savingDecision()
+                        ? 'A guardar...'
+                        : 'Confirmar decisão'
+                    }}
+                  </button>
+                </div>
+              </div>
+
+            } @else {
+
+              <div class="decision-buttons">
+                <button
+                  type="button"
+                  class="btn btn-outline"
+                  (click)="openDecision('corrections')"
+                >
+                  Solicitar correcções
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-danger"
+                  (click)="openDecision('reject')"
+                >
+                  Rejeitar
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  (click)="openDecision('approve')"
+                >
+                  Aprovar perfil
+                </button>
+              </div>
+            }
+
+          </div>
+        }
+
+      </div>
+    </div>
+  }
+
+</section>

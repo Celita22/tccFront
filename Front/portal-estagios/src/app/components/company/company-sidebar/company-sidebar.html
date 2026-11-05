@@ -1,0 +1,134 @@
+
+<aside class="company-sidebar">
+
+  <!-- =====================================
+       LOGÓTIPO NZOJI
+  ===================================== -->
+  <div class="sidebar-logo">
+    <a
+      routerLink="/company/home"
+      (click)="onNavigate()"
+    >
+      <img
+        src="/logoBranco.png"
+        alt="Nzoji"
+        class="sidebar-logo-image"
+      />
+    </a>
+  </div>
+
+  <!-- =====================================
+       MENU PRINCIPAL
+  ===================================== -->
+  <nav class="sidebar-nav" aria-label="Menu da Empresa">
+
+    
+    <!-- INÍCIO -->
+    <a
+        routerLink="/company/home"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="sidebar-link"
+        (click)="onNavigate()"
+        >
+        <span class="material-symbols-rounded sidebar-icon">
+            home
+        </span>
+        <span>Início</span>
+    </a>
+
+
+    <a
+      routerLink="/company/profile"
+      routerLinkActive="active"
+      class="sidebar-link"
+      (click)="onNavigate()"
+    >
+      <span class="material-symbols-rounded">
+        apartment
+      </span>
+      <span>Perfil da empresa</span>
+    </a>
+
+    <a
+      routerLink="/company/jobs"
+      routerLinkActive="active"
+      class="sidebar-link"
+      (click)="onNavigate()"
+    >
+      <span class="material-symbols-rounded">
+        work
+      </span>
+      <span>Minhas vagas</span>
+    </a>
+
+    <a
+      routerLink="/company/applications"
+      routerLinkActive="active"
+      class="sidebar-link"
+      (click)="onNavigate()"
+    >
+      <span class="material-symbols-rounded">
+        assignment
+      </span>
+      <span>Candidaturas recebidas</span>
+    </a>
+
+     <a
+        routerLink="/company/internships"
+        routerLinkActive="active"
+        class="sidebar-link"
+        (click)="onNavigate()"
+        >
+        <span class="material-symbols-rounded">school</span>
+        <span>Estágios</span>
+    </a>
+    <a
+      routerLink="/company/notifications"
+      routerLinkActive="active"
+      class="sidebar-link"
+      (click)="onNavigate()"
+    >
+      <span class="material-symbols-rounded">
+        notifications
+      </span>
+      <span>Notificações</span>
+    </a>
+
+   
+
+  </nav>
+
+  <!-- =====================================
+       RODAPÉ
+  ===================================== -->
+  <div class="sidebar-bottom">
+
+    <a
+      routerLink="/company/support"
+      routerLinkActive="active"
+      class="sidebar-link"
+      (click)="onNavigate()"
+    >
+      <span class="material-symbols-rounded">
+        help
+      </span>
+      <span>Ajuda</span>
+    </a>
+
+    <button
+      type="button"
+      class="sidebar-link sidebar-logout"
+      (click)="logout()"
+    >
+      <span class="material-symbols-rounded">
+        logout
+      </span>
+      <span>Sair</span>
+    </button>
+
+    
+
+  </div>
+
+</aside>

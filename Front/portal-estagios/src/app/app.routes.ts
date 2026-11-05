@@ -13,21 +13,41 @@ import { CompanyLayout } from './layouts/company-layout/company-layout';
 
 import { Home } from './pages/student/home/home';
 import { Applications } from './pages/student/applications/applications';
-
-
+import {
+  Internships as CompanyInternships
+} from './pages/company/internships/internships';
 
 
 
 import { Home as CompanyHome } from './pages/company/home/home';
+import { Profile as CompanyProfile } from './pages/company/profile/profile';
+import { Jobs as CompanyJobs } from './pages/company/jobs/jobs';
+import { Applications as CompanyApplications } from './pages/company/applications/applications';
+import {
+  Notifications as CompanyNotifications
+} from './pages/company/notifications/notifications';
 
 
 import { Home as ExtensionHome } from './pages/extension/home/home';
+import { Students } from './pages/extension/students/students';
+import { Companies } from './pages/extension/companies/companies';
+import { Jobs as JobsExtention } from './pages/extension/jobs/jobs';
+import { Applications as ExtensionApplications } from './pages/extension/applications/applications';
+import { Internships as InternshipsExtension } from './pages/extension/internships/internships';
+import { Notifications as ExtensionNotifications } from './pages/extension/notifications/notifications';
+import { Support as ExtensionSupport } from './pages/extension/support/support';
 
 
 import { Home as AdminHome } from './pages/admin/home/home';
-import { Profile as AdminProfile } from './pages/admin/profile/profile';
+import { Profile as AdminProfile, Profile } from './pages/admin/profile/profile';
 import { ChangePassword } from './pages/auth/change-password/change-password';
 import { Users } from './pages/admin/users/users';
+import { Jobs } from './pages/student/jobs/jobs';
+import { Internships } from './pages/student/internships/internships';
+import { Support } from './pages/student/support/support';
+import { Notifications } from './pages/student/notifications/notifications';
+import { Profile as StudentProfile }from './pages/student/profile/profile';
+import { Notifications as AdminNotifications } from './pages/admin/notifications/notifications';
 
 
 
@@ -75,13 +95,23 @@ export const routes: Routes = [
         path: 'home',
         component: Home,
       },
-
-      {
-        path: 'applications',
+      { path: 'jobs', 
+        component: Jobs,
+      },
+      { path: 'applications',
         component: Applications,
       },
-
-      
+      { path: 'internships', 
+        component: Internships,},
+      { path: 'profile',
+        component: StudentProfile,
+      },
+      { path: 'notifications', 
+        component: Notifications,
+      },
+      { path: 'support',
+        component: Support, 
+      },
       
     ],
     
@@ -100,6 +130,26 @@ export const routes: Routes = [
             path: 'home',
             component: CompanyHome,
           },
+          {
+            path: 'profile',
+            component: CompanyProfile
+          },
+          {
+            path: 'jobs',
+            component: CompanyJobs
+          },
+          {
+            path: 'applications',
+            component: CompanyApplications
+          },
+          {
+            path: 'internships',
+            component: CompanyInternships
+          },
+          {
+            path: 'notifications',
+            component: CompanyNotifications
+          }
           
         ],
       },
@@ -118,6 +168,34 @@ export const routes: Routes = [
             path: 'home',
             component: ExtensionHome,
           },
+          {
+            path: 'students',
+            component: Students
+          },
+          {
+            path: 'companies',
+            component: Companies
+          },
+          {
+            path: 'jobs',
+            component: JobsExtention
+          },
+          {
+            path: 'applications',
+            component: ExtensionApplications
+          },
+          {
+            path: 'internships',
+            component: InternshipsExtension
+          },
+          {
+            path: 'notifications',
+            component: ExtensionNotifications
+          },
+          {
+            path: 'support',
+            component: ExtensionSupport
+          }
         ],
       },
 
@@ -146,6 +224,10 @@ export const routes: Routes = [
           {
             path: 'users/:type',
             component: Users
+          },
+          {
+            path: 'notifications',
+            component: AdminNotifications
           },
         ],
       }, 

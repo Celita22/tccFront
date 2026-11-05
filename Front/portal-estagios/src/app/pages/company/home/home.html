@@ -1,0 +1,1334 @@
+
+<section class="company-home">
+
+  <!-- =====================================
+       BANNER DE BOAS-VINDAS
+  ===================================== -->
+
+  <div class="welcome-banner">
+
+    <div class="welcome-content">
+
+      <span class="welcome-eyebrow">
+        NZOJI · EMPRESA
+      </span>
+
+      <h2>
+        Bem-vindo, {{ companyName() }}!
+      </h2>
+
+      <p>
+        Gere as oportunidades de estágio,
+        acompanha as candidaturas recebidas
+        e supervisiona os processos de recrutamento
+        da tua empresa.
+      </p>
+
+    </div>
+
+    <!-- SÍMBOLO DA EMPRESA -->
+
+    <div class="welcome-decoration">
+
+      <span class="material-symbols-rounded">
+        corporate_fare
+      </span>
+
+    </div>
+
+  </div>
+
+  <!-- =====================================
+       CABEÇALHO DA VISÃO GERAL
+  ===================================== -->
+
+  <div class="page-heading dashboard-heading">
+
+    <div>
+
+      <h1>Visão geral</h1>
+
+      <p>
+        Acompanha os principais indicadores
+        e actividades da tua empresa.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      (click)="loadHome()"
+      [disabled]="
+        loading() ||
+        loadingJobs() ||
+        loadingApplications()
+      "
+    >
+
+      <span class="material-symbols-rounded">
+        refresh
+      </span>
+
+      {{
+        loading() ||
+        loadingJobs() ||
+        loadingApplications()
+          ? 'A actualizar...'
+          : 'Actualizar'
+      }}
+
+    </button>
+
+  </div>
+
+  <!-- =====================================
+       CARREGAMENTO DO PERFIL
+  ===================================== -->
+
+  @if (loading() && !profile()) {
+
+    <div
+      class="home-card loading-card"
+      role="status"
+    >
+
+      <span class="material-symbols-rounded">
+        hourglass_top
+      </span>
+
+      <span>
+        A carregar painel da empresa...
+      </span>
+
+    </div>
+
+  }
+
+  <!-- =====================================
+       CONTEÚDO PRINCIPAL
+  ===================================== -->
+
+  @if (profile(); as company) {
+
+    <!-- =====================================
+         AVISOS DE ERROS
+    ===================================== -->
+
+    @if (
+      errorMessage() ||
+      jobsError() ||
+      applicationsError()
+    ) {
+
+      <div
+        class="home-guidance"
+        role="alert"
+      >
+
+        <span class="material-symbols-rounded">
+          warning_amber
+        </span>
+
+        <div>
+
+          <strong>
+            Alguns dados estão indisponíveis
+          </strong>
+
+          @if (errorMessage()) {
+            <p>{{ errorMessage() }}</p>
+          }
+
+          @if (jobsError()) {
+            <p>
+              Não foi possível consultar as vagas
+              da empresa.
+            </p>
+          }
+
+          @if (applicationsError()) {
+            <p>
+              Não foi possível consultar
+              as candidaturas recebidas.
+            </p>
+          }
+
+          <p>
+            Verifica a ligação ao servidor
+            e tenta actualizar novamente.
+          </p>
+
+        </div>
+
+      </div>
+
+    }
+
+    <!-- =====================================
+         RESUMO DA EMPRESA
+    ===================================== -->
+
+    <div class="dashboard-overview">
+
+      <div class="overview-info">
+
+        <span class="overview-eyebrow">
+          GESTÃO DE OPORTUNIDADES
+        </span>
+
+        <h2>
+          Actividades da empresa
+        </h2>
+
+        <p>
+          Consulta as vagas, acompanha as candidaturas
+          e verifica o estado da validação institucional.
+        </p>
+
+      </div>
+
+      <div class="overview-total">
+
+        <span>
+          Estado da empresa
+        </span>
+
+        <strong>
+          {{ statusLabel() }}
+        </strong>
+
+      </div>
+
+    </div>
+
+    <!-- =====================================
+         INDICADORES PRINCIPAIS
+    ===================================== -->
+
+    <div class="dashboard-stats">
+
+      <!-- =====================================
+           VALIDAÇÃO DO PERFIL
+      ===================================== -->
+
+      <a
+        routerLink="/company/profile"
+        class="stat-card stat-card-link"
+      >
+
+        <div class="stat-heading">
+
+          <span class="stat-icon icon-blue">
+
+            <span class="material-symbols-rounded">
+              verified_user
+            </span>
+
+          </span>
+
+          <span class="material-symbols-rounded stat-arrow">
+            arrow_outward
+          </span>
+
+        </div>
+
+        <strong class="stat-value status-value">
+          {{ statusLabel() }}
+        </strong>
+
+        <p>
+          Validação da empresa
+        </p>
+
+        <small>
+          Consultar perfil institucional
+        </small>
+
+      </a>
+
+      <!-- =====================================
+           MINHAS VAGAS
+      ===================================== -->
+
+      <a
+        routerLink="/company/jobs"
+        class="stat-card stat-card-link"
+      >
+
+        <div class="stat-heading">
+
+          <span class="stat-icon icon-yellow">
+
+            <span class="material-symbols-rounded">
+              work_outline
+            </span>
+
+          </span>
+
+          <span class="material-symbols-rounded stat-arrow">
+            arrow_outward
+          </span>
+
+        </div>
+
+        <strong class="stat-value">
+          {{ totalJobs() ?? '—' }}
+        </strong>
+
+        <p>
+          Minhas vagas
+        </p>
+
+        <small>
+
+          @if (loadingJobs()) {
+
+            A carregar vagas...
+
+          } @else if (jobsError()) {
+
+            Indicador indisponível
+
+          } @else if (totalJobs() === 0) {
+
+            Nenhuma vaga criada
+
+          } @else {
+
+            {{ jobCounts().PUBLISHED }} publicadas ·
+            {{ jobCounts().PENDING_REVIEW }} em análise
+
+          }
+
+        </small>
+
+      </a>
+
+      <!-- =====================================
+           CANDIDATURAS RECEBIDAS
+      ===================================== -->
+
+      <a
+        routerLink="/company/applications"
+        class="stat-card stat-card-link"
+      >
+
+        <div class="stat-heading">
+
+          <span class="stat-icon icon-green">
+
+            <span class="material-symbols-rounded">
+              groups
+            </span>
+
+          </span>
+
+          <span class="material-symbols-rounded stat-arrow">
+            arrow_outward
+          </span>
+
+        </div>
+
+        <strong class="stat-value">
+          {{ totalApplications() ?? '—' }}
+        </strong>
+
+        <p>
+          Candidaturas recebidas
+        </p>
+
+        <small>
+
+          @if (loadingApplications()) {
+
+            A carregar candidaturas...
+
+          } @else if (applicationsError()) {
+
+            Indicador indisponível
+
+          } @else if (totalApplications() === 0) {
+
+            Nenhuma candidatura recebida
+
+          } @else {
+
+            Consultar candidaturas
+
+          }
+
+        </small>
+
+      </a>
+
+      <!-- =====================================
+           NOTIFICAÇÕES
+      ===================================== -->
+
+      <a
+        routerLink="/company/notifications"
+        class="stat-card stat-card-link"
+      >
+
+        <div class="stat-heading">
+
+          <span class="stat-icon icon-purple">
+
+            <span class="material-symbols-rounded">
+              notifications
+            </span>
+
+          </span>
+
+          <span class="material-symbols-rounded stat-arrow">
+            arrow_outward
+          </span>
+
+        </div>
+
+        <strong class="stat-value">
+          {{ unreadCount() }}
+        </strong>
+
+        <p>
+          Notificações não lidas
+        </p>
+
+        <small>
+          Consultar notificações
+        </small>
+
+      </a>
+
+    </div>
+
+    <!-- =====================================
+         RESUMO DE ESTADOS DAS VAGAS
+    ===================================== -->
+
+    <div class="dashboard-grid">
+
+      <!-- =====================================
+           SITUAÇÃO DA EMPRESA
+      ===================================== -->
+
+      <div class="home-card">
+
+        <div class="card-heading">
+
+          <div>
+
+            <h3>
+              Situação da Empresa
+            </h3>
+
+            <p>
+              Acompanha a validação do perfil
+              pela Extensão.
+            </p>
+
+          </div>
+
+          <span class="material-symbols-rounded heading-icon">
+            assignment_turned_in
+          </span>
+
+        </div>
+
+        <!-- ESTADO DA VALIDAÇÃO -->
+
+        <div
+          class="validation-status"
+          [class.validation-approved]="isApproved()"
+          [class.validation-pending]="
+            status() === 'PENDING_REVIEW'
+          "
+          [class.validation-warning]="
+            status() === 'CORRECTION_REQUIRED' ||
+            status() === 'REJECTED'
+          "
+        >
+
+          <span class="material-symbols-rounded">
+
+            {{
+              isApproved()
+                ? 'verified'
+                : status() === 'PENDING_REVIEW'
+                  ? 'schedule'
+                  : 'info'
+            }}
+
+          </span>
+
+          <div>
+
+            <strong>
+              {{ statusLabel() }}
+            </strong>
+
+            <p>
+              {{ statusDescription() }}
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- PROGRESSO DO PERFIL -->
+
+        <div class="progress-section">
+
+          <div class="progress-label">
+
+            <span>
+              Conclusão do perfil
+            </span>
+
+            <strong>
+              {{ profileProgress() }}%
+            </strong>
+
+          </div>
+
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Conclusão do perfil"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-valuenow]="profileProgress()"
+          >
+
+            <div
+              class="progress-fill"
+              [style.width.%]="profileProgress()"
+            ></div>
+
+          </div>
+
+        </div>
+
+        <a
+          routerLink="/company/profile"
+          class="card-link"
+        >
+
+          {{
+            canEditProfile()
+              ? 'Completar perfil'
+              : 'Consultar perfil'
+          }}
+
+          <span class="material-symbols-rounded">
+            arrow_forward
+          </span>
+
+        </a>
+
+      </div>
+
+      <!-- =====================================
+           ESTADO DAS VAGAS
+      ===================================== -->
+
+      <div class="home-card">
+
+        <div class="card-heading">
+
+          <div>
+
+            <h3>
+              Estado das Vagas
+            </h3>
+
+            <p>
+              Distribuição das oportunidades
+              criadas pela empresa.
+            </p>
+
+          </div>
+
+          <span class="material-symbols-rounded heading-icon">
+            analytics
+          </span>
+
+        </div>
+
+        <div class="pending-list">
+
+          <!-- PUBLICADAS -->
+
+          <div class="pending-row">
+
+            <div class="pending-info">
+
+              <span class="pending-icon">
+                <span class="material-symbols-rounded">
+                  public
+                </span>
+              </span>
+
+              <span>
+                Vagas publicadas
+              </span>
+
+            </div>
+
+            <strong>
+              {{
+                loadingJobs() || jobsError()
+                  ? '—'
+                  : jobCounts().PUBLISHED
+              }}
+            </strong>
+
+          </div>
+
+          <!-- EM ANÁLISE -->
+
+          <div class="pending-row">
+
+            <div class="pending-info">
+
+              <span class="pending-icon">
+                <span class="material-symbols-rounded">
+                  pending_actions
+                </span>
+              </span>
+
+              <span>
+                Aguardam aprovação
+              </span>
+
+            </div>
+
+            <strong>
+              {{
+                loadingJobs() || jobsError()
+                  ? '—'
+                  : jobCounts().PENDING_REVIEW
+              }}
+            </strong>
+
+          </div>
+
+          <!-- RASCUNHOS -->
+
+          <div class="pending-row">
+
+            <div class="pending-info">
+
+              <span class="pending-icon">
+                <span class="material-symbols-rounded">
+                  edit_document
+                </span>
+              </span>
+
+              <span>
+                Rascunhos
+              </span>
+
+            </div>
+
+            <strong>
+              {{
+                loadingJobs() || jobsError()
+                  ? '—'
+                  : jobCounts().DRAFT
+              }}
+            </strong>
+
+          </div>
+
+          <!-- CORRECÇÕES -->
+
+          <div class="pending-row">
+
+            <div class="pending-info">
+
+              <span class="pending-icon">
+                <span class="material-symbols-rounded">
+                  edit_note
+                </span>
+              </span>
+
+              <span>
+                Requerem correcções
+              </span>
+
+            </div>
+
+            <strong>
+              {{
+                loadingJobs() || jobsError()
+                  ? '—'
+                  : jobCounts().CORRECTION_REQUIRED
+              }}
+            </strong>
+
+          </div>
+
+          <!-- REJEITADAS -->
+
+          <div class="pending-row">
+
+            <div class="pending-info">
+
+              <span class="pending-icon">
+                <span class="material-symbols-rounded">
+                  cancel
+                </span>
+              </span>
+
+              <span>
+                Vagas rejeitadas
+              </span>
+
+            </div>
+
+            <strong>
+              {{
+                loadingJobs() || jobsError()
+                  ? '—'
+                  : jobCounts().REJECTED
+              }}
+            </strong>
+
+          </div>
+
+        </div>
+
+        <a
+          routerLink="/company/jobs"
+          class="card-link"
+        >
+
+          Gerir vagas
+
+          <span class="material-symbols-rounded">
+            arrow_forward
+          </span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- =====================================
+         VAGAS RECENTES
+    ===================================== -->
+
+    <div class="home-card recent-applications-card">
+
+      <div class="card-heading">
+
+        <div>
+
+          <h3>
+            Vagas recentes
+          </h3>
+
+          <p>
+            Acompanha as últimas oportunidades
+            de estágio criadas pela empresa.
+          </p>
+
+        </div>
+
+        <a
+          routerLink="/company/jobs"
+          class="card-link recent-view-all"
+        >
+
+          Ver todas
+
+          <span class="material-symbols-rounded">
+            arrow_forward
+          </span>
+
+        </a>
+
+      </div>
+
+      <!-- CARREGAMENTO -->
+
+      @if (loadingJobs()) {
+
+        <div class="recent-empty" role="status">
+
+          <span class="material-symbols-rounded">
+            hourglass_top
+          </span>
+
+          <p>
+            A carregar vagas...
+          </p>
+
+        </div>
+
+      } @else if (jobsError()) {
+
+        <div class="recent-empty">
+
+          <span class="material-symbols-rounded">
+            error_outline
+          </span>
+
+          <strong>
+            Vagas indisponíveis
+          </strong>
+
+          <p>
+            Não foi possível consultar
+            as vagas da empresa.
+          </p>
+
+        </div>
+
+      } @else if (recentJobs().length === 0) {
+
+        <!-- SEM VAGAS -->
+
+        <div class="recent-empty">
+
+          <span class="material-symbols-rounded">
+            work_off
+          </span>
+
+          <strong>
+            Nenhuma vaga criada
+          </strong>
+
+          <p>
+            Quando a empresa criar oportunidades
+            de estágio, as vagas aparecerão aqui.
+          </p>
+
+          @if (isApproved()) {
+
+            <a
+              routerLink="/company/jobs"
+              class="card-link"
+            >
+              Gerir vagas
+
+              <span class="material-symbols-rounded">
+                arrow_forward
+              </span>
+            </a>
+
+          }
+
+        </div>
+
+      } @else {
+
+        <!-- LISTA DAS VAGAS -->
+
+        <div class="recent-applications-list">
+
+          @for (
+            job of recentJobs();
+            track job.id
+          ) {
+
+            <div class="recent-application">
+
+              <!-- ÍCONE -->
+
+              <span class="recent-application-icon">
+
+                <span class="material-symbols-rounded">
+                  work
+                </span>
+
+              </span>
+
+              <!-- INFORMAÇÕES -->
+
+              <div class="recent-application-info">
+
+                <strong>
+                  {{ job.title }}
+                </strong>
+
+                <p>
+                  {{ job.area || 'Área não informada' }}
+                </p>
+
+                <small>
+                  {{ job.positions ?? 0 }}
+                  lugares no total
+
+                  ·
+
+                  {{
+                    job.createdAt
+                      ? (job.createdAt | date:'dd/MM/yyyy')
+                      : 'Data indisponível'
+                  }}
+                </small>
+
+              </div>
+
+              <!-- ESTADO -->
+
+              <span class="recent-application-status">
+
+                @switch (job.status) {
+
+                  @case ('DRAFT') {
+                    Rascunho
+                  }
+
+                  @case ('PENDING_REVIEW') {
+                    Em análise
+                  }
+
+                  @case ('PUBLISHED') {
+                    Publicada
+                  }
+
+                  @case ('CORRECTION_REQUIRED') {
+                    Requer correcções
+                  }
+
+                  @case ('REJECTED') {
+                    Rejeitada
+                  }
+
+                  @default {
+                    {{ job.status }}
+                  }
+
+                }
+
+              </span>
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+    <!-- =====================================
+         CANDIDATURAS RECENTES
+    ===================================== -->
+
+    <div class="home-card recent-applications-card">
+
+      <div class="card-heading">
+
+        <div>
+
+          <h3>
+            Candidaturas recentes
+          </h3>
+
+          <p>
+            Acompanha os últimos estudantes que
+            se candidataram às vagas da empresa.
+          </p>
+
+        </div>
+
+        <a
+          routerLink="/company/applications"
+          class="card-link recent-view-all"
+        >
+
+          Ver todas
+
+          <span class="material-symbols-rounded">
+            arrow_forward
+          </span>
+
+        </a>
+
+      </div>
+
+      <!-- CARREGAMENTO -->
+
+      @if (loadingApplications()) {
+
+        <div class="recent-empty" role="status">
+
+          <span class="material-symbols-rounded">
+            hourglass_top
+          </span>
+
+          <p>
+            A carregar candidaturas...
+          </p>
+
+        </div>
+
+      } @else if (applicationsError()) {
+
+        <div class="recent-empty">
+
+          <span class="material-symbols-rounded">
+            error_outline
+          </span>
+
+          <strong>
+            Candidaturas indisponíveis
+          </strong>
+
+          <p>
+            Não foi possível consultar
+            as candidaturas recebidas.
+          </p>
+
+        </div>
+
+      } @else if (recentApplications().length === 0) {
+
+        <!-- SEM CANDIDATURAS -->
+
+        <div class="recent-empty">
+
+          <span class="material-symbols-rounded">
+            inbox
+          </span>
+
+          <strong>
+            Nenhuma candidatura recebida
+          </strong>
+
+          <p>
+            Quando os estudantes se candidatarem
+            às vagas da empresa, as candidaturas
+            aparecerão aqui.
+          </p>
+
+        </div>
+
+      } @else {
+
+        <!-- LISTA DAS CANDIDATURAS -->
+
+        <div class="recent-applications-list">
+
+          @for (
+            application of recentApplications();
+            track application.id
+          ) {
+
+            <div class="recent-application">
+
+              <!-- ÍCONE -->
+
+              <span class="recent-application-icon">
+
+                <span class="material-symbols-rounded">
+                  person
+                </span>
+
+              </span>
+
+              <!-- ESTUDANTE -->
+
+              <div class="recent-application-info">
+
+                <strong>
+                  {{ application.studentName }}
+                </strong>
+
+                <p>
+                  {{ application.jobTitle }}
+                </p>
+
+                <small>
+
+                  {{
+                    application.submittedAt
+                      ? (
+                          application.submittedAt |
+                          date:'dd/MM/yyyy HH:mm'
+                        )
+                      : 'Data indisponível'
+                  }}
+
+                </small>
+
+              </div>
+
+              <!-- ESTADO -->
+
+              <span class="recent-application-status">
+
+                @switch (application.status) {
+
+                  @case ('SUBMITTED') {
+                    Submetida
+                  }
+
+                  @case ('UNDER_REVIEW') {
+                    Em análise
+                  }
+
+                  @case ('INTERVIEW_SCHEDULED') {
+                    Entrevista agendada
+                  }
+
+                  @case ('ACCEPTED') {
+                    Aceite
+                  }
+
+                  @case ('REJECTED') {
+                    Rejeitada
+                  }
+
+                  @case ('WITHDRAWN') {
+                    Retirada
+                  }
+
+                  @default {
+                    {{ application.status }}
+                  }
+
+                }
+
+              </span>
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+    <!-- =====================================
+         ACESSOS RÁPIDOS
+    ===================================== -->
+
+    <div class="home-card">
+
+      <div class="card-heading">
+
+        <div>
+
+          <h3>
+            Acessos rápidos
+          </h3>
+
+          <p>
+            Acede às principais funcionalidades
+            da tua empresa.
+          </p>
+
+        </div>
+
+        <span class="material-symbols-rounded heading-icon">
+          bolt
+        </span>
+
+      </div>
+
+      <div class="quick-actions">
+
+        <!-- MINHAS VAGAS -->
+
+        <a
+          routerLink="/company/jobs"
+          class="quick-action"
+        >
+
+          <span class="quick-icon">
+            <span class="material-symbols-rounded">
+              work
+            </span>
+          </span>
+
+          <div>
+
+            <strong>
+              Minhas Vagas
+            </strong>
+
+            <small>
+              Criar e gerir oportunidades de estágio
+            </small>
+
+          </div>
+
+          <span class="material-symbols-rounded">
+            chevron_right
+          </span>
+
+        </a>
+
+        <!-- CANDIDATURAS -->
+
+        <a
+          routerLink="/company/applications"
+          class="quick-action"
+        >
+
+          <span class="quick-icon">
+            <span class="material-symbols-rounded">
+              groups
+            </span>
+          </span>
+
+          <div>
+
+            <strong>
+              Candidaturas Recebidas
+            </strong>
+
+            <small>
+              Avaliar candidatos e acompanhar entrevistas
+            </small>
+
+          </div>
+
+          <span class="material-symbols-rounded">
+            chevron_right
+          </span>
+
+        </a>
+
+        <!-- NOTIFICAÇÕES -->
+
+        <a
+          routerLink="/company/notifications"
+          class="quick-action"
+        >
+
+          <span class="quick-icon">
+            <span class="material-symbols-rounded">
+              notifications
+            </span>
+          </span>
+
+          <div>
+
+            <strong>
+              Notificações
+            </strong>
+
+            <small>
+              Consultar avisos e decisões da Extensão
+            </small>
+
+          </div>
+
+          <span class="material-symbols-rounded">
+            chevron_right
+          </span>
+
+        </a>
+
+        <!-- PERFIL -->
+
+        <a
+          routerLink="/company/profile"
+          class="quick-action"
+        >
+
+          <span class="quick-icon">
+            <span class="material-symbols-rounded">
+              business
+            </span>
+          </span>
+
+          <div>
+
+            <strong>
+              Perfil da Empresa
+            </strong>
+
+            <small>
+              Consultar dados e documentos institucionais
+            </small>
+
+          </div>
+
+          <span class="material-symbols-rounded">
+            chevron_right
+          </span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- =====================================
+         AVISO PARA EMPRESAS NÃO APROVADAS
+    ===================================== -->
+
+    @if (!isApproved()) {
+
+      <div class="home-guidance">
+
+        <span class="material-symbols-rounded">
+          info
+        </span>
+
+        <div>
+
+          <strong>
+            Validação institucional obrigatória
+          </strong>
+
+          <p>
+            A criação e submissão de vagas dependem
+            da aprovação do perfil da empresa
+            pela Extensão.
+          </p>
+
+        </div>
+
+      </div>
+
+    }
+
+  } @else if (!loading()) {
+
+    <!-- =====================================
+         ERRO AO CARREGAR O PERFIL
+    ===================================== -->
+
+    <div class="home-card error-card">
+
+      <span class="material-symbols-rounded">
+        error_outline
+      </span>
+
+      <h3>
+        Não foi possível carregar o painel
+      </h3>
+
+      <p>
+        {{
+          errorMessage() ||
+          'Verifica a ligação ao servidor e tenta novamente.'
+        }}
+      </p>
+
+      <button
+        type="button"
+        class="btn-retry"
+        (click)="loadHome()"
+      >
+        Tentar novamente
+      </button>
+
+    </div>
+
+  }
+
+</section>

@@ -1,0 +1,86 @@
+
+<aside class="extension-sidebar">
+
+  <div class="sidebar-logo">
+    <a routerLink="/extension/home">
+      <img
+        src="/logoBranco.png"
+        alt="Nzoji"
+        class="sidebar-logo-image"
+      />
+    </a>
+  </div>
+
+  <nav class="sidebar-nav" aria-label="Menu da Extensão">
+
+    <a routerLink="/extension/home"
+       routerLinkActive="active"
+       class="sidebar-link">
+      <span class="material-symbols-rounded sidebar-icon">home</span>
+      <span>Início</span>
+    </a>
+
+    <a routerLink="/extension/students"
+       routerLinkActive="active"
+       class="sidebar-link">
+      <span class="material-symbols-rounded">school</span>
+      <span>Estudantes</span>
+    </a>
+
+    <a routerLink="/extension/companies"
+       routerLinkActive="active"
+       class="sidebar-link">
+      <span class="material-symbols-rounded">apartment</span>
+      <span>Empresas</span>
+    </a>
+
+    <a routerLink="/extension/jobs"
+       routerLinkActive="active"
+       class="sidebar-link">
+      <span class="material-symbols-rounded">work</span>
+      <span>Vagas</span>
+    </a>
+
+    <a routerLink="/extension/applications"
+       routerLinkActive="active"
+       class="sidebar-link">
+      <span class="material-symbols-rounded">assignment</span>
+      <span>Candidaturas</span>
+    </a>
+
+    <a routerLink="/extension/internships"
+       routerLinkActive="active"
+       class="sidebar-link">
+      <span class="material-symbols-rounded">workspace_premium</span>
+      <span>Estágios</span>
+    </a>
+
+    <a routerLink="/extension/notifications"
+       routerLinkActive="active"
+       class="sidebar-link">
+      <span class="material-symbols-rounded">notifications</span>
+      <span>Notificações</span>
+    </a>
+
+  </nav>
+
+  <div class="sidebar-bottom">
+
+    <a routerLink="/extension/support"
+       routerLinkActive="active"
+       class="sidebar-link">
+      <span class="material-symbols-rounded">help</span>
+      <span>Ajuda</span>
+    </a>
+
+    <button
+      type="button"
+      class="sidebar-link sidebar-logout"
+      (click)="logout()">
+      <span class="material-symbols-rounded">logout</span>
+      <span>Sair</span>
+    </button>
+
+  </div>
+
+</aside>

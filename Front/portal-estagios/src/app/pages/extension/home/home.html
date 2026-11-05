@@ -1,0 +1,339 @@
+
+<section class="extension-home">
+
+  <!-- BANNER DE BOAS-VINDAS -->
+  <div class="welcome-banner">
+    <div class="welcome-content">
+      <span class="welcome-eyebrow">NZOJI · EXTENSÃO</span>
+
+      <h1>Bem-vindo ao painel da Extensão</h1>
+
+      <p>
+        Acompanha os estudantes, valida as empresas e
+        supervisiona as oportunidades de estágio.
+      </p>
+    </div>
+
+    <div class="welcome-symbol">
+      <span class="material-symbols-rounded">
+        school
+      </span>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO DA VISÃO GERAL -->
+  <div class="section-heading">
+    <div class="section-heading-text">
+      <h2>Visão geral</h2>
+      <p>
+        Acompanha os processos que aguardam avaliação
+        institucional.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="refresh-button"
+      (click)="loadDashboard()"
+      [disabled]="loading()"
+    >
+      <span class="material-symbols-rounded">
+        refresh
+      </span>
+      {{ loading() ? 'A actualizar...' : 'Actualizar' }}
+    </button>
+  </div>
+
+  <!-- CARREGAMENTO -->
+  @if (loading() && !summary()) {
+    <div class="state-message" role="status">
+      <span class="material-symbols-rounded">
+        hourglass_top
+      </span>
+      <span>A carregar indicadores da Extensão...</span>
+    </div>
+  }
+
+  <!-- INDICADORES -->
+  @if (summary(); as data) {
+
+    <!-- AVISOS DAS APIs -->
+    @if (data.errors.length > 0) {
+      <div class="dashboard-warning" role="alert">
+        <span class="material-symbols-rounded">
+          warning_amber
+        </span>
+
+        <div class="warning-content">
+          <strong>Alguns indicadores estão indisponíveis</strong>
+
+          <p>
+            Não foi possível consultar todas as informações
+            do servidor.
+          </p>
+
+          @for (error of data.errors; track $index) {
+            <p class="warning-detail">{{ error }}</p>
+          }
+
+          <p>
+            Verifica a sessão e tenta actualizar novamente.
+          </p>
+        </div>
+      </div>
+    }
+
+    <!-- RESUMO -->
+    <div class="dashboard-overview">
+      <div class="overview-info">
+        <span class="overview-eyebrow">AVALIAÇÃO INSTITUCIONAL</span>
+        <h2>Processos de validação</h2>
+        <p>
+          Resumo dos perfis e oportunidades que
+          aguardam uma decisão da Extensão.
+        </p>
+      </div>
+
+      <div class="overview-total">
+        <span>Total pendente</span>
+        <strong>{{ getTotalPending() ?? '—' }}</strong>
+      </div>
+    </div>
+
+    <!-- CARDS DOS INDICADORES -->
+    <div class="stats-grid">
+
+      <!-- ESTUDANTES -->
+      <a
+        routerLink="/extension/students"
+        class="stat-card"
+      >
+        <div class="stat-top">
+          <span class="stat-icon">
+            <span class="material-symbols-rounded">
+              school
+            </span>
+          </span>
+
+          <span class="stat-tag">Validação</span>
+        </div>
+
+        <span class="stat-label">Estudantes pendentes</span>
+
+        <strong class="stat-value">
+          {{ data.pendingStudents ?? '—' }}
+        </strong>
+
+        <p class="stat-description">
+          Perfis de estudantes submetidos para análise.
+        </p>
+
+        <span class="stat-link">
+          Ver estudantes
+          <span class="material-symbols-rounded">
+            arrow_forward
+          </span>
+        </span>
+      </a>
+
+      <!-- EMPRESAS -->
+      <a
+        routerLink="/extension/companies"
+        class="stat-card"
+      >
+        <div class="stat-top">
+          <span class="stat-icon">
+            <span class="material-symbols-rounded">
+              apartment
+            </span>
+          </span>
+
+          <span class="stat-tag">Validação</span>
+        </div>
+
+        <span class="stat-label">Empresas pendentes</span>
+
+        <strong class="stat-value">
+          {{ data.pendingCompanies ?? '—' }}
+        </strong>
+
+        <p class="stat-description">
+          Empresas que aguardam aprovação institucional.
+        </p>
+
+        <span class="stat-link">
+          Ver empresas
+          <span class="material-symbols-rounded">
+            arrow_forward
+          </span>
+        </span>
+      </a>
+
+      <!-- VAGAS -->
+      <a
+        routerLink="/extension/jobs"
+        class="stat-card"
+      >
+        <div class="stat-top">
+          <span class="stat-icon">
+            <span class="material-symbols-rounded">
+              work
+            </span>
+          </span>
+
+          <span class="stat-tag">Publicação</span>
+        </div>
+
+        <span class="stat-label">Vagas pendentes</span>
+
+        <strong class="stat-value">
+          {{ data.pendingJobs ?? '—' }}
+        </strong>
+
+        <p class="stat-description">
+          Oportunidades que aguardam avaliação.
+        </p>
+
+        <span class="stat-link">
+          Ver vagas
+          <span class="material-symbols-rounded">
+            arrow_forward
+          </span>
+        </span>
+      </a>
+
+    </div>
+
+    <!-- SECÇÕES INFERIORES -->
+    <div class="dashboard-grid">
+
+      <!-- PROCESSOS PENDENTES -->
+      <div class="dashboard-card">
+
+        <div class="card-header">
+          <div>
+            <h2>Processos pendentes</h2>
+            <p>Distribuição das avaliações por categoria.</p>
+          </div>
+
+          <span class="material-symbols-rounded">
+            assignment
+          </span>
+        </div>
+
+        <div class="pending-list">
+
+          <div class="pending-row">
+            <div class="pending-info">
+              <span class="pending-icon">
+                <span class="material-symbols-rounded">
+                  school
+                </span>
+              </span>
+              <span>Perfis de estudantes</span>
+            </div>
+
+            <strong>{{ data.pendingStudents ?? '—' }}</strong>
+          </div>
+
+          <div class="pending-row">
+            <div class="pending-info">
+              <span class="pending-icon">
+                <span class="material-symbols-rounded">
+                  apartment
+                </span>
+              </span>
+              <span>Perfis de empresas</span>
+            </div>
+
+            <strong>{{ data.pendingCompanies ?? '—' }}</strong>
+          </div>
+
+          <div class="pending-row">
+            <div class="pending-info">
+              <span class="pending-icon">
+                <span class="material-symbols-rounded">
+                  work
+                </span>
+              </span>
+              <span>Vagas para aprovação</span>
+            </div>
+
+            <strong>{{ data.pendingJobs ?? '—' }}</strong>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ACESSOS RÁPIDOS -->
+      <div class="dashboard-card">
+
+        <div class="card-header">
+          <div>
+            <h2>Acessos rápidos</h2>
+            <p>Acede às principais funcionalidades.</p>
+          </div>
+
+          <span class="material-symbols-rounded">
+            bolt
+          </span>
+        </div>
+
+        <div class="quick-actions">
+
+          <a routerLink="/extension/students">
+            <span class="quick-icon">
+              <span class="material-symbols-rounded">
+                how_to_reg
+              </span>
+            </span>
+            <span class="quick-label">Validar estudantes</span>
+            <span class="material-symbols-rounded quick-arrow">
+              chevron_right
+            </span>
+          </a>
+
+          <a routerLink="/extension/companies">
+            <span class="quick-icon">
+              <span class="material-symbols-rounded">
+                domain_verification
+              </span>
+            </span>
+            <span class="quick-label">Validar empresas</span>
+            <span class="material-symbols-rounded quick-arrow">
+              chevron_right
+            </span>
+          </a>
+
+          <a routerLink="/extension/jobs">
+            <span class="quick-icon">
+              <span class="material-symbols-rounded">
+                fact_check
+              </span>
+            </span>
+            <span class="quick-label">Validar vagas</span>
+            <span class="material-symbols-rounded quick-arrow">
+              chevron_right
+            </span>
+          </a>
+
+          <a routerLink="/extension/notifications">
+            <span class="quick-icon">
+              <span class="material-symbols-rounded">
+                notifications
+              </span>
+            </span>
+            <span class="quick-label">Consultar notificações</span>
+            <span class="material-symbols-rounded quick-arrow">
+              chevron_right
+            </span>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+
+  }
+
+</section>

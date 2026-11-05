@@ -1,0 +1,560 @@
+
+<section class="student-applications">
+
+  <!-- CABEÇALHO -->
+
+  <header class="page-header">
+    <div>
+      <h1>Minhas Candidaturas</h1>
+      <p>
+        Acompanha os processos de candidatura e consulta
+        as decisões das empresas.
+      </p>
+    </div>
+
+    <div class="header-actions">
+      <a routerLink="/student/jobs" class="btn btn-primary">
+        <span class="material-symbols-rounded">search</span>
+        Explorar vagas
+      </a>
+
+      <button
+        type="button"
+        class="btn btn-outline"
+        (click)="loadApplications()"
+        [disabled]="loading()"
+      >
+        <span class="material-symbols-rounded">refresh</span>
+        Actualizar
+      </button>
+    </div>
+  </header>
+
+  <!-- INDICADORES -->
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <span class="stat-icon blue">
+        <span class="material-symbols-rounded">description</span>
+      </span>
+      <div>
+        <strong>{{ loading() || loadError() ? '—' : total() }}</strong>
+        <small>Total de candidaturas</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-icon yellow">
+        <span class="material-symbols-rounded">hourglass_top</span>
+      </span>
+      <div>
+        <strong>{{ loading() || loadError() ? '—' : underAnalysis() }}</strong>
+        <small>Em processo de análise</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-icon green">
+        <span class="material-symbols-rounded">task_alt</span>
+      </span>
+      <div>
+        <strong>{{ loading() || loadError() ? '—' : accepted() }}</strong>
+        <small>Aceites</small>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-icon red">
+        <span class="material-symbols-rounded">cancel</span>
+      </span>
+      <div>
+        <strong>{{ loading() || loadError() ? '—' : rejected() }}</strong>
+        <small>Rejeitadas</small>
+      </div>
+    </div>
+
+  </div>
+
+  @if (errorMessage()) {
+    <div class="alert alert-error" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (successMessage()) {
+    <div class="alert alert-success" role="status">
+      {{ successMessage() }}
+    </div>
+  }
+
+  <!-- LISTAGEM -->
+
+  <section class="list-card">
+
+    <div class="section-header">
+      <div>
+        <h2>As tuas candidaturas</h2>
+        <p>Consulta o estado de cada oportunidade.</p>
+      </div>
+
+      <span class="record-count">
+        {{ loading() || loadError() ? '—' : total() }} registos
+      </span>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button
+          type="button"
+          [class.selected]="filter() === 'ALL'"
+          (click)="setFilter('ALL')"
+        >Todas</button>
+
+        <button
+          type="button"
+          [class.selected]="filter() === 'SUBMITTED'"
+          (click)="setFilter('SUBMITTED')"
+        >Submetidas</button>
+
+        <button
+          type="button"
+          [class.selected]="filter() === 'UNDER_REVIEW'"
+          (click)="setFilter('UNDER_REVIEW')"
+        >Em análise</button>
+
+        <button
+          type="button"
+          [class.selected]="filter() === 'INTERVIEW_SCHEDULED'"
+          (click)="setFilter('INTERVIEW_SCHEDULED')"
+        >Entrevistas</button>
+
+        <button
+          type="button"
+          [class.selected]="filter() === 'ACCEPTED'"
+          (click)="setFilter('ACCEPTED')"
+        >Aceites</button>
+
+        <button
+          type="button"
+          [class.selected]="filter() === 'REJECTED'"
+          (click)="setFilter('REJECTED')"
+        >Rejeitadas</button>
+      </div>
+
+      <div class="search-field">
+        <span class="material-symbols-rounded">search</span>
+        <input
+          type="search"
+          placeholder="Pesquisar vaga ou empresa..."
+          aria-label="Pesquisar candidaturas"
+          [value]="searchTerm()"
+          (input)="onSearch($event)"
+        />
+      </div>
+    </div>
+
+    @if (loading()) {
+
+      <div class="empty-state" role="status">
+        <span class="material-symbols-rounded">hourglass_top</span>
+        <h3>A carregar candidaturas...</h3>
+      </div>
+
+    } @else if (loadError()) {
+
+      <div class="empty-state">
+        <span class="material-symbols-rounded">error_outline</span>
+        <h3>Não foi possível carregar as candidaturas</h3>
+        <button
+          type="button"
+          class="btn btn-outline"
+          (click)="loadApplications()"
+        >Tentar novamente</button>
+      </div>
+
+    } @else if (filteredApplications().length === 0) {
+
+      <div class="empty-state">
+        <span class="material-symbols-rounded">folder_open</span>
+        <h3>Nenhuma candidatura encontrada</h3>
+
+        <p>
+          {{
+            total() === 0
+              ? 'Quando te candidatares a uma vaga, poderás acompanhar o processo aqui.'
+              : 'Não existem candidaturas correspondentes aos filtros seleccionados.'
+          }}
+        </p>
+
+        @if (total() === 0) {
+          <a routerLink="/student/jobs" class="btn btn-primary">
+            Explorar vagas
+          </a>
+        }
+      </div>
+
+    } @else {
+
+      <div class="applications-list">
+
+        @for (item of filteredApplications(); track item.id) {
+
+          <article class="application-item">
+
+            <div class="application-main">
+
+              <span class="company-icon">
+                <span class="material-symbols-rounded">
+                  business_center
+                </span>
+              </span>
+
+              <div class="application-info">
+                <h3>{{ item.jobTitle }}</h3>
+
+                <p>
+                  <span class="material-symbols-rounded">business</span>
+                  {{ item.companyName }}
+                </p>
+
+                <p>
+                  <span class="material-symbols-rounded">calendar_today</span>
+                  Submetida em
+                  {{ item.submittedAt | date:'dd/MM/yyyy' }}
+                </p>
+              </div>
+
+              <span
+                class="status"
+                [class.submitted]="item.status === 'SUBMITTED'"
+                [class.analysis]="item.status === 'UNDER_REVIEW' || item.status === 'SHORTLISTED'"
+                [class.interview]="item.status === 'INTERVIEW_SCHEDULED' || item.status === 'INTERVIEW_COMPLETED'"
+                [class.accepted]="item.status === 'ACCEPTED'"
+                [class.rejected]="item.status === 'REJECTED' || item.status === 'CANCELLED'"
+                [class.withdrawn]="item.status === 'WITHDRAWN'"
+              >
+                {{ statusLabel(item.status) }}
+              </span>
+
+            </div>
+
+            <div class="application-footer">
+
+              <small>
+                Última actualização:
+                {{
+                  (item.updatedAt || item.submittedAt)
+                    | date:'dd/MM/yyyy'
+                }}
+              </small>
+
+              <div class="item-actions">
+                @if (item.status === 'ACCEPTED') {
+                  <a
+                    routerLink="/student/internships"
+                    class="btn btn-outline"
+                  >
+                    O Meu Estágio
+                  </a>
+                }
+
+                <button
+                  type="button"
+                  class="btn btn-outline"
+                  (click)="openApplication(item)"
+                >
+                  <span class="material-symbols-rounded">visibility</span>
+                  Ver detalhes
+                </button>
+              </div>
+
+            </div>
+
+          </article>
+        }
+
+      </div>
+    }
+
+  </section>
+
+  <!-- PAINEL DE DETALHES -->
+
+  @if (selected(); as item) {
+
+    <div class="drawer-overlay" (click)="closeDetails()"></div>
+
+    <aside
+      class="details-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="application-detail-title"
+    >
+
+      <header class="drawer-header">
+        <div>
+          <small>DETALHES DA CANDIDATURA</small>
+          <h2 id="application-detail-title">{{ item.jobTitle }}</h2>
+          <p>{{ item.companyName }}</p>
+        </div>
+
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Fechar detalhes"
+          [disabled]="saving()"
+          (click)="closeDetails()"
+        >
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </header>
+
+      <div class="drawer-content">
+
+        @if (detailError()) {
+          <div class="alert alert-error" role="alert">
+            {{ detailError() }}
+          </div>
+        }
+
+        <span
+          class="status"
+          [class.submitted]="item.status === 'SUBMITTED'"
+          [class.analysis]="item.status === 'UNDER_REVIEW' || item.status === 'SHORTLISTED'"
+          [class.interview]="item.status === 'INTERVIEW_SCHEDULED' || item.status === 'INTERVIEW_COMPLETED'"
+          [class.accepted]="item.status === 'ACCEPTED'"
+          [class.rejected]="item.status === 'REJECTED' || item.status === 'CANCELLED'"
+          [class.withdrawn]="item.status === 'WITHDRAWN'"
+        >
+          {{ statusLabel(item.status) }}
+        </span>
+
+        <p class="status-description">
+          {{ statusDescription(item.status) }}
+        </p>
+
+        <section class="detail-section">
+          <h3>Informações gerais</h3>
+
+          <div class="detail-row">
+            <span>Vaga</span>
+            <strong>{{ item.jobTitle }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Empresa</span>
+            <strong>{{ item.companyName }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Data de submissão</span>
+            <strong>{{ item.submittedAt | date:'dd/MM/yyyy HH:mm' }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Estado actual</span>
+            <strong>{{ statusLabel(item.status) }}</strong>
+          </div>
+
+          @if (item.decidedAt) {
+            <div class="detail-row">
+              <span>Data da decisão</span>
+              <strong>
+                {{ item.decidedAt | date:'dd/MM/yyyy HH:mm' }}
+              </strong>
+            </div>
+          }
+        </section>
+
+        @if (item.motivationLetter) {
+          <section class="detail-section">
+            <h3>Carta de motivação</h3>
+            <p class="long-text">{{ item.motivationLetter }}</p>
+          </section>
+        }
+
+        @if (
+          item.interviewScheduledAt ||
+          item.interviewMode ||
+          item.interviewLocation ||
+          item.interviewInstructions
+        ) {
+
+          <section class="detail-section">
+            <h3>Informações da entrevista</h3>
+
+            @if (item.interviewScheduledAt) {
+              <div class="detail-row">
+                <span>Data e hora</span>
+                <strong>
+                  {{ item.interviewScheduledAt | date:'dd/MM/yyyy HH:mm' }}
+                </strong>
+              </div>
+            }
+
+            @if (item.interviewMode) {
+              <div class="detail-row">
+                <span>Modalidade</span>
+                <strong>{{ item.interviewMode }}</strong>
+              </div>
+            }
+
+            @if (item.interviewLocation) {
+              <div class="detail-row">
+                <span>Local ou ligação</span>
+                <strong>{{ item.interviewLocation }}</strong>
+              </div>
+            }
+
+            @if (item.interviewInstructions) {
+              <p class="long-text">
+                {{ item.interviewInstructions }}
+              </p>
+            }
+          </section>
+        }
+
+        @if (item.feedback) {
+          <section class="detail-section">
+            <h3>Observações da Empresa</h3>
+            <p class="feedback-text">{{ item.feedback }}</p>
+          </section>
+        }
+
+        @if (item.status === 'ACCEPTED') {
+          <div class="info-box">
+            <span class="material-symbols-rounded">verified</span>
+
+            <div>
+              <strong>Candidatura aceite</strong>
+              <p>
+                Quando a Empresa registar o estágio,
+                poderás acompanhar a formalização
+                e as próximas etapas.
+              </p>
+
+              <a routerLink="/student/internships">
+                Consultar O Meu Estágio
+              </a>
+            </div>
+          </div>
+        }
+
+        <!-- HISTÓRICO -->
+
+        <section class="detail-section">
+          <div class="history-header">
+            <h3>Histórico da candidatura</h3>
+
+            <button
+              type="button"
+              class="text-button"
+              (click)="loadHistory(item.id)"
+              [disabled]="loadingHistory()"
+            >
+              Actualizar
+            </button>
+          </div>
+
+          @if (historyError()) {
+            <div class="alert alert-error">
+              {{ historyError() }}
+            </div>
+          }
+
+          @if (loadingHistory()) {
+            <p class="helper-text">A carregar histórico...</p>
+          } @else if (history().length === 0) {
+            <p class="helper-text">
+              Não existem alterações registadas.
+            </p>
+          } @else {
+            <div class="timeline">
+
+              @for (entry of history(); track entry.id) {
+                <div class="timeline-item">
+                  <span class="timeline-dot"></span>
+
+                  <div>
+                    <strong>{{ statusLabel(entry.newStatus) }}</strong>
+                    <small>
+                      {{ entry.createdAt | date:'dd/MM/yyyy HH:mm' }}
+                    </small>
+
+                    @if (entry.observation) {
+                      <p>{{ entry.observation }}</p>
+                    }
+                  </div>
+                </div>
+              }
+
+            </div>
+          }
+        </section>
+
+        <!-- RETIRAR CANDIDATURA -->
+
+        @if (canWithdraw(item)) {
+
+          <section class="withdraw-section">
+
+            @if (!showWithdrawConfirmation()) {
+
+              <button
+                type="button"
+                class="btn btn-danger-outline"
+                [disabled]="saving()"
+                (click)="prepareWithdraw()"
+              >
+                <span class="material-symbols-rounded">close</span>
+                Retirar candidatura
+              </button>
+
+            } @else {
+
+              <div class="confirmation-box">
+                <h3>Retirar esta candidatura?</h3>
+
+                <p>
+                  Esta acção altera o estado da candidatura
+                  para Retirada e informa a Empresa.
+                </p>
+
+                <div class="confirmation-actions">
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    [disabled]="saving()"
+                    (click)="cancelWithdraw()"
+                  >
+                    Voltar
+                  </button>
+
+                  <button
+                    type="button"
+                    class="btn btn-danger"
+                    [disabled]="saving()"
+                    (click)="confirmWithdraw()"
+                  >
+                    {{
+                      saving()
+                        ? 'A retirar...'
+                        : 'Confirmar retirada'
+                    }}
+                  </button>
+                </div>
+              </div>
+
+            }
+
+          </section>
+        }
+
+      </div>
+
+    </aside>
+
+  }
+
+</section>

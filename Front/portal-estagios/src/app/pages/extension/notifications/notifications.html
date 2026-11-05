@@ -1,0 +1,292 @@
+
+<section class="notifications-page">
+
+  <!-- CABEÇALHO -->
+  <header class="page-heading">
+
+    <div>
+
+      <h1>Notificações</h1>
+
+      <p>
+        Acompanha os avisos, pedidos de validação
+        e actualizações dos processos.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline"
+      (click)="loadNotifications()"
+      [disabled]="loading()"
+    >
+      <span class="material-symbols-rounded">
+        refresh
+      </span>
+      Actualizar
+    </button>
+
+  </header>
+
+  <!-- INDICADORES -->
+  <div class="notification-stats">
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <span class="material-symbols-rounded">
+          notifications
+        </span>
+      </div>
+
+      <span>Total de notificações</span>
+      <strong>{{ notifications().length }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <span class="material-symbols-rounded">
+          markunread_mailbox
+        </span>
+      </div>
+
+      <span>Não lidas</span>
+      <strong>{{ unreadCount() }}</strong>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <span class="material-symbols-rounded">
+          done_all
+        </span>
+      </div>
+
+      <span>Lidas</span>
+      <strong>{{ readCount() }}</strong>
+    </div>
+
+  </div>
+
+  <!-- LISTAGEM -->
+  <div class="notifications-card">
+
+    
+  <div class="card-heading">
+
+    <div class="card-heading-text">
+      <h2>As minhas notificações</h2>
+      <p>Mensagens e actualizações recebidas.</p>
+    </div>
+
+    <button
+      type="button"
+      class="mark-all-button"
+      [disabled]="
+        loading() ||
+        updating() ||
+        processingId() !== null ||
+        unreadCount() === 0
+      "
+      (click)="markAllAsRead()"
+    >
+      <span class="material-symbols-rounded">
+        done_all
+      </span>
+
+      {{ updating() ? 'A actualizar...' : 'Marcar todas como lidas' }}
+    </button>
+
+  </div>
+
+
+    <!-- FILTROS -->
+    <div class="toolbar">
+
+      <div class="filters">
+
+        <button
+          type="button"
+          [class.active]="filter() === 'ALL'"
+          (click)="setFilter('ALL')"
+        >
+          Todas
+        </button>
+
+        <button
+          type="button"
+          [class.active]="filter() === 'UNREAD'"
+          (click)="setFilter('UNREAD')"
+        >
+          Não lidas
+        </button>
+
+        <button
+          type="button"
+          [class.active]="filter() === 'READ'"
+          (click)="setFilter('READ')"
+        >
+          Lidas
+        </button>
+
+      </div>
+
+      <div class="search-box">
+        <span class="material-symbols-rounded">search</span>
+
+        <input
+          type="search"
+          placeholder="Pesquisar notificações..."
+          aria-label="Pesquisar notificações"
+          [value]="searchTerm()"
+          (input)="onSearch($event)"
+        />
+      </div>
+
+    </div>
+
+    <!-- CARREGAMENTO -->
+    @if (loading()) {
+
+      <div class="empty-state" role="status">
+        <span class="material-symbols-rounded">
+          hourglass_top
+        </span>
+        <p>A carregar notificações...</p>
+      </div>
+
+    } @else if (errorMessage()) {
+
+      <div class="empty-state">
+        <span class="material-symbols-rounded">
+          error_outline
+        </span>
+
+        <h3>Não foi possível consultar as notificações</h3>
+        <p>{{ errorMessage() }}</p>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="loadNotifications()"
+        >
+          Tentar novamente
+        </button>
+      </div>
+
+    } @else if (filteredNotifications().length === 0) {
+
+      <div class="empty-state">
+        <span class="material-symbols-rounded">
+          notifications_none
+        </span>
+
+        <h3>Nenhuma notificação encontrada</h3>
+
+        <p>
+          Não existem notificações que correspondam
+          aos filtros seleccionados.
+        </p>
+      </div>
+
+    } @else {
+
+      <div class="notification-list">
+
+        @for (
+          item of filteredNotifications();
+          track item.id
+        ) {
+
+          <article
+            class="notification-item"
+            [class.unread]="!item.read"
+          >
+
+            <div class="notification-icon">
+              <span class="material-symbols-rounded">
+                {{ getIcon(item.type) }}
+              </span>
+            </div>
+
+            <div class="notification-content">
+
+              <div class="notification-title-row">
+
+                <h3>{{ item.title }}</h3>
+
+                @if (!item.read) {
+                  <span class="unread-indicator">
+                    Não lida
+                  </span>
+                }
+
+              </div>
+
+              <p class="notification-message">
+                {{ item.message }}
+              </p>
+
+              <div class="notification-meta">
+                <span class="material-symbols-rounded">
+                  schedule
+                </span>
+
+                <time>
+                  {{ item.createdAt | date:'dd/MM/yyyy HH:mm' }}
+                </time>
+              </div>
+
+              <div class="notification-actions">
+
+                @if (!item.read) {
+                  <button
+                    type="button"
+                    class="action-link"
+                    [disabled]="
+                      processingId() !== null || updating()
+                    "
+                    (click)="markAsRead(item)"
+                  >
+                    <span class="material-symbols-rounded">
+                      done
+                    </span>
+
+                    Marcar como lida
+                  </button>
+                }
+
+                @if (
+                  item.targetUrl &&
+                  (
+                    item.targetUrl === '/extension' ||
+                    item.targetUrl.startsWith('/extension/')
+                  )
+                ) {
+                  <button
+                    type="button"
+                    class="action-link action-open"
+                    [disabled]="
+                      processingId() !== null || updating()
+                    "
+                    (click)="openNotification(item)"
+                  >
+                    <span class="material-symbols-rounded">
+                      open_in_new
+                    </span>
+
+                    Ver detalhes
+                  </button>
+                }
+
+              </div>
+
+            </div>
+
+          </article>
+        }
+
+      </div>
+    }
+
+  </div>
+
+</section>

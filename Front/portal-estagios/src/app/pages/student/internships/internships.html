@@ -1,0 +1,734 @@
+
+<section class="student-internships">
+
+  <!-- =====================================
+       CABEÇALHO
+  ===================================== -->
+
+  <header class="page-header">
+
+    <div>
+      <h1>O Meu Estágio</h1>
+
+      <p>
+        Acompanha a evolução do teu estágio
+        e consulta todas as informações importantes.
+      </p>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-outline"
+      (click)="loadInternships()"
+      [disabled]="loading()"
+    >
+      <span class="material-symbols-rounded">
+        refresh
+      </span>
+
+      Actualizar
+    </button>
+
+  </header>
+
+  <!-- =====================================
+       INDICADORES
+  ===================================== -->
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+
+      <span class="stat-icon blue">
+        <span class="material-symbols-rounded">
+          school
+        </span>
+      </span>
+
+      <div>
+        <strong>
+          {{ loading() || errorMessage() ? '—' : total() }}
+        </strong>
+
+        <p>Estágios registados</p>
+      </div>
+
+    </div>
+
+    <div class="stat-card">
+
+      <span class="stat-icon yellow">
+        <span class="material-symbols-rounded">
+          work_history
+        </span>
+      </span>
+
+      <div>
+        <strong>
+          {{ loading() || errorMessage() ? '—' : active() }}
+        </strong>
+
+        <p>Em curso</p>
+      </div>
+
+    </div>
+
+    <div class="stat-card">
+
+      <span class="stat-icon green">
+        <span class="material-symbols-rounded">
+          task_alt
+        </span>
+      </span>
+
+      <div>
+        <strong>
+          {{ loading() || errorMessage() ? '—' : completed() }}
+        </strong>
+
+        <p>Concluídos</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =====================================
+       ERROS
+  ===================================== -->
+
+  @if (errorMessage()) {
+
+    <div class="alert alert-error" role="alert">
+      <span class="material-symbols-rounded">
+        error_outline
+      </span>
+
+      {{ errorMessage() }}
+    </div>
+
+  }
+
+  <!-- =====================================
+       CARREGAMENTO
+  ===================================== -->
+
+  @if (loading()) {
+
+    <div class="empty-state">
+
+      <span class="material-symbols-rounded">
+        hourglass_top
+      </span>
+
+      <h2>A carregar os teus estágios...</h2>
+
+    </div>
+
+  } @else if (currentInternship(); as item) {
+
+    <!-- =====================================
+         ESTÁGIO PRINCIPAL
+    ===================================== -->
+
+    <section class="internship-card">
+
+      <div class="card-header">
+
+        <div>
+          <span class="eyebrow">
+            ACOMPANHAMENTO DO ESTÁGIO
+          </span>
+
+          <h2>{{ item.jobTitle }}</h2>
+
+          <p>
+            <span class="material-symbols-rounded">
+              business
+            </span>
+
+            {{ item.companyName }}
+          </p>
+        </div>
+
+        <span
+          class="status"
+          [class.pending]="item.status === 'PENDING_FORMALIZATION'"
+          [class.ready]="item.status === 'READY_TO_START'"
+          [class.active]="item.status === 'ACTIVE'"
+          [class.completed]="item.status === 'COMPLETED'"
+          [class.cancelled]="item.status === 'CANCELLED'"
+        >
+          {{ statusLabel(item.status) }}
+        </span>
+
+      </div>
+
+      <!-- ESTADO ACTUAL -->
+
+      <div class="status-message">
+
+        <span class="material-symbols-rounded">
+          info
+        </span>
+
+        <p>
+          {{ statusDescription(item.status) }}
+        </p>
+
+      </div>
+
+      <!-- =====================================
+           PROGRESSO DO ESTÁGIO
+      ===================================== -->
+
+      @if (item.status !== 'CANCELLED') {
+
+        <div class="progress-section">
+
+          <h3>Progresso do estágio</h3>
+
+          <div class="progress-steps">
+
+            @for (step of steps; track step.label; let i = $index) {
+
+              <div
+                class="progress-step"
+                [class.done]="stepIndex(item.status) >= i"
+                [class.current]="stepIndex(item.status) === i"
+              >
+
+                <div class="step-circle">
+
+                  @if (stepIndex(item.status) > i) {
+
+                    <span class="material-symbols-rounded">
+                      check
+                    </span>
+
+                  } @else {
+
+                    {{ i + 1 }}
+
+                  }
+
+                </div>
+
+                <strong>{{ step.label }}</strong>
+
+                <small>{{ step.description }}</small>
+
+              </div>
+
+            }
+
+          </div>
+
+        </div>
+
+      }
+
+      <!-- =====================================
+           INFORMAÇÕES GERAIS
+      ===================================== -->
+
+      <div class="information-section">
+
+        <h3>Informações do estágio</h3>
+
+        <div class="info-grid">
+
+          <div class="info-card">
+
+            <span class="material-symbols-rounded">
+              business
+            </span>
+
+            <div>
+              <small>Empresa</small>
+              <strong>{{ item.companyName }}</strong>
+            </div>
+
+          </div>
+
+          <div class="info-card">
+
+            <span class="material-symbols-rounded">
+              person
+            </span>
+
+            <div>
+              <small>Supervisor</small>
+
+              <strong>
+                {{ item.internshipSupervisor || 'Por definir' }}
+              </strong>
+            </div>
+
+          </div>
+
+          <div class="info-card">
+
+            <span class="material-symbols-rounded">
+              location_on
+            </span>
+
+            <div>
+              <small>Local do estágio</small>
+
+              <strong>
+                {{ item.internshipLocation || 'Por definir' }}
+              </strong>
+            </div>
+
+          </div>
+
+          <div class="info-card">
+
+            <span class="material-symbols-rounded">
+              calendar_month
+            </span>
+
+            <div>
+              <small>Início previsto</small>
+
+              <strong>
+                {{
+                  item.expectedStartDate
+                    ? (item.expectedStartDate | date:'dd/MM/yyyy')
+                    : 'Por definir'
+                }}
+              </strong>
+            </div>
+
+          </div>
+
+          <div class="info-card">
+
+            <span class="material-symbols-rounded">
+              event
+            </span>
+
+            <div>
+              <small>Conclusão prevista</small>
+
+              <strong>
+                {{
+                  item.expectedEndDate
+                    ? (item.expectedEndDate | date:'dd/MM/yyyy')
+                    : 'Por definir'
+                }}
+              </strong>
+            </div>
+
+          </div>
+
+          <div class="info-card">
+
+            <span class="material-symbols-rounded">
+              call
+            </span>
+
+            <div>
+              <small>Contacto do supervisor</small>
+
+              <strong>
+                {{ item.supervisorContact || 'Não informado' }}
+              </strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =====================================
+           ACTIVIDADES
+      ===================================== -->
+
+      <div class="activities-section">
+
+        <h3>Actividades previstas</h3>
+
+        <p>
+          {{
+            item.activitiesDescription ||
+            'A Empresa ainda não registou as actividades.'
+          }}
+        </p>
+
+      </div>
+
+      <!-- =====================================
+           CANCELAMENTO
+      ===================================== -->
+
+      @if (item.status === 'CANCELLED') {
+
+        <div class="cancellation-box">
+
+          <h3>
+            <span class="material-symbols-rounded">
+              cancel
+            </span>
+
+            Estágio cancelado
+          </h3>
+
+          <p>
+            {{ item.cancellationReason || 'Motivo não informado.' }}
+          </p>
+
+        </div>
+
+      }
+
+      <!-- =====================================
+           RODAPÉ DO CARTÃO
+      ===================================== -->
+
+      <div class="card-footer">
+
+        <small>
+          Registado em
+          {{ item.createdAt | date:'dd/MM/yyyy' }}
+        </small>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="openInternship(item)"
+        >
+          <span class="material-symbols-rounded">
+            visibility
+          </span>
+
+          Ver detalhes
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- =====================================
+         HISTÓRICO DE ESTÁGIOS
+    ===================================== -->
+
+    @if (history().length > 0) {
+
+      <section class="history-card">
+
+        <div class="history-heading">
+
+          <h2>Histórico de Estágios</h2>
+
+          <p>
+            Consulta os teus estágios anteriores.
+          </p>
+
+        </div>
+
+        @for (record of history(); track record.id) {
+
+          <div class="history-item">
+
+            <div class="history-info">
+
+              <h3>{{ record.jobTitle }}</h3>
+
+              <p>{{ record.companyName }}</p>
+
+              <small>
+                {{ record.createdAt | date:'dd/MM/yyyy' }}
+              </small>
+
+            </div>
+
+            <div class="history-actions">
+
+              <span
+                class="status"
+                [class.pending]="record.status === 'PENDING_FORMALIZATION'"
+                [class.ready]="record.status === 'READY_TO_START'"
+                [class.active]="record.status === 'ACTIVE'"
+                [class.completed]="record.status === 'COMPLETED'"
+                [class.cancelled]="record.status === 'CANCELLED'"
+              >
+                {{ statusLabel(record.status) }}
+              </span>
+
+              <button
+                type="button"
+                class="btn btn-outline"
+                (click)="openInternship(record)"
+              >
+                Ver detalhes
+              </button>
+
+            </div>
+
+          </div>
+
+        }
+
+      </section>
+
+    }
+
+  } @else if (!errorMessage()) {
+
+    <!-- =====================================
+         SEM ESTÁGIOS
+    ===================================== -->
+
+    <div class="empty-state">
+
+      <span class="material-symbols-rounded">
+        school
+      </span>
+
+      <h2>Ainda não tens um estágio registado</h2>
+
+      <p>
+        Quando uma Empresa aceitar a tua candidatura
+        e registar um estágio, poderás acompanhar
+        todas as etapas nesta página.
+      </p>
+
+    </div>
+
+  }
+
+  <!-- =====================================
+       PAINEL DE DETALHES
+  ===================================== -->
+
+  @if (selected(); as item) {
+
+    <div
+      class="drawer-overlay"
+      (click)="closeDetails()"
+    ></div>
+
+    <aside
+      class="details-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="internship-detail-title"
+    >
+
+      <header class="drawer-header">
+
+        <div>
+          <small>DETALHES DO ESTÁGIO</small>
+
+          <h2 id="internship-detail-title">
+            {{ item.jobTitle }}
+          </h2>
+
+          <p>{{ item.companyName }}</p>
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          aria-label="Fechar detalhes"
+          (click)="closeDetails()"
+        >
+          <span class="material-symbols-rounded">
+            close
+          </span>
+        </button>
+
+      </header>
+
+      <div class="drawer-content">
+
+        @if (detailError()) {
+
+          <div class="alert alert-error">
+            {{ detailError() }}
+          </div>
+
+        }
+
+        <span
+          class="status"
+          [class.pending]="item.status === 'PENDING_FORMALIZATION'"
+          [class.ready]="item.status === 'READY_TO_START'"
+          [class.active]="item.status === 'ACTIVE'"
+          [class.completed]="item.status === 'COMPLETED'"
+          [class.cancelled]="item.status === 'CANCELLED'"
+        >
+          {{ statusLabel(item.status) }}
+        </span>
+
+        <p class="drawer-description">
+          {{ statusDescription(item.status) }}
+        </p>
+
+        <!-- DADOS GERAIS -->
+
+        <section class="detail-section">
+
+          <h3>Informações gerais</h3>
+
+          <div class="detail-row">
+            <span>Empresa</span>
+            <strong>{{ item.companyName }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Vaga</span>
+            <strong>{{ item.jobTitle }}</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Supervisor</span>
+            <strong>
+              {{ item.internshipSupervisor || 'Por definir' }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Contacto</span>
+            <strong>
+              {{ item.supervisorContact || 'Não informado' }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Local</span>
+            <strong>
+              {{ item.internshipLocation || 'Por definir' }}
+            </strong>
+          </div>
+
+        </section>
+
+        <!-- DATAS -->
+
+        <section class="detail-section">
+
+          <h3>Datas do estágio</h3>
+
+          <div class="detail-row">
+            <span>Início previsto</span>
+
+            <strong>
+              {{
+                item.expectedStartDate
+                  ? (item.expectedStartDate | date:'dd/MM/yyyy')
+                  : 'Por definir'
+              }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Conclusão prevista</span>
+
+            <strong>
+              {{
+                item.expectedEndDate
+                  ? (item.expectedEndDate | date:'dd/MM/yyyy')
+                  : 'Por definir'
+              }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Início efectivo</span>
+
+            <strong>
+              {{
+                item.startDate
+                  ? (item.startDate | date:'dd/MM/yyyy')
+                  : 'Não registado'
+              }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Conclusão efectiva</span>
+
+            <strong>
+              {{
+                item.endDate
+                  ? (item.endDate | date:'dd/MM/yyyy')
+                  : 'Não registada'
+              }}
+            </strong>
+          </div>
+
+        </section>
+
+        <!-- FORMALIZAÇÃO -->
+
+        <section class="detail-section">
+
+          <h3>Formalização</h3>
+
+          <div class="detail-row">
+            <span>Data de confirmação</span>
+
+            <strong>
+              {{
+                item.formalizedAt
+                  ? (item.formalizedAt | date:'dd/MM/yyyy HH:mm')
+                  : 'Pendente'
+              }}
+            </strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Confirmada por</span>
+
+            <strong>
+              {{ item.formalizedByName || 'Por confirmar' }}
+            </strong>
+          </div>
+
+        </section>
+
+        <!-- ACTIVIDADES -->
+
+        <section class="detail-section">
+
+          <h3>Actividades previstas</h3>
+
+          <p class="activities-description">
+            {{
+              item.activitiesDescription ||
+              'Não existem actividades registadas.'
+            }}
+          </p>
+
+        </section>
+
+        <!-- MOTIVO DE CANCELAMENTO -->
+
+        @if (item.status === 'CANCELLED') {
+
+          <div class="cancellation-box">
+
+            <h3>Motivo do cancelamento</h3>
+
+            <p>
+              {{
+                item.cancellationReason ||
+                'O motivo ainda não foi informado.'
+              }}
+            </p>
+
+          </div>
+
+        }
+
+      </div>
+
+    </aside>
+
+  }
+
+</section>

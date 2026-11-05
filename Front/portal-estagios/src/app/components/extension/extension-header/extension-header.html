@@ -1,0 +1,57 @@
+
+<header class="extension-header">
+
+  <div class="header-title">
+    <h1>Painel da Extensão</h1>
+  </div>
+
+  <div class="header-actions">
+
+    <!-- SINO DAS NOTIFICAÇÕES -->
+    <a
+      routerLink="/extension/notifications"
+      class="notification-button"
+      aria-label="Consultar notificações"
+    >
+
+      <span class="material-symbols-rounded">
+        notifications
+      </span>
+
+      <!-- QUANTIDADE DE NOTIFICAÇÕES NÃO LIDAS -->
+      @if (unreadCount() > 0) {
+
+        <span class="notification-count">
+
+          {{
+            unreadCount() > 99
+              ? '99+'
+              : unreadCount()
+          }}
+
+        </span>
+
+      }
+
+    </a>
+
+    <div class="extension-profile">
+      <div class="extension-avatar">
+        <span class="material-symbols-rounded">
+          account_circle
+        </span>
+      </div>
+
+      <div class="extension-info">
+        <span class="extension-name">
+          {{ extensionName() }}
+        </span>
+        <span class="extension-role">
+          Extensão
+        </span>
+      </div>
+    </div>
+
+  </div>
+
+</header>

@@ -1,0 +1,1102 @@
+
+<section class="profile-page" id="topo-perfil">
+
+  <!-- =====================================
+       CABEÇALHO DA PÁGINA
+  ===================================== -->
+
+  <header class="profile-page-header">
+    <div>
+      <h1>O meu perfil</h1>
+      <p>
+        Gere as tuas informações pessoais, académicas
+        e profissionais para participares nas oportunidades
+        de estágio do Nzoji.
+      </p>
+    </div>
+  </header>
+
+  <!-- =====================================
+       CARREGAMENTO
+  ===================================== -->
+
+  @if (loading()) {
+    <div class="profile-card loading-card" role="status">
+      <span class="material-symbols-rounded">
+        hourglass_top
+      </span>
+      A carregar o teu perfil...
+    </div>
+  }
+
+  @if (profile(); as student) {
+
+    <!-- =====================================
+         IDENTIFICAÇÃO DO ESTUDANTE
+    ===================================== -->
+
+    <div class="profile-card profile-identity">
+
+      <!-- FOTOGRAFIA -->
+      <div class="profile-avatar">
+
+        @if (imageUrl(); as photo) {
+          <img
+            [src]="photo"
+            [alt]="'Fotografia de ' + student.name"
+          />
+        } @else {
+          <span class="material-symbols-rounded">
+            person
+          </span>
+        }
+
+      </div>
+
+      <!-- IDENTIFICAÇÃO -->
+      <div class="profile-identity-info">
+
+        <h2>{{ student.name }}</h2>
+        <p>{{ student.email }}</p>
+
+        <span
+          class="profile-status"
+          [class.status-incomplete]="student.status === 'INCOMPLETE'"
+          [class.status-pending]="student.status === 'PENDING_REVIEW'"
+          [class.status-correction]="student.status === 'CORRECTION_REQUIRED'"
+          [class.status-approved]="student.status === 'APPROVED'"
+          [class.status-rejected]="student.status === 'REJECTED'"
+        >
+          <span class="status-dot"></span>
+          {{ statusLabel() }}
+        </span>
+
+      </div>
+
+      <!-- NÚMERO DE ESTUDANTE -->
+      <div class="profile-identity-meta">
+        <span>Número de estudante</span>
+        <strong>
+          {{ student.studentNumber || 'Não informado' }}
+        </strong>
+      </div>
+
+    </div>
+
+    <!-- =====================================
+         OBSERVAÇÕES DA EXTENSÃO
+    ===================================== -->
+
+    @if (
+      student.rejectionReason &&
+      (
+        student.status === 'REJECTED' ||
+        student.status === 'CORRECTION_REQUIRED'
+      )
+    ) {
+
+      <div class="profile-notice notice-warning">
+
+        <span class="material-symbols-rounded">
+          info
+        </span>
+
+        <div>
+          <strong>Observação da Extensão</strong>
+          <p>{{ student.rejectionReason }}</p>
+        </div>
+
+      </div>
+    }
+
+    <!-- =====================================
+         CONCLUSÃO DO PERFIL
+    ===================================== -->
+
+    <div class="profile-card profile-progress-card">
+
+      <div class="card-heading">
+
+        <div>
+          <h2>Conclusão do perfil</h2>
+          <p>
+            Acompanha o preenchimento das informações
+            obrigatórias.
+          </p>
+        </div>
+
+        <span class="progress-percentage">
+          {{ progress() }}%
+        </span>
+
+      </div>
+
+      <div
+        class="profile-progress-track"
+        role="progressbar"
+        [attr.aria-valuenow]="progress()"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-label="Conclusão do perfil"
+      >
+        <div
+          class="profile-progress-fill"
+          [style.width.%]="progress()"
+        ></div>
+      </div>
+
+      @if (missingFields().length > 0) {
+
+        <div class="missing-fields">
+
+          <span class="material-symbols-rounded">
+            checklist
+          </span>
+
+          <p>
+            <strong>Por completar:</strong>
+            {{ missingFields().join(', ') }}
+          </p>
+
+        </div>
+
+      } @else {
+
+        <div class="missing-fields complete">
+
+          <span class="material-symbols-rounded">
+            check_circle
+          </span>
+
+          <p>
+            Todos os requisitos obrigatórios estão preenchidos.
+          </p>
+
+        </div>
+      }
+
+    </div>
+
+    <!-- =====================================
+         FORMULÁRIO DO PERFIL
+    ===================================== -->
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="saveProfile()"
+      class="profile-form"
+    >
+
+      <!-- =====================================
+           DADOS PESSOAIS
+      ===================================== -->
+
+      <div id="dados-pessoais" class="profile-card">
+
+        <div class="section-title">
+
+          <div class="section-icon">
+            <span class="material-symbols-rounded">
+              person
+            </span>
+          </div>
+
+          <div>
+            <h2>Dados pessoais</h2>
+            <p>Informações de contacto e identificação.</p>
+          </div>
+
+        </div>
+
+        <div class="form-grid">
+
+          <!-- NOME -->
+          <div class="form-field">
+
+            <label for="student-name">
+              Nome completo
+            </label>
+
+            <input
+              id="student-name"
+              type="text"
+              [value]="student.name"
+              disabled
+            />
+
+            <small>
+              Nome associado à tua conta.
+            </small>
+
+          </div>
+
+          <!-- EMAIL -->
+          <div class="form-field">
+
+            <label for="student-email">
+              E-mail institucional
+            </label>
+
+            <input
+              id="student-email"
+              type="email"
+              [value]="student.email"
+              disabled
+            />
+
+          </div>
+
+          <!-- TELEFONE -->
+          <div class="form-field">
+
+            <label for="student-phone">
+              Telefone <span class="required">*</span>
+            </label>
+
+            <input
+              id="student-phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="9XXXXXXXX"
+              maxlength="20"
+            />
+
+          </div>
+
+          <!-- DATA DE NASCIMENTO -->
+          <div class="form-field">
+
+            <label for="student-birthdate">
+              Data de nascimento
+            </label>
+
+            <input
+              id="student-birthdate"
+              type="date"
+              formControlName="birthDate"
+            />
+
+          </div>
+
+          <!-- MUNICÍPIO -->
+          <div class="form-field">
+
+            <label for="student-municipality">
+              Município
+            </label>
+
+            <input
+              id="student-municipality"
+              type="text"
+              formControlName="municipality"
+              placeholder="Ex.: Talatona"
+            />
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =====================================
+           DADOS ACADÉMICOS
+      ===================================== -->
+
+      <div id="dados-academicos" class="profile-card">
+
+        <div class="section-title">
+
+          <div class="section-icon">
+            <span class="material-symbols-rounded">
+              school
+            </span>
+          </div>
+
+          <div>
+            <h2>Dados académicos</h2>
+            <p>
+              Informações sobre o teu percurso no ISPTEC.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="form-grid">
+
+          <!-- NÚMERO DE ESTUDANTE -->
+          <div class="form-field">
+
+            <label for="student-number">
+              Número de estudante
+              <span class="required">*</span>
+            </label>
+
+            <input
+              id="student-number"
+              type="text"
+              formControlName="studentNumber"
+              placeholder="Número de matrícula"
+            />
+
+          </div>
+
+          <!-- CURSO -->
+          <div class="form-field">
+
+            <label for="student-course">
+              Curso <span class="required">*</span>
+            </label>
+
+            <select
+              id="student-course"
+              formControlName="course"
+            >
+
+              <option value="" disabled>
+                Seleccionar curso
+              </option>
+
+              <optgroup label="Engenharias e Tecnologias (DET)">
+
+                <option value="Engenharia Química">
+                  Engenharia Química
+                </option>
+
+                <option value="Engenharia Civil">
+                  Engenharia Civil
+                </option>
+
+                <option value="Engenharia Informática">
+                  Engenharia Informática
+                </option>
+
+                <option value="Engenharia de Produção Industrial">
+                  Engenharia de Produção Industrial
+                </option>
+
+                <option value="Engenharia Mecânica">
+                  Engenharia Mecânica
+                </option>
+
+                <option value="Engenharia Electrotécnica">
+                  Engenharia Electrotécnica
+                </option>
+
+              </optgroup>
+
+              <optgroup label="Ciências Sociais Aplicadas">
+
+                <option value="Economia">
+                  Economia
+                </option>
+
+                <option value="Contabilidade">
+                  Contabilidade
+                </option>
+
+                <option value="Gestão">
+                  Gestão
+                </option>
+
+              </optgroup>
+
+              <optgroup label="Geociências">
+
+                <option value="Engenharia de Petróleos">
+                  Engenharia de Petróleos
+                </option>
+
+                <option value="Geofísica">
+                  Geofísica
+                </option>
+
+              </optgroup>
+
+            </select>
+
+          </div>
+
+          <!-- DEPARTAMENTO -->
+          <div class="form-field">
+
+            <label for="student-department">
+              Departamento <span class="required">*</span>
+            </label>
+
+            <select
+              id="student-department"
+              formControlName="department"
+            >
+
+              <option value="" disabled>
+                Seleccionar departamento
+              </option>
+
+              <option value="DET">
+                Departamento de Engenharias e Tecnologias (DET)
+              </option>
+
+              <option value="DCSA">
+                Departamento de Ciências Sociais Aplicadas
+              </option>
+
+              <option value="DG">
+                Departamento de Geociências
+              </option>
+
+            </select>
+
+          </div>
+
+          <!-- ANO ACADÉMICO -->
+          <div class="form-field">
+
+            <label for="student-academic-year">
+              Ano académico <span class="required">*</span>
+            </label>
+
+            <select
+              id="student-academic-year"
+              formControlName="academicYear"
+            >
+
+              <option [ngValue]="null">
+                Seleccionar ano
+              </option>
+
+              @for (year of academicYears; track year) {
+
+                <option [ngValue]="year">
+                  {{ year }}.º ano
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+          <!-- ANO LECTIVO -->
+          <div class="form-field">
+
+            <label for="student-academic-period">
+              Ano lectivo <span class="required">*</span>
+            </label>
+
+            <input
+              id="student-academic-period"
+              type="text"
+              formControlName="academicPeriod"
+              placeholder="Ex.: 2026/2027"
+            />
+
+          </div>
+
+          <!-- TURNO -->
+          <div class="form-field">
+
+            <label for="student-shift">
+              Turno
+            </label>
+
+            <select
+              id="student-shift"
+              formControlName="studyShift"
+            >
+
+              <option value="">
+                Seleccionar turno
+              </option>
+
+              <option value="MORNING">
+                Manhã
+              </option>
+
+              <option value="AFTERNOON">
+                Tarde
+              </option>
+
+              <option value="EVENING">
+                Noite
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =====================================
+           INFORMAÇÕES PROFISSIONAIS
+      ===================================== -->
+
+      <div
+        id="informacoes-profissionais"
+        class="profile-card"
+      >
+
+        <div class="section-title">
+
+          <div class="section-icon">
+            <span class="material-symbols-rounded">
+              work
+            </span>
+          </div>
+
+          <div>
+            <h2>Informações profissionais</h2>
+            <p>
+              Apresenta as tuas competências e interesses
+              às empresas.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="form-grid">
+
+          <!-- COMPETÊNCIAS -->
+          <div class="form-field full-width">
+
+            <label for="student-skills">
+              Competências
+            </label>
+
+            <textarea
+              id="student-skills"
+              formControlName="skills"
+              rows="3"
+              placeholder="Ex.: Java, Angular, SQL, Redes..."
+            ></textarea>
+
+          </div>
+
+          <!-- ÁREAS DE INTERESSE -->
+          <div class="form-field full-width">
+
+            <label for="student-interests">
+              Áreas de interesse
+            </label>
+
+            <textarea
+              id="student-interests"
+              formControlName="areasOfInterest"
+              rows="3"
+              placeholder="Ex.: Desenvolvimento Web, Cibersegurança..."
+            ></textarea>
+
+          </div>
+
+          <!-- DISPONIBILIDADE -->
+          <div class="form-field">
+
+            <label for="student-availability">
+              Disponibilidade <span class="required">*</span>
+            </label>
+
+            <select
+              id="student-availability"
+              formControlName="availability"
+            >
+
+              <option value="">
+                Seleccionar disponibilidade
+              </option>
+
+              <option value="FULL_TIME">
+                Tempo inteiro
+              </option>
+
+              <option value="PART_TIME">
+                Meio período
+              </option>
+
+              <option value="FLEXIBLE">
+                Flexível
+              </option>
+
+            </select>
+
+          </div>
+
+          <!-- LINKEDIN -->
+          <div class="form-field">
+
+            <label for="student-linkedin">
+              LinkedIn
+            </label>
+
+            <input
+              id="student-linkedin"
+              type="url"
+              formControlName="linkedinUrl"
+              placeholder="https://linkedin.com/in/..."
+            />
+
+          </div>
+
+          <!-- GITHUB -->
+          <div class="form-field">
+
+            <label for="student-github">
+              GitHub
+            </label>
+
+            <input
+              id="student-github"
+              type="url"
+              formControlName="githubUrl"
+              placeholder="https://github.com/..."
+            />
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- =====================================
+           GUARDAR ALTERAÇÕES
+      ===================================== -->
+
+      @if (editable()) {
+
+        <div class="profile-form-actions">
+
+          @if (hasUnsavedChanges()) {
+
+            <span class="unsaved-label">
+              <span class="material-symbols-rounded">
+                edit_note
+              </span>
+              Tens alterações por guardar
+            </span>
+
+          }
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="
+              busy() ||
+              !hasUnsavedChanges() ||
+              form.invalid
+            "
+          >
+            <span class="material-symbols-rounded">
+              save
+            </span>
+
+            {{ saving() ? 'A guardar...' : 'Guardar alterações' }}
+          </button>
+
+        </div>
+      }
+
+    </form>
+
+    <!-- =====================================
+         DOCUMENTOS E FOTOGRAFIA
+    ===================================== -->
+
+    <div id="documentos" class="profile-card">
+
+      <div class="section-title">
+
+        <div class="section-icon">
+          <span class="material-symbols-rounded">
+            folder_open
+          </span>
+        </div>
+
+        <div>
+          <h2>Documentos e fotografia</h2>
+          <p>
+            Consulta os documentos carregados e,
+            quando permitido, actualiza os teus ficheiros.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="upload-grid">
+
+        <!-- =====================================
+             FOTOGRAFIA
+        ===================================== -->
+
+        <div class="upload-box">
+
+          <div class="upload-icon">
+
+            @if (imageUrl(); as photo) {
+              <img
+                [src]="photo"
+                alt="Fotografia de perfil"
+                class="uploaded-photo"
+              />
+            } @else {
+              <span class="material-symbols-rounded">
+                account_circle
+              </span>
+            }
+
+          </div>
+
+          <h3>Fotografia de perfil</h3>
+          <p>Imagem JPG, PNG ou WEBP até 2 MB</p>
+
+          <span
+            class="file-status"
+            [class.file-present]="!!student.profileImagePath"
+          >
+            {{
+              student.profileImagePath
+                ? 'Carregada'
+                : 'Em falta'
+            }}
+          </span>
+
+          <!-- SUBSTITUIR FOTOGRAFIA -->
+          @if (editable()) {
+
+            <label class="upload-action">
+
+              <span class="material-symbols-rounded">
+                upload
+              </span>
+
+              {{
+                student.profileImagePath
+                  ? 'Alterar fotografia'
+                  : 'Seleccionar imagem'
+              }}
+
+              <input
+                type="file"
+                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                [disabled]="busy() || hasUnsavedChanges()"
+                (change)="onFileSelected($event, 'image')"
+              />
+
+            </label>
+
+          }
+
+        </div>
+
+        <!-- =====================================
+             CURRICULUM VITAE
+        ===================================== -->
+
+        <div class="upload-box">
+
+          <div class="upload-icon">
+            <span class="material-symbols-rounded">
+              description
+            </span>
+          </div>
+
+          <h3>Curriculum Vitae</h3>
+          <p>Documento PDF até 5 MB</p>
+
+          <span
+            class="file-status"
+            [class.file-present]="student.hasCv"
+          >
+            {{ student.hasCv ? 'Carregado' : 'Em falta' }}
+          </span>
+
+          <!-- VISUALIZAR CV -->
+          @if (student.hasCv) {
+
+            <button
+              type="button"
+              class="document-view-button"
+              (click)="viewDocument('cv')"
+            >
+              <span class="material-symbols-rounded">
+                visibility
+              </span>
+              Visualizar CV
+            </button>
+
+          }
+
+          <!-- CARREGAR OU SUBSTITUIR CV -->
+          @if (editable()) {
+
+            <label class="upload-action">
+
+              <span class="material-symbols-rounded">
+                upload
+              </span>
+
+              {{
+                student.hasCv
+                  ? 'Substituir CV'
+                  : 'Seleccionar CV'
+              }}
+
+              <input
+                type="file"
+                accept=".pdf,application/pdf"
+                [disabled]="busy() || hasUnsavedChanges()"
+                (change)="onFileSelected($event, 'cv')"
+              />
+
+            </label>
+
+          }
+
+        </div>
+
+        <!-- =====================================
+             COMPROVATIVO ACADÉMICO
+        ===================================== -->
+
+        <div class="upload-box">
+
+          <div class="upload-icon">
+            <span class="material-symbols-rounded">
+              verified
+            </span>
+          </div>
+
+          <h3>Comprovativo académico</h3>
+          <p>Documento PDF até 5 MB</p>
+
+          <span
+            class="file-status"
+            [class.file-present]="student.hasEnrollmentProof"
+          >
+            {{
+              student.hasEnrollmentProof
+                ? 'Carregado'
+                : 'Em falta'
+            }}
+          </span>
+
+          <!-- VISUALIZAR COMPROVATIVO -->
+          @if (student.hasEnrollmentProof) {
+
+            <button
+              type="button"
+              class="document-view-button"
+              (click)="viewDocument('enrollment')"
+            >
+              <span class="material-symbols-rounded">
+                visibility
+              </span>
+              Visualizar comprovativo
+            </button>
+
+          }
+
+          <!-- CARREGAR OU SUBSTITUIR -->
+          @if (editable()) {
+
+            <label class="upload-action">
+
+              <span class="material-symbols-rounded">
+                upload
+              </span>
+
+              {{
+                student.hasEnrollmentProof
+                  ? 'Substituir comprovativo'
+                  : 'Seleccionar ficheiro'
+              }}
+
+              <input
+                type="file"
+                accept=".pdf,application/pdf"
+                [disabled]="busy() || hasUnsavedChanges()"
+                (change)="onFileSelected($event, 'enrollment')"
+              />
+
+            </label>
+
+          }
+
+        </div>
+
+      </div>
+
+      <!-- CARREGAMENTO DE FICHEIRO -->
+      @if (uploading()) {
+
+        <p class="upload-progress" role="status">
+
+          <span class="material-symbols-rounded">
+            hourglass_top
+          </span>
+
+          A carregar o ficheiro...
+
+        </p>
+
+      }
+
+      <!-- ALTERAÇÕES PENDENTES -->
+      @if (hasUnsavedChanges() && editable()) {
+
+        <p class="upload-hint">
+          Guarda as alterações do formulário antes de
+          carregar ficheiros.
+        </p>
+
+      }
+
+    </div>
+
+    <!-- =====================================
+         ESTADOS DO PERFIL
+    ===================================== -->
+
+    <!-- EM ANÁLISE -->
+    @if (student.status === 'PENDING_REVIEW') {
+
+      <div class="profile-notice notice-info">
+
+        <span class="material-symbols-rounded">
+          schedule
+        </span>
+
+        <div>
+          <strong>Perfil em análise</strong>
+          <p>
+            O teu perfil foi enviado à Extensão
+            e aguarda uma decisão.
+            Podes consultar os teus documentos,
+            mas não podes alterá-los durante a análise.
+          </p>
+        </div>
+
+      </div>
+    }
+
+    <!-- APROVADO -->
+    @if (student.status === 'APPROVED') {
+
+      <div class="profile-notice notice-success">
+
+        <span class="material-symbols-rounded">
+          verified
+        </span>
+
+        <div>
+          <strong>Perfil aprovado</strong>
+          <p>
+            O teu perfil foi aprovado pela Extensão.
+            Já podes candidatar-te às vagas para as quais
+            és elegível, desde que não tenhas outro impedimento.
+          </p>
+        </div>
+
+      </div>
+    }
+
+    <!-- CORRECÇÕES SOLICITADAS -->
+    @if (student.status === 'CORRECTION_REQUIRED') {
+
+      <div class="profile-notice notice-warning">
+
+        <span class="material-symbols-rounded">
+          edit_document
+        </span>
+
+        <div>
+          <strong>Correcções solicitadas</strong>
+          <p>
+            Verifica a observação da Extensão,
+            actualiza os dados necessários
+            e submete novamente o teu perfil.
+          </p>
+        </div>
+
+      </div>
+    }
+
+    <!-- REJEITADO -->
+    @if (student.status === 'REJECTED') {
+
+      <div class="profile-notice notice-warning">
+
+        <span class="material-symbols-rounded">
+          block
+        </span>
+
+        <div>
+          <strong>Perfil rejeitado</strong>
+          <p>
+            Consulta o motivo apresentado pela Extensão.
+            Contacta a instituição caso necessites
+            de esclarecimentos.
+          </p>
+        </div>
+
+      </div>
+    }
+
+    <!-- =====================================
+         SUBMISSÃO À EXTENSÃO
+    ===================================== -->
+
+    @if (editable()) {
+
+      <div class="profile-card profile-submit-card">
+
+        <div class="submit-content">
+
+          <div class="submit-icon">
+            <span class="material-symbols-rounded">
+              task_alt
+            </span>
+          </div>
+
+          <div>
+
+            <h2>Pronto para submeter o teu perfil?</h2>
+
+            <p>
+              Depois de preencher os dados obrigatórios
+              e carregar os documentos, envia o perfil
+              à Extensão.
+
+              Durante a análise, não poderás editá-lo.
+            </p>
+
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="
+            busy() ||
+            hasUnsavedChanges() ||
+            missingFields().length > 0
+          "
+          (click)="submitProfile()"
+        >
+
+          <span class="material-symbols-rounded">
+            send
+          </span>
+
+          {{
+            submitting()
+              ? 'A submeter...'
+              : 'Submeter à Extensão'
+          }}
+
+        </button>
+
+      </div>
+
+    }
+
+  }
+
+</section>

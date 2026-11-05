@@ -35,7 +35,7 @@ export class AdminService {
 
   private getHeaders(): HttpHeaders {
 
-    const token = sessionStorage.getItem('token');
+    const token = sessionStorage.getItem('nzoji_access_token');
 
     return new HttpHeaders({
       Authorization: `Bearer ${token ?? ''}`
