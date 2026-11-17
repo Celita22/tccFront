@@ -1,3 +1,4 @@
+import { sessionGuard } from './guards/session-guard';
 import { Routes } from '@angular/router';
 import { Login } from './pages/auth/login/login';
 import { Register } from './pages/auth/register/register';
@@ -11,7 +12,6 @@ import { CompanyLayout } from './layouts/company-layout/company-layout';
 
 
 
-import { Home } from './pages/student/home/home';
 import { Applications } from './pages/student/applications/applications';
 import {
   Internships as CompanyInternships
@@ -19,7 +19,6 @@ import {
 
 
 
-import { Home as CompanyHome } from './pages/company/home/home';
 import { Profile as CompanyProfile } from './pages/company/profile/profile';
 import { Jobs as CompanyJobs } from './pages/company/jobs/jobs';
 import { Applications as CompanyApplications } from './pages/company/applications/applications';
@@ -28,17 +27,12 @@ import {
 } from './pages/company/notifications/notifications';
 
 
-import { Home as ExtensionHome } from './pages/extension/home/home';
 import { Students } from './pages/extension/students/students';
 import { Companies } from './pages/extension/companies/companies';
-import { Jobs as JobsExtention } from './pages/extension/jobs/jobs';
-import { Applications as ExtensionApplications } from './pages/extension/applications/applications';
 import { Internships as InternshipsExtension } from './pages/extension/internships/internships';
 import { Notifications as ExtensionNotifications } from './pages/extension/notifications/notifications';
-import { Support as ExtensionSupport } from './pages/extension/support/support';
 
 
-import { Home as AdminHome } from './pages/admin/home/home';
 import { Profile as AdminProfile, Profile } from './pages/admin/profile/profile';
 import { ChangePassword } from './pages/auth/change-password/change-password';
 import { Users } from './pages/admin/users/users';
@@ -54,7 +48,7 @@ import { Notifications as AdminNotifications } from './pages/admin/notifications
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'login',
+    loadComponent: () => import('./pages/public/home/home').then(m => m.PublicHome),
     pathMatch: 'full',
   },
   {
@@ -81,6 +75,8 @@ export const routes: Routes = [
    /* Área do estudante */
   {
     path: 'student',
+    canActivate: [sessionGuard],
+    canActivateChild: [sessionGuard],
     component: StudentLayout,
 
     children: [
@@ -93,7 +89,7 @@ export const routes: Routes = [
 
       {
         path: 'home',
-        component: Home,
+        loadComponent: () => import('./pages/student/home/home').then(m => m.Home),
       },
       { path: 'jobs', 
         component: Jobs,
@@ -119,8 +115,11 @@ export const routes: Routes = [
  /* Área da empresa */
       {
         path: 'company',
+    canActivate: [sessionGuard],
+    canActivateChild: [sessionGuard],
         component: CompanyLayout,
         children: [
+          { path: 'support', loadComponent: () => import('./pages/company/support/support').then(m => m.Support) },
           {
             path: '',
             redirectTo: 'home',
@@ -128,7 +127,7 @@ export const routes: Routes = [
           },
           {
             path: 'home',
-            component: CompanyHome,
+            loadComponent: () => import('./pages/company/home/home').then(m => m.Home),
           },
           {
             path: 'profile',
@@ -157,8 +156,11 @@ export const routes: Routes = [
       /* Área da extensão */
       {
         path: 'extension',
+    canActivate: [sessionGuard],
+    canActivateChild: [sessionGuard],
         component: ExtensionLayout,
         children: [
+          { path: 'profile', loadComponent: () => import('./pages/extension/profile/profile').then(m => m.Profile) },
           {
             path: '',
             redirectTo: 'home',
@@ -166,7 +168,7 @@ export const routes: Routes = [
           },
           {
             path: 'home',
-            component: ExtensionHome,
+            loadComponent: () => import('./pages/extension/home/home').then(m => m.Home),
           },
           {
             path: 'students',
@@ -178,11 +180,11 @@ export const routes: Routes = [
           },
           {
             path: 'jobs',
-            component: JobsExtention
+            loadComponent: () => import('./pages/extension/jobs/jobs').then(m => m.Jobs)
           },
           {
             path: 'applications',
-            component: ExtensionApplications
+            loadComponent: () => import('./pages/extension/applications/applications').then(m => m.Applications)
           },
           {
             path: 'internships',
@@ -194,7 +196,7 @@ export const routes: Routes = [
           },
           {
             path: 'support',
-            component: ExtensionSupport
+            loadComponent: () => import('./pages/extension/support/support').then(m => m.Support)
           }
         ],
       },
@@ -202,8 +204,12 @@ export const routes: Routes = [
       /* Área do administrador */
       {
         path: 'admin',
+    canActivate: [sessionGuard],
+    canActivateChild: [sessionGuard],
         component: AdminLayout,
         children: [
+          { path: 'academic', loadComponent: () => import('./pages/admin/academic/academic').then(m => m.Academic) },
+          { path: 'support', loadComponent: () => import('./pages/admin/support/support').then(m => m.Support) },
           {
             path: '',
             redirectTo: 'home',
@@ -211,7 +217,7 @@ export const routes: Routes = [
           },
           {
             path: 'home',
-            component: AdminHome,
+            loadComponent: () => import('./pages/admin/home/home').then(m => m.Home),
           },
           {
             path: 'profile',

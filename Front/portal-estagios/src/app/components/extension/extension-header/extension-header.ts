@@ -1,5 +1,7 @@
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ExtensionProfile } from '../../../services/extension/extension-profile';
 import { HttpClient } from '@angular/common/http';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, computed, DestroyRef } from '@angular/core';
 import { NotificationApi } from '../../../services/notification/notification-api';
 import { RouterLink } from '@angular/router';
 
@@ -19,7 +21,10 @@ export class ExtensionHeader implements OnInit {
 
   private readonly notificationApi = inject(NotificationApi);
 
-  readonly extensionName = signal('Extensão');
+  private readonly extensionProfile = inject(ExtensionProfile);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly storedName = signal('Extensão');
+  readonly extensionName = computed(() => this.extensionProfile.current()?.name || this.storedName());
 
   // Contador partilhado com a página de notificações
   readonly unreadCount = this.notificationApi.unreadCount;
@@ -28,6 +33,11 @@ export class ExtensionHeader implements OnInit {
   ngOnInit(): void {
 
     this.loadUser();
+    this.extensionProfile.current.set(null);
+    this.extensionProfile.getProfile().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: profile => { if (!this.extensionProfile.current()) this.extensionProfile.apply(profile); },
+      error: () => { /* Mantém o nome da sessão se a consulta estiver indisponível. */ }
+    });
 
     this.notificationApi.refreshUnreadCount();
   }
@@ -50,7 +60,7 @@ export class ExtensionHeader implements OnInit {
         user.role === 'EXTENSION' &&
         user.name?.trim()
       ) {
-        this.extensionName.set(user.name.trim());
+        this.storedName.set(user.name.trim());
       }
 
     } catch (error) {

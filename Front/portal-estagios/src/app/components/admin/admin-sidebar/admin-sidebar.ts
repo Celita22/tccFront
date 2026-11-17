@@ -20,7 +20,8 @@ export class AdminSidebar {
   logout(): void {
     sessionStorage.removeItem('nzoji_access_token');
     sessionStorage.removeItem('nzoji_user');
+    sessionStorage.removeItem('nzoji_role');
 
-    this.router.navigate(['/login']);
+    this.router.navigateByUrl('/', { replaceUrl: true });
   }
 }

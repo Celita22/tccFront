@@ -1,11 +1,4 @@
 import { Component } from '@angular/core';
-
-@Component({
-  selector: 'app-support',
-  imports: [],
-  templateUrl: './support.html',
-  styleUrl: './support.css',
-})
-export class Support {
-
-}
+import { PortalSupport } from '../../../components/shared/portal-support/portal-support';
+@Component({ selector: 'app-student-support', imports: [PortalSupport], templateUrl: './support.html' })
+export class Support {}

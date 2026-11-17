@@ -1,0 +1,29 @@
+:host { display: block; min-width: 0; }
+.support-page { max-width: 1390px; padding: 24px; margin: auto; color: #062859; }
+header { margin-bottom: 28px; }
+.eyebrow { font-size: 10px; letter-spacing: 1.5px; font-weight: 800; color: #7184a3; }
+h1 { font-size: 30px; letter-spacing: -.7px; margin: 12px 0; }
+p { color: #7184a3; font-size: 13px; line-height: 1.85; }
+a { text-decoration: none; color: #0054d6; font-weight: 750; font-size: 12px; }
+a:focus-visible, summary:focus-visible { outline: 3px solid #0054d6; outline-offset: 4px; }
+.topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.topic { display: flex; flex-direction: column; align-items: flex-start; padding: 28px; background: #fff; border: 1px solid #dfe7f2; border-radius: 16px; }
+.topic > span { background: #edf3ff; color: #0054d6; padding: 14px; border-radius: 12px; margin-bottom: 18px; }
+h2 { font-size: 17px; margin-bottom: 12px; }
+.topic p { margin-bottom: 20px; }
+.topic a { margin-top: auto; }
+.faq { padding: 28px; background: #fff; border: 1px solid #dfe7f2; border-radius: 16px; margin-top: 28px; }
+.faq h2 { font-size: 20px; margin-bottom: 22px; }
+details { border-top: 1px solid #e5edf6; padding: 18px 0; }
+summary { font-size: 13px; font-weight: 750; cursor: pointer; line-height: 1.7; }
+details p { margin-top: 12px; }
+details a { display: inline-block; margin-top: 12px; }
+.contact { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px; border-radius: 16px; background: #062859; color: #fff; margin-top: 28px; }
+.contact .eyebrow { color: #ffc400; }
+.contact h2 { font-size: 22px; margin: 12px 0; }
+.contact p { color: #bdcce1; }
+.contact-button { display: inline-flex; justify-content: center; align-items: center; gap: 10px; background: #ffc400; color: #062859; border-radius: 10px; padding: 14px 20px; white-space: nowrap; }
+.contact-button:hover { background: #eeb900; }
+.contact-button:focus-visible { outline-color: #ffc400; }
+.contact-note { font-size: 11px; text-align: center; padding: 18px 10px; }
+@media(max-width: 650px) { .support-page { padding: 16px 14px; } h1 { font-size: 25px; } .topics { grid-template-columns: 1fr; } .topic, .faq { padding: 22px; } .contact { flex-direction: column; align-items: flex-start; padding: 24px; } .contact-button { white-space: normal; } }

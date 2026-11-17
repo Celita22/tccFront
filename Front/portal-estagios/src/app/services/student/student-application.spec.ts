@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { StudentApplication } from './student-application';
+import { StudentApplicationService as StudentApplication } from './student-application';
 
 describe('StudentApplication', () => {
   let service: StudentApplication;

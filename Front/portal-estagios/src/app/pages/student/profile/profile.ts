@@ -1,3 +1,5 @@
+import { AcademicService, AcademicEntry } from '../../../services/academic';
+import { AccountSecurity } from '../../../components/shared/account-security/account-security';
 
 import {
   Component,
@@ -36,6 +38,7 @@ import {
   standalone: true,
   imports: [
     CommonModule,
+    AccountSecurity,
     ReactiveFormsModule
   ],
   templateUrl: './profile.html',
@@ -44,6 +47,19 @@ import {
 
 export class Profile implements OnInit {
 
+  private readonly academicService = inject(AcademicService);
+  readonly courses = signal<AcademicEntry[]>([]);
+  readonly academicError = signal('');
+  readonly academicLoading = signal(false);
+  loadCourses(): void {
+    this.academicLoading.set(true); this.academicError.set('');
+    this.academicService.courses().subscribe({next: rows => {this.courses.set(rows); this.academicLoading.set(false);}, error: () => {this.academicLoading.set(false); this.academicError.set('Não foi possível carregar os cursos.');}});
+  }
+  hasCurrentCourse(): boolean { return this.courses().some(c => c.name === this.form.controls.course.value); }
+  selectCourse(): void {
+    const course = this.courses().find(c => c.name === this.form.controls.course.value);
+    if (course) this.form.controls.department.setValue(course.departmentName);
+  }
   private readonly fb = inject(FormBuilder);
   private readonly profileService = inject(StudentProfileService);
   private readonly notificationService = inject(Notification);
@@ -247,6 +263,7 @@ export class Profile implements OnInit {
   // =====================================
 
   ngOnInit(): void {
+    this.loadCourses();
 
     this.form.valueChanges.subscribe(() => {
       this.hasUnsavedChanges.set(this.form.dirty);
@@ -387,7 +404,7 @@ export class Profile implements OnInit {
       return;
     }
 
-    if (!this.editable() || this.busy()) {
+    if (!this.canEditDocuments() || this.busy()) {
       input.value = '';
       return;
     }

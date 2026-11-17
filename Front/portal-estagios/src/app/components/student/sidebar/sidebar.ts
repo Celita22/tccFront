@@ -19,7 +19,7 @@ private readonly router = inject(Router);
     sessionStorage.removeItem('nzoji_user');
     sessionStorage.removeItem('nzoji_role');
 
-    this.router.navigateByUrl('/login', {
+    this.router.navigateByUrl('/', {
       replaceUrl: true
     });
   }

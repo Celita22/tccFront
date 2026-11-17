@@ -8,6 +8,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
     req.url.startsWith('http://localhost:8080/api/');
 
   const isPublicRequest =
+    req.url.includes('/api/public/') ||
     req.url.endsWith('/auth/login') ||
     req.url.includes('/auth/register/') ||
     req.url.endsWith('/auth/forgot-password') ||

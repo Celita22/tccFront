@@ -1,3 +1,4 @@
+import { AcademicService, AcademicEntry } from '../../../services/academic';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 
@@ -51,6 +52,20 @@ export class Jobs implements OnInit {
   private readonly jobService = inject(CompanyJob);
   private readonly applicationService = inject(CompanyApplication);
   private readonly companyService = inject(Company);
+  private readonly academicService = inject(AcademicService);
+  readonly courses = signal<AcademicEntry[]>([]);
+  readonly coursesError = signal('');
+  loadCourses(): void {
+    this.coursesError.set('');
+    this.academicService.courses().subscribe({next: rows => this.courses.set(rows), error: () => this.coursesError.set('Não foi possível carregar os cursos.')});
+  }
+  selectedCourses(): string[] { return this.form.controls.eligibleCourses.value.split(',').map(c => c.trim()).filter(Boolean); }
+  courseOptions(): string[] { return Array.from(new Set([...this.courses().map(c => c.name), ...this.selectedCourses()])); }
+  changeCourses(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    this.form.controls.eligibleCourses.setValue(Array.from(select.selectedOptions, o => o.value).join(', '));
+    this.form.controls.eligibleCourses.markAsDirty();
+  }
   private readonly fb = inject(FormBuilder);
 
   // =====================================
@@ -183,6 +198,7 @@ export class Jobs implements OnInit {
   // =====================================
 
   ngOnInit(): void {
+    this.loadCourses();
     this.loadData();
   }
 

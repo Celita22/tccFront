@@ -800,7 +800,7 @@
 
           <!-- ENVIAR OU ALTERAR LOGÓTIPO -->
 
-          @if (canEdit()) {
+          @if (canEditDocuments()) {
 
             <label class="upload-button">
 
@@ -895,7 +895,7 @@
 
           <!-- ENVIAR OU SUBSTITUIR CERTIDÃO -->
 
-          @if (canEdit()) {
+          @if (canEditDocuments()) {
 
             <label class="upload-button">
 
@@ -990,7 +990,7 @@
 
           <!-- ENVIAR OU SUBSTITUIR DOCUMENTO FISCAL -->
 
-          @if (canEdit()) {
+          @if (canEditDocuments()) {
 
             <label class="upload-button">
 
@@ -1158,5 +1158,7 @@
     </div>
 
   }
+
+  <app-account-security />
 
 </section>

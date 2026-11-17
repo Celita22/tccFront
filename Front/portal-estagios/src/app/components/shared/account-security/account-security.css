@@ -1,0 +1,9 @@
+:host { display: block; margin-top: 24px; }
+.account-security { display: flex; align-items: flex-start; gap: 16px; padding: 28px; border: 1px solid #dfe7f2; border-radius: 16px; background: #fff; color: #062859; }
+.security-icon { color: #0054d6; flex-shrink: 0; }
+h2 { margin: 0 0 10px; font-size: 17px; line-height: 1.5; }
+p { margin: 0 0 15px; color: #7184a3; font-size: 13px; line-height: 1.8; }
+a { display: inline-flex; align-items: center; gap: 8px; color: #0054d6; font-size: 12px; font-weight: 700; text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid #0054d6; outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 600px) { .account-security { padding: 22px; } }

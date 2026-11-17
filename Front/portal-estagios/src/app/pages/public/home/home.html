@@ -1,0 +1,129 @@
+<header class="public-header">
+  <a routerLink="/" aria-label="Nzoji — página inicial">
+<img src="/Nzoji-logo-zoji-azul.png" alt="Nzoji" />
+</a>
+  <nav aria-label="Navegação principal">
+<a href="#como-funciona">Como funciona</a>
+<a href="#empresas">Para empresas</a>
+<a routerLink="/login">Entrar</a>
+<a class="button primary small" routerLink="/register">Criar conta <span aria-hidden="true">↗</span>
+</a>
+</nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+<span class="eyebrow">DO CAMPUS PARA O TEU FUTURO</span>
+<h1>O teu talento.<br>O próximo <em>passo.</em>
+</h1>
+<p>Encontra oportunidades de estágio, apresenta o teu perfil e acompanha cada etapa da tua candidatura. O teu percurso profissional começa aqui.</p>
+<div class="actions">
+<a class="button primary" routerLink="/register">Começar o meu percurso <span aria-hidden="true">↗</span>
+</a>
+<a class="text-link" routerLink="/login">Já tenho conta <span aria-hidden="true">→</span>
+</a>
+</div>
+<div class="hero-note">
+<span class="material-symbols-rounded" aria-hidden="true">school</span> Estudantes, empresas e Extensão. Um só lugar.</div>
+</div>
+    <div class="hero-visual">
+<div class="orbit" aria-hidden="true">
+</div>
+<img src="/estudantes.png" alt="Estudantes preparados para o próximo passo académico e profissional" />
+<div class="visual-caption">
+<span class="material-symbols-rounded" aria-hidden="true">work_outline</span>
+<div>
+<strong>Conhecimento que ganha experiência</strong>
+<span>Constrói o teu caminho, passo a passo.</span>
+</div>
+</div>
+</div>
+  </section>
+  @if (companies().length) {
+  <section class="approved-companies" aria-labelledby="approved-companies-title">
+    <span class="eyebrow">EMPRESAS PARCEIRAS</span>
+    <h2 id="approved-companies-title">Juntos, abrimos caminhos.</h2>
+    <p>Conhece as empresas que fazem parte da comunidade Nzoji.</p>
+    <div class="company-logos">
+      @for (company of companies(); track company.id) {
+        <article class="company-logo-card">
+          <div class="company-logo-frame">
+            @if (company.logoUrl && !failedLogos().has(company.id)) {
+              <img [src]="apiOrigin + company.logoUrl" [alt]="'Logótipo de ' + company.name"
+                loading="lazy" (error)="hideLogo(company.id)" />
+            } @else {
+              <span class="material-symbols-rounded" aria-hidden="true">business</span>
+            }
+          </div>
+          <h3>{{ company.name }}</h3>
+          <span class="approved-label"><span class="material-symbols-rounded" aria-hidden="true">verified</span> Empresa parceira</span>
+        </article>
+      }
+    </div>
+    <div class="partner-contact">
+      <span>Queres fazer parte desta comunidade?</span>
+      <a href="mailto:nzoji.suporte@gmail.com?subject=Parceria%20com%20o%20Nzoji">Fala connosco <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span></a>
+    </div>
+  </section>
+}
+<section id="como-funciona" class="steps">
+<div class="section-intro">
+<span class="eyebrow">UM PERCURSO MAIS SIMPLES</span>
+<h2>Da primeira oportunidade<br>à experiência profissional.</h2>
+<p>Organiza o que precisas e acompanha o que vem a seguir.</p>
+</div>
+<div class="steps-grid">
+<article>
+<span class="step-number">01</span>
+<h3>Prepara o teu perfil</h3>
+<p>Adiciona os teus dados académicos, fotografia e documentos e submete o perfil para validação.</p>
+</article>
+<article>
+<span class="step-number">02</span>
+<h3>Encontra a tua oportunidade</h3>
+<p>Na tua área de estudante, consulta as vagas e os requisitos e apresenta a tua candidatura.</p>
+</article>
+<article>
+<span class="step-number">03</span>
+<h3>Acompanha cada etapa</h3>
+<p>Consulta o estado das candidaturas, as entrevistas e as informações do teu estágio.</p>
+</article>
+</div>
+</section>
+  <section id="empresas" class="company-section">
+<div>
+<span class="eyebrow">PARA EMPRESAS</span>
+<h2>O próximo talento<br>pode começar consigo.</h2>
+<p>Crie o perfil da sua empresa, submeta-o para validação e utilize o portal para gerir vagas e candidaturas de estágio.</p>
+<a class="button primary" routerLink="/register">Registar a minha empresa <span aria-hidden="true">↗</span>
+</a>
+</div>
+<div class="company-symbol" aria-hidden="true">
+<span class="material-symbols-rounded">handshake</span>
+<p>Uma ponte entre a formação<br>e o mundo do trabalho.</p>
+</div>
+</section>
+</main>
+<footer class="public-footer">
+  <div class="footer-content">
+    <div class="footer-about">
+      <a routerLink="/" aria-label="Nzoji — início"><img src="/logoBranco.png" alt="Nzoji" /></a>
+      <p>O próximo passo começa contigo. Aproximamos estudantes, empresas e Extensão num só lugar.</p>
+      <span class="footer-tagline"><span class="material-symbols-rounded" aria-hidden="true">school</span> Da formação à experiência.</span>
+    </div>
+    <nav class="footer-links" aria-label="Explorar o portal">
+      <h2>Explorar</h2>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#empresas">Para empresas</a>
+      <a routerLink="/register">Criar conta</a>
+      <a routerLink="/login">Entrar no portal</a>
+    </nav>
+    <div class="footer-contact" id="contactos">
+      <h2>Vamos conversar?</h2>
+      <p>Dúvidas sobre o portal ou interesse numa parceria? Estamos por aqui.</p>
+      <a class="footer-email" href="mailto:nzoji.suporte@gmail.com"><span class="material-symbols-rounded" aria-hidden="true">mail</span> nzoji.suporte&#64;gmail.com</a>
+      <a class="footer-contact-button" href="mailto:nzoji.suporte@gmail.com?subject=Contacto%20pelo%20portal%20Nzoji">Contactar o Nzoji <span class="material-symbols-rounded" aria-hidden="true">arrow_outward</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© {{ currentYear }} Nzoji. Todos os direitos reservados.</span><span>Conhecimento. Oportunidade. Futuro.</span></div>
+</footer>

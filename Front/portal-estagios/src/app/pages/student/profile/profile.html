@@ -339,6 +339,9 @@
 
           </div>
 
+          @if (academicLoading()) { <p role="status">A carregar cursos…</p> }
+          @if (academicError()) { <p role="alert">{{ academicError() }} <button type="button" (click)="loadCourses()">Tentar novamente</button></p> }
+          @if (!academicLoading() && !academicError() && !courses().length) { <p>Não existem cursos activos. Contacta o Administrador.</p> }
           <!-- CURSO -->
           <div class="form-field">
 
@@ -347,7 +350,7 @@
             </label>
 
             <select
-              id="student-course"
+              id="student-course" (change)="selectCourse()"
               formControlName="course"
             >
 
@@ -355,62 +358,12 @@
                 Seleccionar curso
               </option>
 
-              <optgroup label="Engenharias e Tecnologias (DET)">
-
-                <option value="Engenharia Química">
-                  Engenharia Química
-                </option>
-
-                <option value="Engenharia Civil">
-                  Engenharia Civil
-                </option>
-
-                <option value="Engenharia Informática">
-                  Engenharia Informática
-                </option>
-
-                <option value="Engenharia de Produção Industrial">
-                  Engenharia de Produção Industrial
-                </option>
-
-                <option value="Engenharia Mecânica">
-                  Engenharia Mecânica
-                </option>
-
-                <option value="Engenharia Electrotécnica">
-                  Engenharia Electrotécnica
-                </option>
-
-              </optgroup>
-
-              <optgroup label="Ciências Sociais Aplicadas">
-
-                <option value="Economia">
-                  Economia
-                </option>
-
-                <option value="Contabilidade">
-                  Contabilidade
-                </option>
-
-                <option value="Gestão">
-                  Gestão
-                </option>
-
-              </optgroup>
-
-              <optgroup label="Geociências">
-
-                <option value="Engenharia de Petróleos">
-                  Engenharia de Petróleos
-                </option>
-
-                <option value="Geofísica">
-                  Geofísica
-                </option>
-
-              </optgroup>
-
+              @if (form.controls.course.value && !hasCurrentCourse()) {
+                <option [value]="form.controls.course.value">{{ form.controls.course.value }} (actual)</option>
+              }
+              @for (course of courses(); track course.id) {
+                <option [value]="course.name">{{ course.name }} — {{ course.departmentName }}</option>
+              }
             </select>
 
           </div>
@@ -422,28 +375,8 @@
               Departamento <span class="required">*</span>
             </label>
 
-            <select
-              id="student-department"
-              formControlName="department"
-            >
-
-              <option value="" disabled>
-                Seleccionar departamento
-              </option>
-
-              <option value="DET">
-                Departamento de Engenharias e Tecnologias (DET)
-              </option>
-
-              <option value="DCSA">
-                Departamento de Ciências Sociais Aplicadas
-              </option>
-
-              <option value="DG">
-                Departamento de Geociências
-              </option>
-
-            </select>
+            <input id="student-department" formControlName="department" readonly aria-describedby="department-help" />
+            <small id="department-help">Preenchido automaticamente pelo curso seleccionado.</small>
 
           </div>
 
@@ -756,8 +689,15 @@
             }}
           </span>
 
+          @if (imageUrl(); as photo) {
+            <a class="document-view-button" [href]="photo" target="_blank" rel="noopener noreferrer">
+              <span class="material-symbols-rounded">visibility</span>
+              Visualizar fotografia
+            </a>
+          }
+
           <!-- SUBSTITUIR FOTOGRAFIA -->
-          @if (editable()) {
+          @if (canEditDocuments()) {
 
             <label class="upload-action">
 
@@ -823,7 +763,7 @@
           }
 
           <!-- CARREGAR OU SUBSTITUIR CV -->
-          @if (editable()) {
+          @if (canEditDocuments()) {
 
             <label class="upload-action">
 
@@ -893,7 +833,7 @@
           }
 
           <!-- CARREGAR OU SUBSTITUIR -->
-          @if (editable()) {
+          @if (canEditDocuments()) {
 
             <label class="upload-action">
 
@@ -1098,5 +1038,7 @@
     }
 
   }
+
+  <app-account-security />
 
 </section>

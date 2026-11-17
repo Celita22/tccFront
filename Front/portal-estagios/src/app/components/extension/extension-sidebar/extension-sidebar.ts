@@ -14,6 +14,7 @@ export class ExtensionSidebar {
   logout(): void {
     sessionStorage.removeItem('nzoji_access_token');
     sessionStorage.removeItem('nzoji_user');
-    this.router.navigateByUrl('/login');
+    sessionStorage.removeItem('nzoji_role');
+    this.router.navigateByUrl('/', { replaceUrl: true });
   }
 }

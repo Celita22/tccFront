@@ -56,6 +56,8 @@ export interface StudentJob {
   eligible: boolean;
   eligibilityMessage: string | null;
   alreadyApplied: boolean;
+  compatibilityScore: number | null;
+  recommendationReason: string | null;
 }
 
 // =====================================

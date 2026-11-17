@@ -1,0 +1,139 @@
+<div class="student-home">
+  <section class="welcome">
+<div>
+<span class="eyebrow">O TEU PERCURSO, UM PASSO DE CADA VEZ</span>
+<h1>Olá, {{ firstName() }} <span class="wave" aria-hidden="true">✦</span>
+</h1>
+<p>Vamos aproximar o teu talento da próxima oportunidade.</p>
+<a routerLink="/student/jobs" class="primary-link">Explorar vagas <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span>
+</a>
+</div>
+<span class="welcome-art material-symbols-rounded" aria-hidden="true">school</span>
+</section>
+  <section class="metrics" aria-label="Resumo do teu percurso">
+<a routerLink="/student/jobs" class="metric">
+<span class="metric-icon material-symbols-rounded" aria-hidden="true">work_outline</span>
+<div>
+<strong>{{ jobsLoading() || jobsError() ? '—' : eligibleJobs() }}</strong>
+<span>Vagas elegíveis por explorar</span>
+</div>
+<span aria-hidden="true">↗</span>
+</a>
+<a routerLink="/student/applications" class="metric">
+<span class="metric-icon material-symbols-rounded" aria-hidden="true">description</span>
+<div>
+<strong>{{ applicationsLoading() || applicationsError() ? '—' : applications().length }}</strong>
+<span>Candidaturas enviadas</span>
+</div>
+<span aria-hidden="true">↗</span>
+</a>
+<a routerLink="/student/applications" class="metric">
+<span class="metric-icon material-symbols-rounded" aria-hidden="true">event</span>
+<div>
+<strong>{{ applicationsLoading() || applicationsError() ? '—' : interviews() }}</strong>
+<span>Entrevistas agendadas</span>
+</div>
+<span aria-hidden="true">↗</span>
+</a>
+</section>
+  <section class="profile-banner" [class.approved]="profile()?.status === 'APPROVED'">
+<span class="material-symbols-rounded" aria-hidden="true">{{ profile()?.status === 'APPROVED' ? 'verified' : 'account_circle' }}</span>
+<div>
+<h2>O teu perfil</h2>@if (profileLoading()) {
+<p role="status">A carregar o estado do perfil...</p>}
+@else if (profileError()) {
+<p role="alert">Não foi possível carregar o perfil. <button (click)="loadProfile()">Tentar novamente</button>
+</p>}
+@else {
+<p>{{ profileMessage() }}</p>}</div>
+<a routerLink="/student/profile">Ver perfil <span aria-hidden="true">→</span>
+</a>
+</section>
+  <div class="content-grid">
+<section class="panel">
+<header>
+<div>
+<span class="eyebrow">DESCOBRE O PRÓXIMO PASSO</span>
+<h2>Vagas recomendadas para ti</h2>
+<p>Oportunidades compatíveis com o teu perfil académico</p>
+</div>
+<a routerLink="/student/jobs">Ver todas →</a>
+</header>
+  @if (jobsLoading()) {
+<p class="empty" role="status">A carregar oportunidades...</p>}
+@else if (jobsError()) {
+<div class="empty" role="alert">
+<p>Não foi possível carregar as vagas.</p>
+<button (click)="loadJobs()">Tentar novamente</button>
+</div>}
+@else { @for(job of featuredJobs(); track job.id) {
+<article class="job">
+<div class="company-avatar" aria-hidden="true">{{ job.companyName.slice(0,2).toUpperCase() }}</div>
+<div class="job-info">
+<div class="job-heading">
+<h3>{{ job.title }}</h3>
+<span class="compatibility-score">{{ job.compatibilityScore ?? 0 }}%</span>
+</div>
+<span class="company-name">{{ job.companyName }}</span>
+@if(profile()?.course || profile()?.academicYear){
+<p class="academic-context">
+{{ profile()?.course || 'Curso não indicado' }}
+@if(profile()?.academicYear){<span>· {{ profile()?.academicYear }}.º ano</span>}
+</p>}
+<p class="recommendation-reason">{{ job.recommendationReason || 'Vaga elegível de acordo com o teu perfil académico.' }}</p>
+<p>{{ job.province || 'Localização a consultar' }} · {{ job.workMode || 'Modalidade a consultar' }}</p>
+<div class="tags">@if(job.alreadyApplied){
+<span>Candidatura enviada</span>}
+@else if(job.eligible){
+<span class="eligible">Elegível</span>}
+@else {
+<span>Consulta os requisitos</span>}
+@if(job.paid){
+<span>Remunerado</span>}</div>
+</div>
+<a routerLink="/student/jobs" [attr.aria-label]="'Consultar vaga: ' + job.title" class="arrow-link">↗</a>
+</article>}
+@empty {
+<div class="empty">
+<span class="material-symbols-rounded" aria-hidden="true">work_outline</span>
+<h3>A próxima oportunidade está a caminho</h3>
+<p>Ainda não há vagas elegíveis para recomendar. Volta a consultar esta área.</p>
+</div>}}
+  </section>
+<section class="panel">
+<header>
+<div>
+<span class="eyebrow">ACOMPANHA O TEU PROGRESSO</span>
+<h2>Últimas candidaturas</h2>
+</div>
+<a routerLink="/student/applications" aria-label="Ver todas as candidaturas">Ver todas →</a>
+</header>
+  @if(applicationsLoading()){
+<p class="empty" role="status">A carregar candidaturas...</p>}
+@else if(applicationsError()){
+<div class="empty" role="alert">
+<p>Não foi possível carregar as candidaturas.</p>
+<button (click)="loadApplications()">Tentar novamente</button>
+</div>}
+@else { @for(application of recentApplications(); track application.id){
+<a routerLink="/student/applications" class="application">
+<div>
+<h3>{{ application.jobTitle }}</h3>
+<p>{{ application.companyName }}</p>
+</div>
+<span class="application-status" [class.accepted]="application.status === 'ACCEPTED'">{{ statusLabel(application.status) }}</span>
+<small>Enviada em {{ application.submittedAt | date:'dd/MM/yyyy' }}</small>@if(application.status === 'INTERVIEW_SCHEDULED' && application.interviewScheduledAt){
+<small class="interview">Entrevista: {{ application.interviewScheduledAt | date:'dd/MM/yyyy HH:mm' }}</small>}</a>}
+@empty {
+<div class="empty">
+<span class="material-symbols-rounded" aria-hidden="true">send</span>
+<h3>O primeiro passo é teu</h3>
+<p>Quando enviares uma candidatura, poderás acompanhá-la aqui.</p>
+<a routerLink="/student/jobs">Descobrir vagas →</a>
+</div>}}
+  </section>
+</div>
+<a class="support-link" routerLink="/student/support">
+<span class="material-symbols-rounded" aria-hidden="true">help_outline</span> Precisas de orientação? Fala com a Extensão <span aria-hidden="true">→</span>
+</a>
+</div>

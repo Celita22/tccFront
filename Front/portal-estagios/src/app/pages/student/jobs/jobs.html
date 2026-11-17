@@ -28,6 +28,24 @@
 
   </header>
 
+  @if (!loading() && !loadError() && recommended().length) {
+    <section class="recommendations" aria-labelledby="recommendations-title">
+      <h2 id="recommendations-title">Recomendadas para ti</h2>
+      <p>Ordenadas por compatibilidade entre as vagas dos filtros actuais. Competências preferenciais: 70%; interesses profissionais: 30%.</p>
+      <div class="recommendation-grid">
+        @for (job of recommended(); track job.id) {
+          <article class="recommendation-card">
+            <h3>{{ job.title }}</h3><p>{{ job.companyName }}</p>
+            <strong>{{ job.compatibilityScore | number:'1.0-1' }}% de compatibilidade</strong>
+            <p>{{ job.recommendationReason }}</p>
+            <button type="button" class="btn btn-outline" (click)="openJob(job)">Ver vaga</button>
+          </article>
+        }
+      </div>
+      <p>A compatibilidade não representa a probabilidade de selecção pela empresa.</p>
+    </section>
+  }
+
   <!-- =====================================
        INDICADORES
   ===================================== -->

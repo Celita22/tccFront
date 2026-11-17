@@ -1,3 +1,4 @@
+import { AccountSecurity } from '../../../components/shared/account-security/account-security';
 import { CommonModule } from '@angular/common';
 
 import { HttpErrorResponse } from '@angular/common/http';
@@ -31,6 +32,7 @@ type CompanyDocumentType =
   standalone: true,
   imports: [
     CommonModule,
+    AccountSecurity,
     ReactiveFormsModule
   ],
   templateUrl: './profile.html',
@@ -137,6 +139,10 @@ export class Profile implements OnInit, OnDestroy {
   // =====================================
   // PODE EDITAR?
   // =====================================
+
+  readonly canEditDocuments = computed(() =>
+    this.canEdit() || this.status() === 'APPROVED'
+  );
 
   readonly canEdit = computed(() => {
 
@@ -397,7 +403,7 @@ export class Profile implements OnInit, OnDestroy {
 
     if (
       !this.profile() ||
-      !this.canEdit() ||
+      !this.canEditDocuments() ||
       this.uploading() !== null ||
       this.saving() ||
       this.submitting() ||

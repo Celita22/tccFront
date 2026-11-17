@@ -1,3 +1,4 @@
+import { AccountSecurity } from '../../../components/shared/account-security/account-security';
 
 import { CommonModule } from '@angular/common';
 import {
@@ -22,7 +23,7 @@ import { Notification } from '../../../services/notification/notification';
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, AccountSecurity],
   templateUrl: './profile.html',
   styleUrl: './profile.css'
 })

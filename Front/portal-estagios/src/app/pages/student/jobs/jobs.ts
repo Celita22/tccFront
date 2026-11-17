@@ -55,6 +55,10 @@ export class Jobs implements OnInit {
 
   readonly jobs = signal<StudentJob[]>([]);
   readonly selected = signal<StudentJob | null>(null);
+  readonly recommended = computed(() => this.jobs()
+    .filter(j => j.eligible && !j.alreadyApplied && j.compatibilityScore != null)
+    .sort((a,b) => (b.compatibilityScore ?? 0) - (a.compatibilityScore ?? 0))
+    .slice(0, 5));
 
   readonly loading = signal(false);
   readonly loadingDetails = signal(false);

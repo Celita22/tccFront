@@ -214,12 +214,14 @@
 
           <div class="form-field full">
             <label for="job-courses">Cursos elegíveis *</label>
-            <input
-              id="job-courses"
-              formControlName="eligibleCourses"
-              placeholder="Engenharia Informática, Engenharia Electrotécnica"
-            />
-            <small>Separa os cursos por vírgulas.</small>
+            <select id="job-courses" multiple (change)="changeCourses($event)">
+              @for (name of courseOptions(); track name) {
+                <option [value]="name" [selected]="selectedCourses().includes(name)">{{ name }}</option>
+              }
+            </select>
+            <small>Selecciona os cursos aceites. Usa Ctrl ou Command para seleccionar vários.</small>
+            @if (coursesError()) { <p role="alert">{{ coursesError() }} <button type="button" (click)="loadCourses()">Tentar novamente</button></p> }
+            @if (!coursesError() && !courses().length) { <small>Não existem cursos activos disponíveis. Contacta o Administrador.</small> }
           </div>
 
           <div class="form-field">
@@ -241,8 +243,8 @@
             <textarea
               id="job-mandatory"
               formControlName="mandatoryRequirements"
+              placeholder="Java, SQL — separa cada competência por vírgula"
               rows="3"
-              placeholder="Conhecimentos e competências obrigatórias"
             ></textarea>
           </div>
 
@@ -251,8 +253,8 @@
             <textarea
               id="job-preferred"
               formControlName="preferredRequirements"
+              placeholder="Angular, Git, Docker, Spring Boot — separa por vírgulas"
               rows="2"
-              placeholder="Conhecimentos que constituem uma vantagem"
             ></textarea>
           </div>
         </div>

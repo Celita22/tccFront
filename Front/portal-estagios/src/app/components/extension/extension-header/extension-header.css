@@ -117,3 +117,6 @@
     display: none;
   }
 }
+
+.extension-profile { text-decoration: none; }
+.extension-profile:focus-visible { outline: 3px solid #0054d6; outline-offset: 5px; border-radius: 10px; }
